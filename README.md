@@ -2,7 +2,7 @@
 
 拖动一首歌的进度条，海面上的太阳就跟着落山。反过来拖，星空又变回清晨。
 
-[下载完整 Skill · 1.3 MB](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.0/xiaxia-design.zip)　·　[备用下载](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/main/xiaxia-design.zip)　·　[查看使用说明和源码](xiaxia-design/SKILL.md)
+[下载完整 Skill · 1.3 MB](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip)　·　[备用下载](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/main/xiaxia-design.zip)　·　[查看使用说明和源码](xiaxia-design/SKILL.md)
 
 ![在落日邮局拖动进度条，天空、海面和唱片封面一起切换昼夜](preview/sunset.webp)
 
@@ -10,7 +10,7 @@
 
 在电脑端新建工作任务，选择 **云电脑**。复制下面一整段，保留下载链接。收到 HTML 后先下载，再用浏览器打开。点击播放，拖动波形，或从右上角导入一首本地音乐。
 
-> 请在云电脑下载并解压 https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.0/xiaxia-design.zip ，按包内 SKILL.md 调用完整玻璃播放器模板，标题用「落日邮局」。保留拖动进度切换昼夜、导入音乐和三首内置曲。直接运行刚下载的 scripts/ui.py --app player --title 落日邮局，输出文件名用「落日邮局2.html」，只交付可离线打开的 HTML 原文件。不要重画，不用已安装的技能，不安装、不发布、不付费。下载失败请直说。
+> 请在云电脑下载并解压 https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip ，按包内 SKILL.md 调用完整玻璃播放器模板，标题用「落日邮局」。保留拖动进度切换昼夜、导入音乐和三首内置曲。直接运行刚下载的 scripts/ui.py --app player --title 落日邮局，输出文件名用「落日邮局2.html」，只交付可离线打开的 HTML 原文件。不要重画，不用已安装的技能，不安装、不发布、不付费。下载失败请直说。
 
 这条指令按次读取公开包，无需在技能市场搜索。云端可否访问 GitHub、能否运行 Python 和消耗的工作额度取决于当次环境。如果下载受限，可手动下载本页的 **xiaxia-design.zip** 作为任务附件，将第一句改为「解压我上传的附件」。仍不可用时可在本地执行下方命令。导入自己的音乐只需要在下载后的本地播放器里操作。
 
@@ -75,7 +75,7 @@
 
 ## 在本地使用
 
-下载并解压 [xiaxia-design.zip](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.0/xiaxia-design.zip)，进入包含 SKILL.md 的 xiaxia-design 文件夹。只用 Python 3 标准库，脚本不会覆盖同名文件。每个脚本都支持 `--list`。
+下载并解压 [xiaxia-design.zip](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip)，进入包含 SKILL.md 的 xiaxia-design 文件夹。只用 Python 3 标准库，脚本不会覆盖同名文件。每个脚本都支持 `--list`。
 
 ```sh
 python3 scripts/ui.py --app player --title 落日邮局 --out player.html

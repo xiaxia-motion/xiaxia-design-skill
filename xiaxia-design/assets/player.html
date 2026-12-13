@@ -97,6 +97,7 @@ footer{padding-top:1vh;padding-bottom:2.5vh}
 
 @media(min-width:661px) and (max-height:810px){.glass{max-width:min(93vw,119svh)}}
 @media(max-width:365px) and (max-height:609px){main{min-height:calc(45svh + 177px)}}
+@media(min-width:761px) and (min-height:650px){main{padding-bottom:2.9vh}}
 </style>
 <canvas id="sea" aria-hidden="true"></canvas><div id="light"></div>
 <header><h1><svg viewBox="0 0 34 34"><path d="M2 17q5-14 14 0t16 0M2 23q5-14 14 0t16 0M2 11q5-14 14 0t16 0"/></svg><span>__TITLE__</span></h1><button id="load" class="pill"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>导入音乐</button><input id="file" type="file" accept="audio/*" multiple hidden></header>
@@ -293,7 +294,7 @@ function water(ms){
   const region=Math.min(w,Math.floor(H*1.58)),startX=clamp(w*.445-region/2,0,w-region)
   acover.drawImage(sea,startX,0,region,Math.floor(H*1.64),0,0,S,S)
   acover.fillStyle=bgFade(acover,0,S,['#04122978','#21315100','#0b244400','#02081973']);acover.fillRect(0,0,S,S)
-  acover.fillStyle='#fff5e3';acover.font='italic 132px Georgia,serif';acover.textAlign='center';acover.fillText(['Tides','Isle','Luna'][index%3],450,171)
+  acover.fillStyle='#fff5e3';acover.font='italic 132px Georgia,serif';acover.textAlign='center';if(index<3)acover.fillText(['Tides','Isle','Luna'][index],450,171)
   acover.font='500 18px system-ui';acover.fillText('S   O   U   N   D   S      O   F      T   H   E      S   E   A',450,842)
   lastDraw=q
  }
@@ -360,7 +361,7 @@ function buttons(){
  })
 }
 function change(i,go=false){
- stop();index=(i+songs.length)%songs.length;t=0;
+ stop();index=(i+songs.length)%songs.length;t=0;lastDraw=-1;
  const s=songs[index];buf=s.buf;
  $('name').textContent=s.title;$('name').title=s.title;$('artist').textContent=s.bpm?'夏夏 · 海岸来信':'本地音乐';
  $('count').textContent=String(index+1).padStart(2,'0')+' / '+String(songs.length).padStart(2,'0');$('duration').textContent=clock(buf.duration);$('type').textContent=s.bpm?'ORIGINAL':'LOCAL';
