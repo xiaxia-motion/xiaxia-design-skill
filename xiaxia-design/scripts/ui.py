@@ -202,9 +202,21 @@ def main():
     if len(title)>32:p.error('标题请控制在 32 字以内')
     items=re.split('[,，]',a.items) if a.items else None
     if items and (len(items)!=6 or any(not t or len(t)>12 for t in items)):p.error('请提供 6 个用逗号分隔的短标签，每项 1 到 12 字')
+    # 显式应用、控件和特写始终保留原入口。只有整站需求才交给建站脚本。
+    if not (a.app or a.role or a.special or items) and a.query:
+        location = str(Path(__file__).resolve().parent)
+        if location not in sys.path:sys.path.insert(0, location)
+        import webpage
+        a.query=webpage.clean_query(a.query)
+        if webpage.is_website(a.query):
+            return webpage.generate(a.query, a.out, style=a.style, title=title)
+        a.query=webpage.component_context(a.query)
     if not (a.app or a.style or a.role or a.special or items) and not re.search('组件|控件|对比|几种|并排|比较|切换风格',a.query):
         # 书名号、直角引号内可放应用名，避免把标题中的风格错当作设计要求
-        named=re.search(r'[「《“]([^」》”]{1,32})[」》”]',a.query)
+        quoted=r'[「《“『"]([^」》”』"]{1,32})[」》”』"]'
+        named=re.search(r'(?:叫做?|取名|名字|命名|标题)(?:为|是|用)?[：: ]*'+quoted,a.query)
+        if not named:
+            named=re.search(r'[「《“『"]((?:落日|日落)邮局)[」》”』"]',a.query) or re.search(quoted,a.query)
         context=a.query if named is None else a.query[:named.start()]+a.query[named.end():]
         requested=matches(context,styles,S)
         alias=re.search('落日邮局|日落邮局',a.query)

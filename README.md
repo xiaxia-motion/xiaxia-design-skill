@@ -1,18 +1,20 @@
 # 夏夏设计工坊 · Xiaxia Design Skill
 
-拖动一首歌的进度条，海面上的太阳就跟着落山。反过来拖，星空又变回清晨。
+**来复现视频里的「落日邮局」？** 往下复制三行原提示词。想做自己的网站，试试 [一句话建站](#一句话建站)。
 
-[下载完整 Skill · 1.3 MB](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip)　·　[备用下载](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/main/xiaxia-design.zip)　·　[查看使用说明和源码](xiaxia-design/SKILL.md)
+[下载完整 Skill v3.0.0](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip)　·　[下载视频同款 v2.0.1](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip)　·　[直接下载可编辑网页](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-sites.html)
+
+## 视频同款 · 落日邮局
+
+在豆包电脑版切到 **工作**，新建任务，选择 **云电脑**。一次发出下面三行，保留最后的下载链接。收到 HTML 后下载到电脑，用浏览器打开。点播放，拖动波形，海面就能从白天变到夜晚。自己的歌在本地导入。
+
+```text
+用这个技能里的玻璃播放器模板做一台「落日邮局」。拖动进度能切换昼夜，还能导入自己的歌。
+请下载解压，按 SKILL.md 原样生成，只给我离线 HTML。不安装，不发布，不付费。
+https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip
+```
 
 ![在落日邮局拖动进度条，天空、海面和唱片封面一起切换昼夜](preview/sunset.webp)
-
-## 把这句话发给豆包工作
-
-在电脑端新建工作任务，选择 **云电脑**。复制下面一整段，保留下载链接。收到 HTML 后先下载，再用浏览器打开。点击播放，拖动波形，或从右上角导入一首本地音乐。
-
-> 用这个技能里的玻璃播放器模板做一台「落日邮局」。拖动进度能切换昼夜，还能导入自己的歌。  
-> 请下载解压，按 SKILL.md 原样生成，只给我离线 HTML。不安装，不发布，不付费。  
-> https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip
 
 <details>
 <summary>想精确指定脚本和导出文件名时，使用这条完整指令</summary>
@@ -21,13 +23,54 @@
 
 </details>
 
-这条指令按次读取公开包，无需在技能市场搜索。云端可否访问 GitHub、能否运行 Python 和消耗的工作额度取决于当次环境。如果下载受限，可手动下载本页的 **xiaxia-design.zip** 作为任务附件，删去链接，将「请下载解压」换成「请解压我上传的附件」。仍不可用时可在本地执行下方命令。导入自己的音乐只需要在下载后的本地播放器里操作。
+这三行按次读取视频版，不需要在技能市场搜索或预先安装。两条播放器指令都曾在豆包电脑版「工作 → 云电脑」用 DeepSeek V4.1 Flash 验证，返回的播放器与本地同名文件逐字节一致。当时的账号已有旧技能，测试中未手动选择。其他账号的权限、云端网络和工作额度可能不同。
 
-两个版本均在桌面端豆包工作中通过云电脑测试。DeepSeek V4.1 Flash 返回的 HTML 与本地相同标题生成的文件逐字节一致。测试账号已有旧版技能，本次未手动选择技能，未验证其他账号。
+## 一句话建站
+
+第一次按视频同样的路径发下面三行。没有想好用途，可以删掉「其他全部由你决定」，让助手先给选项。**已经在当前对话里提供了新版 Skill**，后续就能直接说「帮我做一个网站」。仅把压缩包下载到自己电脑上，助手还看不到它。
+
+```text
+我想做一个网站，其他全部由你决定。
+请下载解压，按 SKILL.md 生成，只给我可编辑的离线 HTML。不安装，不发布，不付费。
+https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip
+```
+
+默认是一份液态玻璃作品集。点「换用途」切到企业官网、产品页、小店、博客、音乐小站或咖啡菜单。点「换风格」先看三种推荐，也可以展开 40 种配色与质感。
+
+![一句话生成的液态玻璃作品集，底部是编辑工具](preview/site-portfolio.jpg)
+
+想换一个用途，改第一行就行。比如「做个音乐网站，叫潮声电台，用深色极光风」。音乐站里能播放内置曲、拖动进度改变昼夜，也可以临时导入本地歌曲。
+
+![音乐小站把播放器和曲目介绍放进同一页](preview/site-music.jpg)
+
+| 想拿到什么 | 可以怎么说 |
+| --- | --- |
+| 作品集 | 做一个电影胶片风的摄影作品集，分人像、风景和街拍，能按分类看大图。 |
+| 企业官网 | 给设计工作室做个留白水墨风官网，介绍业务、合作流程，可以整理一段项目咨询。 |
+| 产品页 | 用瑞士网格排一个便携音箱的产品页，主图可以切换颜色和背面细节。 |
+| 小店 | 给家居小店做个网站，提供商品搜索和购物袋，把选好的东西合计成一张清单。 |
+| 个人博客 | 做个像报纸的海边旅行博客，可以搜正文，点进文章阅读。 |
+| 咖啡菜单 | 给微光咖啡做一张手机菜单，拿铁 19.99 元，抹茶牛奶 22 元，能选数量、记备注。 |
+
+### 改成自己的内容
+
+点「改内容」换站名、正文、条目和图片。「应用修改」更新当前预览。再点「保存网页」，先存 **可编辑版**，需要分享时另存 **展示版**。不同用途分别保存，关闭前检查下载记录。
+
+| 在手机宽度查看 | 选择要留的版本 |
+| --- | --- |
+| ![手机宽度的作品集](preview/site-phone.jpg) | ![可编辑版和展示版的区别](preview/site-save.jpg) |
+
+网页自带示例内容。分享前请核对文案、价格、联系信息和图片。网站在本地运行，购物袋能计价和整理清单，咨询可以导出文字，实际下单、付款、发信和部署需要另外处理。导入的音乐、购物袋、留言和当次收藏不随网页导出。更多内容见[建站用法与资料格式](xiaxia-design/references/websites.md)。
+
+### 下载不顺时
+
+云端可能访问不到 GitHub。可以把对应版本的 **xiaxia-design.zip** 下载后作为附件，删掉链接，将「请下载解压」换成「请解压我上传的附件」。[新版备用下载](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/main/xiaxia-design.zip) · [视频版备用下载](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/9264483abb865c518a0ff4cf0a95f8c54f1c8f76/xiaxia-design.zip)
+
+只想先试网页编辑器，可以[直接下载 xiaxia-sites.html](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-sites.html)，在电脑浏览器打开。和 Skill 生成的作品集是同一份网页，不需要启动服务器。
 
 ## 还有哪些能玩
 
-把上面短指令中播放器的需求换成下面任意一行，保留下载地址。要演示文稿时，将「只给我离线 HTML」换成「只给我可编辑的 PPTX」。
+保留新版指令中的下载地址，把第一行换成任意一条。要演示文稿时，将「只给我可编辑的离线 HTML」换成「只给我可编辑的 PPTX」。
 
 | 想做什么 | 可以直接说 |
 | --- | --- |
@@ -52,7 +95,7 @@
 | 封面海报 | 40 套主题 × 12 种用途 | 480 | [海报图鉴](xiaxia-design/references/poster.md) |
 | 动态背景 | 40 个场景 × 12 种构图 | 480 | [场景清单](xiaxia-design/references/backdrop.md) |
 
-按上述组合统计，不重复计入换标题、改比例或更换照片。另附 **玻璃音乐播放器、包豪斯专注钟、剪纸旅行手账** 三款完整应用。普通 UI 是单件交互示例，播放器控件模拟进度，完整应用可实际播放音频。图表用示意数据，请换成自己的数据。
+按上述组合统计，不重复计入换标题、改比例或更换照片。新版建站的七种用途、八组排版和不同配色也不叠加计数。另附 **玻璃音乐播放器、包豪斯专注钟、剪纸旅行手账** 三款完整应用。普通 UI 是单件交互示例，播放器控件模拟进度，完整应用可实际播放音频。图表用示意数据，请换成自己的数据。
 
 <details open>
 <summary>40 种 UI 风格各看一件</summary>
@@ -86,9 +129,10 @@
 
 ## 在本地使用
 
-下载并解压 [xiaxia-design.zip](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip)，进入包含 SKILL.md 的 xiaxia-design 文件夹。只用 Python 3 标准库，脚本不会覆盖同名文件。每个脚本都支持 `--list`。
+下载并解压 [xiaxia-design.zip](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip)，进入包含 SKILL.md 的 xiaxia-design 文件夹。只用 Python 3 标准库，脚本不会覆盖同名文件。每个脚本都支持 `--list`。
 
 ```sh
+python3 scripts/webpage.py "我想做一个网站，其他全部由你决定" --out site.html
 python3 scripts/ui.py --app player --title 落日邮局 --out player.html
 python3 scripts/ui.py "苹果透明玻璃风" --out glass.html
 python3 scripts/ui.py --style glass,bauhaus,ink,pixel --role switch --title 夜灯 --out switches.html
@@ -102,4 +146,4 @@ python3 scripts/backdrop.py --scene lotus --layout full --out lotus.html
 
 ## 来源与许可
 
-由夏夏的 AI 灵感独立制作。延续已公开的交互动效，本版加入了新绘制的场景和演示素材。与示例中提及的平台及品牌无隶属关系。[MIT 许可](LICENSE)适用于本仓库代码。再分发代码或实质性片段时请保留版权及许可全文。部分设计参考记录在 [library.json](xiaxia-design/assets/library.json) 的 refs 和导出注释中。自行添加的照片、音乐、字体和商标请确认使用权。海报编辑副本可能包含导入的照片，分享前请检查。
+由夏夏的 AI 灵感独立制作。延续已公开的交互动效，本版加入了新绘制的场景和演示素材。与示例中提及的平台及品牌无隶属关系。[MIT 许可](LICENSE)适用于本仓库代码。再分发代码或实质性片段时请保留版权及许可全文。部分设计参考记录在 [library.json](xiaxia-design/assets/library.json) 的 refs 和导出注释中。自行添加的照片、音乐、字体和商标请确认使用权。网页和海报副本可能包含导入的照片，分享前请检查。
