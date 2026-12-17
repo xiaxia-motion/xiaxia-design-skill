@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; frame-src 'self' about: blob: data:; connect-src 'self'; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>夏夏设计工坊 · 挑选、试玩和复制设计指令</title>
+<meta name="description" content="在夏夏设计工坊找 UI 组件、动效、PPT、海报和动态背景。按用途选款，先看效果，再复制提示词或直接下载示例。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<!-- MIT License
+
+Copyright (c) 2026 夏夏的AI灵感
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ -->
+<style>*{box-sizing:border-box}
+:root{--ink:#152137;--muted:#56647a;--blue:#144ee7;--deep:#0d36aa;--line:#dfe4eb;--soft:#eff3fa;--surface:#f5f7fb;--rose:#d22a54;--round:16px;--side:clamp(18px,4.65vw,82px);font:16px/1.55 "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:white}h1,h2,h3,p,figure,ul,li,ol,button,input,select,textarea{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;transition:background-color .15s,color .15s,box-shadow .15s;line-height:1.35;padding:0;font-weight:550;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #82adff;outline-offset:3px}button:disabled{opacity:.46;cursor:default}button:active{opacity:.8}i{display:inline-flex;font-style:normal;flex-shrink:0;align-items:center;justify-content:center}svg.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}button[aria-pressed=true] .love{fill:var(--rose);color:var(--rose)}[hidden]{display:none!important}::selection{background:#dceaff}
+.wrap{width:min(calc(100% - var(--side) * 2),1364px);margin:auto}.bar{border-bottom:1px solid var(--line);background:white;position:relative;z-index:4}.top{display:grid;grid-template-columns:auto minmax(230px,525px) auto;align-items:center;justify-content:space-between;gap:32px;padding:22px 0 10px}.wordmark{font-size:22px;line-height:1.15;font-weight:750;letter-spacing:-.9px;gap:10px;white-space:nowrap}.wordmark>svg{width:35px;height:35px;transition:transform .5s cubic-bezier(.22,.65,.3,1.4)}.wordmark:hover>svg{transform:rotate(90deg)}
+.query{position:relative}.search{display:flex;align-items:center;padding-inline:16px 11px;height:46px;background:var(--surface);border-radius:13px;gap:9px;color:#5c7086;border:1px solid #e9edf4}.search:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px #1751e917}.search>input{color:var(--ink);min-width:0;padding:0 3px;flex:1;border:0;height:100%;background:none;font-size:14px;outline:0}.search>input::placeholder{color:#66758a}.search input::-webkit-search-cancel-button{display:none}.search button{width:34px;height:34px}.search button:not([hidden])+kbd{display:none}kbd{border-radius:5px;font:13px/22px "Avenir Next",sans-serif;color:#74849b;text-align:center;width:24px;height:24px;border:1px solid #dce2eb;background:white}.suggest{position:absolute;top:calc(100% + 9px);z-index:12;background:white;border:1px solid var(--line);border-radius:16px;padding:19px 18px;box-shadow:0 14px 50px #13306320;width:100%;font-size:14px;font-weight:600}.suggest small{display:block;color:var(--muted);font-size:12px;font-weight:400}.suggest>div{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.suggest button{background:var(--surface);padding:8px 10px;border-radius:8px;font-size:13px}
+.navTools{display:flex;align-items:center;gap:22px;justify-content:flex-end;font-size:14px;white-space:nowrap}.navTools button{min-height:41px}.navTools #total{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:12px;font-weight:600}.navTools button[aria-pressed=true]{color:var(--rose)}
+nav{display:flex;align-items:stretch;gap:clamp(16px,2.2vw,44px);min-height:56px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar,#filters::-webkit-scrollbar{display:none}nav button{position:relative;font-size:15px;white-space:nowrap;color:var(--muted);gap:6px;line-height:1.25;padding:10px 0 12px}nav button[aria-pressed=true],nav button:hover,.navTools button:hover,.after button:hover,footer button:hover,.suggest button:hover{color:var(--blue)}nav button[aria-pressed=true]{font-weight:700}nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 0;height:3px;border-radius:3px;background:var(--blue)}nav .count{font-size:13px;letter-spacing:-.4px;font-variant-numeric:tabular-nums;opacity:.88;font-weight:500}nav button:focus-visible{outline-offset:-3px}nav svg.ico{height:17px;width:17px;stroke-width:1.9}
+#feature{margin:clamp(22px,2.6vw,45px) 0 0;display:grid;grid-template-columns:minmax(0,1.93fr) minmax(330px,1fr);align-items:center;gap:clamp(30px,4.1vw,70px);scroll-margin-top:18px}
+.live{min-width:0;align-self:center}#stage{position:relative;isolation:isolate;width:100%;aspect-ratio:1.72;border-radius:var(--round);background:#edf2f9;overflow:hidden;display:grid;place-items:center}#stage:after,.cover:after{content:"";pointer-events:none;border-radius:inherit;position:absolute;inset:0;border:1px solid #122b5210}#stage iframe,#stage>img{display:block;position:absolute;width:100%;height:100%;inset:0;border:0;object-fit:contain;transform-origin:0 0}#stage>img{background:#edf2f8}#stage .waiting{object-fit:cover}#stage .failed{max-width:82%;font-size:15px;line-height:1.8;text-align:center;color:var(--muted)}#stage .failed button{font-weight:600;color:var(--blue);min-height:44px}.foot,.liveTools,.tip,.eyeline,.arrows,.actions,.after,.headline,.collection,footer,.pairTop,#links,.pairLink,.dlgHead,.row{display:flex;align-items:center}.foot,.eyeline,.after,.headline,.collection,.dlgHead{justify-content:space-between;gap:12px}.foot{padding-top:6px;font-size:13px;color:var(--muted);min-height:42px}.tip{min-width:0;gap:7px}.tip i{color:#496489}.tip svg.ico{width:17px;height:17px}.liveTools{flex-shrink:0;gap:2px}.liveTools button,.arrows button,#closeDialog,#fav,.variants button{height:37px;min-width:37px;border-radius:50%}.liveTools button:last-child{border-radius:9px;padding-inline:7px}.liveTools svg.ico{height:16px;width:16px}.liveTools button:hover,.arrows button:hover,#closeDialog:hover,#fav:hover,.variants button:hover{background:var(--soft);color:var(--blue)}
+.context{min-width:0;align-self:center;padding-bottom:17px}.eyeline{font-size:13px}.eyeline #kicker{color:var(--blue);font-weight:600;letter-spacing:.04em}.arrows{gap:5px;color:#3a4b62}.arrows button{border:1px solid var(--line);min-width:34px;height:34px}.arrows .ico{width:16px}.headline{align-items:flex-start;margin:9px 0 12px}h1{font-size:clamp(31px,3vw,49px);line-height:1.19;font-weight:740;letter-spacing:-.055em;text-wrap:balance}h1.long{font-size:clamp(26px,2.15vw,35px);letter-spacing:-.04em}#fav{margin-top:4px;color:#4a5c74;flex:none}#fav svg{width:24px;height:24px;stroke-width:1.75}#intro,.pair p{line-height:1.7;overflow-wrap:anywhere;text-wrap:pretty}#intro{font-size:clamp(14px,1.1vw,17px);color:#43516a}
+#switcher{display:flex;gap:7px;margin:17px 0 14px;align-items:center}.variants{display:flex;flex:1;min-width:0;border:1px solid #d7dee9;border-radius:11px;height:43px;align-items:center}.variants .select{flex:1;min-width:0;gap:9px;font-size:14px;border-radius:10px;height:100%;justify-content:flex-start;padding:0 12px;font-weight:560}.variants .select>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:left}.variants i.chip{width:22px;height:22px;border-radius:50%;border:1px solid #30416016}.variants .chooseNext{padding:0 12px;border-radius:0 10px 10px 0;border-left:1px solid var(--line);height:100%;font-size:13px;color:var(--muted)}.variants .ico{width:16px}
+.pair{border-top:1px solid var(--line);margin-top:20px;padding:17px 0 1px}.pairTop h2{font-size:14px;font-weight:650;letter-spacing:.005em}.pair p{margin:4px 0 9px;font-size:14px;color:var(--muted)}#links{flex-wrap:wrap;gap:5px 8px}.pairLink{min-height:31px;max-width:100%;border:0;padding:5px 9px;border-radius:7px;color:#295497;background:#eef4ff;font-size:12px;gap:5px}.pairLink:hover{background:#e3ecff;color:var(--deep)}.pairLink .ico{width:13px;height:13px}.pairLink span{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.actions{margin-top:clamp(17px,1.8vw,30px);gap:10px}.primary,.actions #view,.lineBtn{font-size:15px;min-height:49px;border-radius:12px;padding:0 18px}.primary{background:var(--blue);color:white;font-weight:600;flex:1}.primary:hover{background:var(--deep)}.primary:active{transform:translateY(1px)}.actions #view,.lineBtn{border:1px solid #d7deeb;background:white;color:var(--ink)}.actions #view:hover,.lineBtn:hover{background:var(--surface)}.after{gap:4px;color:var(--muted);margin-top:6px;font-size:12px}.after button{white-space:nowrap;min-height:36px;gap:3px}#download{font-size:13px;gap:6px}#download .ico{width:16px;height:16px}#how .ico{width:11px;height:13px;color:#8491a3}
+.browse{margin:clamp(22px,2.65vw,46px) auto 60px;scroll-margin-top:27px}.collection{align-items:center;margin-bottom:18px;gap:16px}.collection h2{font-size:clamp(22px,2vw,30px);line-height:1.4;font-weight:680;letter-spacing:-.04em}.collection p{font-size:14px;color:var(--muted);margin-top:4px}.collection p:empty{display:none}#tune{display:flex;align-items:center;gap:10px}#tune button{font-size:13px;color:#485b75;white-space:nowrap;min-height:37px;padding:0 13px;gap:7px;border:1px solid var(--line);border-radius:22px}#tune .ico{color:var(--blue);width:15px;height:15px}#filters{display:flex;align-items:center;gap:7px;overflow:auto;scrollbar-width:none;margin:-1px 0 20px}#filters:empty{display:none}#filters button{font-size:14px;background:var(--surface);border-radius:20px;min-height:37px;padding:5px 16px;white-space:nowrap;color:#4b5d79}#filters button[aria-pressed=true]{background:var(--ink);color:white}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px clamp(15px,1.55vw,25px)}.piece{display:block;position:relative;min-width:0}.pick{display:block;text-align:left;width:100%;font-weight:500;border-radius:12px}.cover{aspect-ratio:1.65;display:block;position:relative;overflow:hidden;background:var(--soft);width:100%;border-radius:12px}.cover img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .4s cubic-bezier(.2,.65,.25,1)}.cover img.fit{object-fit:contain;background:var(--tint,#f1f3f8)}.pick[aria-current=true] .cover{box-shadow:0 0 0 3px white,0 0 0 5px var(--blue)}.pick[aria-current=true] .name{color:var(--blue)}.name{display:flex;align-items:center;line-height:1.5;font-size:16px;color:var(--ink);font-weight:650;letter-spacing:-.02em;margin:12px 35px 3px 0}.desc{font-size:13px;font-weight:430;display:-webkit-box;overflow:hidden;text-overflow:ellipsis;line-height:1.55;color:var(--muted);-webkit-line-clamp:2;-webkit-box-orient:vertical}.mark{position:absolute;right:-4px;top:auto;margin-top:5px;width:34px;height:34px;border-radius:50%;color:#5f718a}.mark:hover{color:var(--rose);background:#fff0f5}.mark svg.ico{width:18px;height:18px}.piece .pick>.info{display:block;position:relative}.markPlace{position:absolute;top:0;width:100%;pointer-events:none;aspect-ratio:1.65}.markPlace .mark{top:100%;right:-3px;pointer-events:auto}
+@media(hover:hover){.pick:hover img{transform:scale(1.035)}.pick:hover .name{color:var(--blue)}}footer{gap:24px;font-size:13px;color:var(--muted);padding:25px 0 35px;border-top:1px solid var(--line)}footer>div{flex:1}footer button{min-height:40px}footer .ico{height:14px;width:14px}
+dialog{color:var(--ink);width:min(570px,calc(100% - 30px));padding:0;border:0;border-radius:21px;background:white;max-height:min(86svh,850px);box-shadow:0 30px 120px #101a3933;overscroll-behavior:contain}dialog::backdrop{background:#0c1b3959;backdrop-filter:blur(6px)}body:has(dialog[open]),body.large{overflow:hidden}.dlgHead{padding:18px 24px 13px;background:#fffffff7;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}.dlgHead h2{font-size:20px;font-weight:650;letter-spacing:-.03em}.dlgHead .ico{width:20px;height:20px}#inside{padding:20px 24px 26px;font-size:14px;color:#44556e;line-height:1.75}#inside h3{color:var(--ink);font-size:16px;margin:19px 0 3px}#inside h3:first-child{margin-top:0}#inside p+p{margin-top:12px}#inside .lineBtn,#inside .primary{min-height:46px;padding-inline:15px;font-size:14px}#inside .row{gap:10px;margin-top:15px}#inside a{color:var(--blue);text-underline-offset:4px}.inputs{display:block;color:var(--ink);font-weight:600}.inputs+ .inputs{margin-top:16px}textarea{resize:vertical;display:block;width:100%;padding:12px 14px;border-radius:12px;line-height:1.6;border:1px solid var(--line);font-size:14px;min-height:72px;outline:none;font-weight:420;color:var(--ink);margin:8px 0 6px;background:#f6f8fd}#promptTxt{min-height:158px;white-space:pre-wrap;overflow-wrap:anywhere}.small{font-size:12.5px;color:var(--muted)}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.tone{min-height:54px;gap:11px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;font-size:14px;justify-content:flex-start;color:var(--ink);text-align:left}.tone i.chip{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px #172d5915}.tone[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue);background:#f6f9ff}.tone:hover{background:var(--surface)}.block{display:block}.empty{grid-column:1/-1;padding:28px 0;color:var(--muted)}.empty button{margin:12px 7px 0 0;min-height:40px;padding-inline:12px;border-radius:9px;background:var(--soft);color:var(--blue)}
+#toast{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;max-width:min(480px,calc(100vw - 32px));width:max-content;z-index:20;box-shadow:0 8px 35px #0b152122;background:#162541;color:white;font-size:14px;text-align:center;border-radius:14px;padding:13px 20px;line-height:1.6}
+body.large .live{position:fixed;inset:0;z-index:15;background:#111929;display:flex;align-items:stretch;flex-direction:column;padding:10px 14px max(6px,env(safe-area-inset-bottom));color:white}body.large #stage{height:auto;flex:1;max-height:none;aspect-ratio:auto;border-radius:9px}body.large .foot,body.large .tip i{color:#e5ebff}body.large .liveTools button:hover{background:#24395f;color:white}
+
+@media (max-width:1130px){
+:root{--side:3.7vw}.top{gap:25px;grid-template-columns:auto minmax(190px,465px) auto}.navTools{gap:14px}
+#feature{gap:3.5vw;grid-template-columns:minmax(0,1.8fr) minmax(312px,1fr)}#stage{aspect-ratio:1.52}.context{padding-bottom:5px}.eyeline{font-size:12px}.headline{margin-block:8px}.pair{margin-top:15px;padding-top:12px}.pair p{font-size:13px}.actions{margin-top:15px}.primary,.actions #view{min-height:45px;padding:0 15px;font-size:14px}.after{gap:5px}.foot{font-size:12px}.after button{font-size:12px}.name{font-size:15px}.navTools svg.ico{height:17px;width:17px}.wordmark{font-size:20px}.search{height:44px}.search>input{font-size:13px}.wordmark>svg{width:31px}.variants{height:39px}#switcher{margin-block:11px}.navTools button{gap:4px}nav button{font-size:14px}nav button svg.ico{display:none}nav{gap:2.4vw}.count{font-size:12px}}
+@media(max-width:940px){.top{gap:18px;grid-template-columns:auto minmax(180px,1fr) auto}.navTools #help span{display:none}#help{width:34px}.navTools #help .ico{width:20px;height:20px}#feature{grid-template-columns:minmax(0,1fr) 297px;gap:24px}#stage{aspect-ratio:1.25}.tip svg.ico{display:none}.context .after #how{font-size:11.5px}.after button{gap:2px}.pairLink{font-size:12px}.headline h1{font-size:28px}.headline h1.long{font-size:24px}.pair p,#intro{font-size:13px}#grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav {justify-content:space-between;gap:18px;min-height:49px}nav button{gap:4px}.top{padding-top:16px}.search{padding:0 9px}.liveTools span{display:none}.navTools{gap:9px}.arrows button{min-width:32px;height:32px}.eyeline{height:30px}.after{font-size:11px}#links{gap:5px}#links button{padding-inline:8px}.actions #view{padding-inline:11px}.pill{font-size:13px}}
+@media(max-width:760px){
+:root{--side:clamp(14px,4.4vw,30px);--round:14px}.top{grid-template-columns:1fr auto;gap:10px;padding-top:10px;padding-bottom:6px}.top .query{grid-column:1 / -1;grid-row:2}.navTools{gap:14px;font-size:14px}.navTools button{min-height:39px}.navTools #help span{display:inline}#help{width:auto}.navTools #help .ico{height:17px;width:17px}.wordmark{font-size:19px;gap:8px;justify-content:flex-start}.wordmark>svg{width:28px;height:28px}.search{height:42px;padding:0 8px 0 14px}.search>input{font-size:16px}.search>input::placeholder{font-size:13px}.search kbd{display:none}.search i svg.ico{width:16px;height:16px}.suggest{top:calc(100% + 3px);padding:14px;z-index:10}.suggest button{font-size:13px;min-height:38px}
+nav{gap:2px 0;grid-template-columns:repeat(4,minmax(0,1fr));display:grid;min-height:unset;padding:0 0 6px}nav button{padding:0;font-size:14px;min-height:37px;gap:4px;border-radius:9px}nav button .count{display:none}nav button[aria-pressed=true]{background:#eaf1ff}nav button[aria-pressed=true]:after{display:none}nav button:first-child svg.ico{display:block;width:15px;height:15px}
+#feature{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:17px;scroll-margin-top:10px}.live{width:100%}#stage{aspect-ratio:1.62}#stage[data-type="site"],#stage[data-type="poster"]{aspect-ratio:1.53}#stage[data-type="ppt"]{aspect-ratio:1.7778}.liveTools span{display:inline}.foot{padding:1px 0 0;min-height:40px;gap:5px}.tip{gap:4px}.tip i{display:none}.liveTools{gap:0}.liveTools button:last-child{padding-right:0}.liveTools button{height:40px}.context{padding-bottom:0;width:100%}.eyeline{height:35px;font-size:13px;gap:5px}#kicker{font-size:12px}.arrows{gap:7px}.arrows button{height:35px;min-width:35px}.headline{margin:2px 0 5px;align-items:center}.headline h1{font-size:30px}.headline h1.long{font-size:25px}#fav{margin:0;min-width:38px;height:41px}.pair{margin-top:13px;padding-top:11px}.pair p,#intro{font-size:14px;line-height:1.65}.pair p{margin:3px 0 8px}.pairLink{min-height:34px}.actions{margin-top:17px}.actions .primary,.actions #view{font-size:15px;min-height:47px}.actions #view{padding-inline:18px}.after{margin-top:2px}.after button,.context .after #how{font-size:12px;min-height:41px}.variants{height:43px}.browse{margin:20px 0 30px}.collection{margin-bottom:14px;gap:8px}.collection h2{font-size:21px}.collection p{font-size:13px}#tune button{font-size:12px;gap:5px;padding-inline:10px;min-height:35px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px}.cover{border-radius:10px}.desc{font-size:12px;line-height:1.45}.name{font-size:14px;line-height:1.45;min-height:22px;margin:9px 26px 3px 0}.mark{width:31px;height:34px;margin:3px -2px 0 0}.mark .ico{width:16px;height:16px}#filters{margin-bottom:15px}#filters button{font-size:13px;padding-inline:12px;min-height:38px}footer{display:grid;grid-template-columns:1fr auto;gap:0;padding:15px 0}footer>div{grid-column:1/-1;font-size:12px}footer button{justify-content:flex-start;font-size:12px}dialog{border-radius:15px}.dlgHead{padding:12px 15px}.dlgHead h2{font-size:18px}#inside{padding:16px}textarea{font-size:16px}#promptTxt{font-size:14px}.tone{font-size:13px;gap:7px;padding:7px 9px;min-height:46px}.tone i.chip{width:23px;height:23px}#inside .row{gap:7px}#inside .lineBtn,#inside .primary{font-size:13px;padding-inline:10px}.choices{gap:7px}}
+@media(max-width:378px){.navTools #help span{display:none}.navTools{gap:12px}.top{gap:7px}.wordmark{font-size:18px}.navTools #help{width:28px}.search>input::placeholder{font-size:12px}nav button{font-size:13px}#help svg.ico{width:21px;height:21px}.liveTools span{display:none}.after button,.context .after #how{font-size:11px}#download{font-size:12px}.actions .primary,.actions #view{padding:0 11px;font-size:14px}.name{font-size:13px}.pairLink{font-size:12px}.collection{flex-wrap:wrap}.choices{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:0s!important;animation:none!important}}
+body.large #live{width:100%;height:100vh;height:100dvh;align-self:stretch;inset:0;min-height:0}
+body.large #stage{flex:1 1 0;min-height:0;align-self:stretch}
+body.large .foot{flex:none}
+.pairTop{justify-content:space-between;gap:6px}.pairTop button{color:var(--blue);font-size:13px;min-height:28px}
+.pairTop button svg{width:14px;height:14px}.pairTop button:hover{text-decoration:underline}
+.navTools #help{gap:5px}.use-extra{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+#inside .use-extra button{font-size:13px;min-height:35px;padding:5px 10px;color:var(--blue);background:var(--soft);border-radius:8px}
+#inside .example{background:#f4f7fc;padding:14px;border-radius:11px;margin:12px 0}
+#inside .example p{margin:5px 0}
+#inside .example .lineBtn{background:white}
+.subtag{display:flex;align-items:center;gap:4px;color:#5b6f8f;font-size:12px;font-weight:550}
+#tune{flex-wrap:wrap;justify-content:flex-end}
+#tune .assist{background:#edf3ff;color:#204ec1;border-color:#dbe7ff}
+#tune .assist:hover{color:white;background:var(--blue)}#tune .assist:hover svg{color:white}
+#assistTop{font-size:14px;color:var(--blue);height:33px;gap:4px;padding:0 9px;background:#eff4ff;border-radius:9px;flex:none}
+#assistTop .ico{width:15px;height:15px}
+@media(max-width:760px){#tune .random{display:none}.pairTop button{min-height:33px}.liveTools button{min-width:39px}.mark{height:36px;width:34px}#assistTop{font-size:12px;padding:0 7px}#assistTop .ico{display:none}.search>input::placeholder{font-size:12px}.search{gap:4px}.search kbd{display:none}}
+#assistTop{width:auto;padding-inline:10px}.search kbd{display:none}
+#browseNow{display:none}.search #resetFind{flex:none}
+@media(max-width:760px){#browseNow{display:flex;margin:12px 0 4px auto;min-height:34px;gap:3px;font-size:13px;color:var(--blue)}#browseNow .ico{height:15px;width:15px}#feature{margin-top:6px}#filters{flex-wrap:wrap;gap:6px;overflow:visible}#filters button{min-height:37px;font-size:12.5px;padding-inline:11px}.browse{scroll-margin-top:12px}.collection{align-items:start}.liveTools button{min-width:38px}.after button#download{font-size:12px}.pairTop button{gap:4px;font-weight:600}}
+
+#toast{pointer-events:none}
+
+.fillSearch{color:var(--blue);font-size:13px;min-height:32px;margin-bottom:5px}#inside .row .primary{white-space:normal}
+
+/* 画面是主角。沿用工坊蓝色花标，让目录与分步挑选共用真实样例。 */
+:root{--ink:#14233b;--blue:#1550d8;--muted:#536782;--line:#dfe6f0;--soft:#edf4ff}
+.repo{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:inherit}
+.repo:hover,.repo:focus-visible{color:var(--blue)}.repo .ico{width:15px;height:15px}
+.quickStart,.onboard{display:flex;align-items:center;gap:16px}
+.quickStart{justify-content:space-between;margin-top:18px}
+.onboard{flex:1;color:var(--muted);font-size:14px}
+.quickStart .ico{height:16px;width:16px}
+#walk,#fullIndex{white-space:nowrap;min-height:36px;gap:6px;color:var(--blue)}
+#walk{background:var(--soft);border-radius:11px;font-weight:640;padding-inline:14px}
+#walk:hover{background:#deeaff}
+#fullIndex{margin-left:auto;font-weight:580}
+#fullIndex:hover{text-decoration:underline;text-underline-offset:4px}
+#feature{margin-top:18px}
+#feature .tip{min-width:0;line-height:1.53}
+.liveTools{flex-shrink:0}.liveTools .ico{width:16px;height:16px}
+#linkItem{gap:4px}#download{color:var(--deep);font-weight:620}
+#stage .pending{position:absolute;bottom:15px;left:50%;transform:translate(-50%,0);padding:5px 11px;color:#fff;background:#102442dd;border-radius:8px;font-size:12px;white-space:nowrap}
+.variantTag{position:absolute;left:8px;bottom:7px;max-width:calc(100% - 16px);font-size:11px;color:white;background:#10243ee0;border-radius:6px;padding:4px 7px;line-height:1.3}
+.listing #feature,.listing #browseNow,.listing .onboard>span{display:none}
+.listing .browse{margin-top:17px}
+.listing .quickStart{border-bottom:1px solid var(--line);padding-bottom:14px}
+#browse{scroll-margin-top:18px}
+#filters button{min-height:38px}
+#inside summary{cursor:pointer;font-weight:580;color:var(--blue);padding:6px 0}
+#inside h3:first-child{margin-top:0}
+#inside .row{flex-wrap:wrap}
+#inside .row .primary{min-width:max-content}
+#modal.chooser{width:min(790px,calc(100vw - 28px));max-height:min(930px,94svh)}
+#modal.overview{width:min(580px,calc(100vw - 24px));max-height:min(920px,94svh)}
+#modal .catalogNote{line-height:1.55;margin-bottom:10px}
+.catalogList{display:grid;margin-top:7px}
+.typeOption{display:flex;width:100%;min-width:0;gap:14px;padding:10px 0;text-align:left;justify-content:flex-start;line-height:1.45}
+.typeOption>img{width:95px;aspect-ratio:1.7;object-fit:cover;border-radius:8px;flex-shrink:0;background:var(--soft)}
+.typeOption .rowLabel{display:grid;gap:4px;flex:1;min-width:0}
+.typeOption .rowLabel strong{font-size:16px;line-height:1.35;color:var(--ink)}
+.typeOption .rowLabel span{color:var(--muted);font-size:13px;font-weight:450}
+.typeOption>b{color:var(--blue);font-size:17px;font-variant-numeric:tabular-nums;font-weight:640}
+.typeOption>.ico{height:16px;width:16px;flex:none;color:#627695}
+.typeOption:hover .rowLabel strong{color:var(--blue)}
+.catalogList .typeOption+.typeOption{border-top:1px solid var(--line)}
+#modal.chooser .dlgHead{border:0;padding:20px 27px 9px}
+#modal.chooser .dlgHead h2{font-size:23px;line-height:1.32}
+#modal.chooser #inside{padding:8px 27px 22px}
+.path{display:flex;align-items:center;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.progressPart{min-height:35px;gap:8px;font-size:14px;white-space:nowrap;flex:1;position:relative;justify-content:flex-start;color:var(--blue);font-weight:600}
+.progressPart:not(:last-child):after{content:"";height:1px;background:var(--line);flex:1;margin:0 8px}
+.progressPart span{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;border-radius:50%;width:23px;height:23px;background:var(--soft);font-size:13px;line-height:1.1;color:var(--blue)}
+.progressPart span svg.ico{height:15px;width:15px}
+.progressPart[aria-current]{opacity:1;font-weight:660}
+.progressPart[aria-current] span{color:white;background:var(--blue)}
+.progressPart:disabled:not([aria-current]){opacity:1;color:#5c6b82;font-weight:470}
+.progressPart:disabled:not([aria-current]) span{background:#f1f4f8;color:#526682}
+.whichHint{margin:15px 0 5px}
+.byPurpose{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+.byPurpose .typeOption{border-bottom:1px solid #ebeff5;padding:16px 0;gap:12px;min-height:100px}
+.byPurpose .typeOption>img{width:101px;aspect-ratio:1.53}
+.byPurpose .typeOption:hover{background:#f9fbff}
+.askLink,.justSample{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding-top:12px;color:var(--muted)}
+.askLink button,.justSample button,.trialHead button,.ticket button,.styleHead button{color:var(--blue);min-height:36px;gap:5px;font-size:14px}
+.askLink button .ico,.justSample button .ico,.styleHead button .ico,.trialHead button .ico{width:15px;height:15px}
+.scope{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 14px}
+.scope button{border:1px solid #e1e7ef;padding:6px 12px;border-radius:8px;font-size:13px;color:#344664;min-height:37px}
+.scope button[aria-pressed=true]{color:var(--blue);border-color:#9dbaff;background:#f1f6ff}
+.sampleSet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:16px}
+.sampleOption{width:100%;display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;min-width:0;text-align:left;line-height:1.47;gap:4px}
+.sampleOption strong{font-size:15px;color:var(--ink);font-weight:620}
+.sampleOption small{font-size:12.5px;color:#536783;font-weight:450;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sampleOption .posterShot{display:block;aspect-ratio:1.65;width:100%;border-radius:10px;overflow:hidden;margin-bottom:4px;background:var(--soft)}
+.posterShot img{display:block;width:100%;height:100%;object-fit:cover}
+.sampleOption:hover .posterShot,.sampleOption[aria-pressed=true] .posterShot{box-shadow:0 0 0 2px white,0 0 0 4px var(--blue)}
+.sampleOption:hover strong,.sampleOption[aria-pressed=true] strong{color:var(--blue)}
+.trialHead,.styleHead,.ticket,.bottomBar{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.trialHead{margin:11px 0 8px}
+.trialHead button,.styleHead button,.ticket button{flex:none}
+.trialHead strong,.styleHead strong,.ticket strong{color:var(--ink);font-size:16px}
+.tryIt{position:relative;margin:auto;width:100%;aspect-ratio:1.78;max-width:min(100%,72vh);border-radius:12px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.tryIt>iframe,.tryIt>img{position:absolute;inset:0;transform-origin:top left;display:block;border:0;width:100%;height:100%;object-fit:contain}
+.tryIt p button{color:var(--blue)}
+.trialHint,.fixedArt{margin:8px 0;color:#526581;font-size:13px}
+.styleHead{margin:7px 0 4px}.styleHead .allTone[aria-expanded=true]{color:var(--deep)}
+.shortlist,.moreTones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.moreTones{margin-top:8px}
+#inside .shortlist .tone,#inside .moreTones .tone{min-height:46px;gap:8px;font-size:13px;font-weight:530;padding:8px 11px;text-align:left}
+.shortlist .tone i.chip,.moreTones .tone i.chip{width:21px;height:21px;flex:none}
+.bottomBar{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);background:#fff}
+.bottomBar .primary{flex:none;min-width:169px;gap:6px}
+.bottomBar .lineBtn{gap:6px}
+.sampleSet + .bottomBar{position:sticky;bottom:-23px;padding-bottom:17px;color:var(--muted);font-size:13px}
+.ticket{margin:14px 0;padding-block:4px}
+.ticket>div{flex:1;line-height:1.5}
+.ticket img{width:111px;height:65px;object-fit:cover;border-radius:9px}
+.ticket p{font-size:13px;margin-top:4px}
+.inputs small{font-size:12px;color:#687a95;margin-left:8px;font-weight:470}
+.typeChoice{margin:3px 0 14px}
+.typeChoice label{display:inline-flex;align-items:center;gap:8px;font-weight:550;color:var(--deep)}
+.typeChoice input{width:17px;height:17px;accent-color:var(--blue)}
+#inside p.extraHelp{margin-top:5px;color:var(--muted);font-size:13px}
+.method,.sendMethod{display:flex;gap:3px;align-items:stretch;padding:4px;background:#f0f4fa;border-radius:11px;margin:16px 0 7px}
+.method button,.sendMethod button{min-height:38px;flex:1;line-height:1.4;padding:5px;border-radius:8px;font-size:13px;color:#455c78}
+.method button[aria-pressed=true],.sendMethod button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #27487b19;color:var(--blue);font-weight:620}
+.noteLine,#sendTo,.justSample{font-size:13px;color:var(--muted);line-height:1.55}
+#sendTo{margin-top:5px}
+.justSample{justify-content:center;padding-top:5px}
+#checkText{margin:9px 0 2px}
+textarea[readonly]{overflow-wrap:anywhere;white-space:pre-wrap}
+#copyhelp:empty{display:none}
+#modal #toast{position:sticky;bottom:10px;margin:5px auto;translate:none;left:auto}
+@media(max-width:1080px){.repo{display:none}.liveTools #linkItem span{display:none}}
+@media(max-width:900px){.foot{flex-wrap:wrap}.foot .tip{max-width:calc(100% - 139px)}.foot #linkItem span{display:none}.onboard{font-size:13px}.onboard>span{display:none}.liveTools span{display:none}}
+@media(max-width:760px){
+ .quickStart{gap:5px;margin-top:8px;flex-wrap:wrap}
+ .onboard{gap:8px;justify-content:space-between}
+ #walk,#fullIndex,#browseNow{font-size:12px;min-height:35px}
+ #walk{padding-inline:9px;gap:4px}#fullIndex{gap:3px}
+ #fullIndex .ico{height:13px;width:13px}
+ #browseNow{margin:0 0 0 auto}
+ #feature{margin-top:9px}
+ #feature .context{display:flex;flex-direction:column}
+ #feature .context .pair{order:4;margin-top:4px}
+ #feature .actions{margin-top:14px}
+ .foot{min-height:38px}.tip{font-size:12px}.foot .tip{max-width:calc(100% - 118px)}
+ .liveTools button{height:38px;min-width:35px}
+ .liveTools span{display:none}
+ .eyeline{margin-top:1px}
+ footer{display:flex;flex-wrap:wrap;gap:4px 16px}footer>div{flex-basis:100%}
+ .byPurpose{grid-template-columns:1fr}
+ .byPurpose .typeOption{min-height:unset;padding:10px 0}
+ .byPurpose .typeOption>img,.typeOption>img{width:86px}
+ .typeOption{gap:10px}.typeOption .rowLabel strong{font-size:15px}
+ .typeOption .rowLabel span{font-size:12px}.typeOption>b{font-size:15px}
+ #modal.chooser,#modal.overview{width:calc(100% - 18px);max-width:none;max-height:95svh;border-radius:17px}
+ #modal.chooser #inside,#modal.overview #inside{padding:5px 16px 15px}
+ #modal.chooser .dlgHead,#modal.overview .dlgHead{padding:13px 16px 9px}
+ #modal.chooser .dlgHead h2{font-size:20px}
+ .path{gap:3px;justify-content:space-between;padding-bottom:8px}
+ .progressPart{flex:none;gap:4px;font-size:12.5px}
+ .progressPart span{width:19px;height:19px;font-size:12px}
+ .progressPart:not(:last-child):after{display:none}
+ .whichHint,.catalogNote,.askLink{margin:10px 0 3px;font-size:13px}
+ .sampleSet{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .sampleSet+.bottomBar{bottom:-16px;padding-bottom:12px}
+ .scope{gap:6px}.scope button{font-size:12px;padding-inline:10px}
+ .sampleOption strong{font-size:14px}.sampleOption small{font-size:12px}
+ .trialHead strong,.ticket strong,.styleHead strong{font-size:15px}
+ .shortlist,.moreTones{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #inside .shortlist .tone,#inside .moreTones .tone{padding-inline:8px;min-height:42px}
+ .bottomBar{gap:8px}.bottomBar .primary{min-width:unset;flex:1}
+ .ticket>img{width:78px;height:52px}
+ .method button,.sendMethod button{font-size:12px;min-height:39px}
+ .trialHead,.styleHead,.ticket{gap:8px}.trialHead button,.styleHead button{font-size:12px}
+ #inside .inputs{font-size:14px}#inside textarea[readonly]{font-size:14px}
+}
+@media(max-width:410px){.onboard{gap:5px}#browseNow{font-size:11.5px;gap:0}#fullIndex{font-size:12px}.typeOption>img{width:72px}.typeOption .rowLabel strong{font-size:14px}}
+@media(max-width:365px){.path{gap:2px}.progressPart{font-size:12px}.progressPart span{height:16px;width:16px;font-size:10px}.progressPart{gap:2px}.progressPart .ico{width:12px;height:12px}.byPurpose .typeOption>img{width:68px}.catalogList .typeOption{gap:7px}.catalogList .typeOption>img{width:50px}.typeOption .rowLabel span{font-size:11.5px}.bottomBar button{font-size:12px!important}#browseNow{font-size:0;padding:0 2px}#browseNow .ico{height:17px;width:17px}.trialHead strong{font-size:14px}.ticket img{display:none}.sendMethod button{padding-inline:1px;font-size:11.5px}.shortlist .tone i.chip,.moreTones .tone i.chip{width:14px;height:14px}}
+
+#myPlan{display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:13px;line-height:1.5;color:var(--deep);background:var(--soft);border-radius:8px;margin-top:14px;padding:6px 12px}
+#myPlan button{white-space:nowrap;min-height:30px;font-size:12px;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+#myPlan:not([hidden]) + .actions{margin-top:12px}
+.ticket .pickedVisual{flex:none;width:110px;height:65px;border-radius:8px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.ticket .pickedVisual>img{display:block;width:100%;height:100%;border-radius:0;object-fit:cover}
+.ticket .pickedVisual i.chip{display:block;width:100%;height:100%}
+.listing .piece .pick[aria-current=true] .cover{box-shadow:none}
+.listing .pick[aria-current=true] .name{color:var(--ink)}
+@media(max-width:760px){
+ #fullIndex{margin:0 auto}.catalogWide{display:none}
+ .ticket .pickedVisual{width:78px;height:52px}
+ #browseNow{padding:0 2px;font-size:12px}
+ .quickStart{column-gap:3px}
+ .listing #fullIndex{margin-left:auto;margin-right:0}
+}
+@media(max-width:365px){
+ .ticket .pickedVisual{width:52px;height:40px}
+ #browseNow{font-size:11.5px}
+ #browseNow .ico{display:none}
+ .progressPart span{height:18px;width:18px}
+ #fullIndex .ico{display:none}
+}
+
+/* 用户记得名字或效果时，直接筛到一款，查阅后可保留筛选返回。 */
+.allLines,#returnList,.hitsLine button,.refBack{color:var(--blue);gap:6px;font-weight:590;min-height:38px}
+.allLines{padding:10px 14px;width:100%;background:var(--soft);border-radius:10px;margin:7px 0}
+.allLines .ico,#returnList .ico{width:16px;height:16px}
+.allLines .ico:last-child{margin-left:auto}
+#returnList{margin-bottom:6px;font-size:13px}
+body.large #returnList{display:none}
+#tune .chooseAll{color:var(--blue);background:#f6f9ff;border-color:#d6e3fb}
+#tune .chooseAll:hover,.allLines:hover{background:#e4efff}
+.catalogTools{display:grid;gap:10px}
+.catalogTools>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.catalogTools select,.catalogTools input,#matchPage{width:100%;min-width:0;padding:9px 12px;line-height:1.5;border:1px solid #d0dced;border-radius:10px;background:#fff;min-height:44px;color:var(--ink)}
+.catalogTools input{background:#f5f8fd}
+.catalogTools input::placeholder{color:#566987}
+.catalogTools select:disabled{opacity:1;color:var(--muted);background:var(--surface);cursor:default}
+.hitsLine{display:flex;align-items:center;justify-content:space-between;margin:5px 0 3px;font-size:13px}
+#matchTotal{font-weight:640;color:var(--ink)}
+.matchLine{display:grid;min-height:49px;grid-template-columns:80px minmax(0,1fr) 120px 19px;width:100%;gap:8px;line-height:1.48;border-top:1px solid var(--line);padding:7px 1px;text-align:left}
+.matchLine:last-child{border-bottom:1px solid var(--line)}
+.matchLine:hover{background:#f6f9ff}
+.matchLine strong{color:var(--ink);font-size:15px;font-weight:580}
+.matchLine:hover strong{color:var(--blue)}
+.matchLine .ico{width:16px;height:16px}
+.matchLine .rowTone,.matchLine .rowKind{font-size:13px;color:var(--muted)}
+.matchLine .rowTone{display:flex;align-items:center;gap:7px}
+.rowTone .chip{border-radius:50%;height:16px;width:16px;flex:none;box-shadow:inset 0 0 0 1px #10245114}
+#matchPages{display:flex;justify-content:space-between;align-items:center;gap:3px;font-size:13px;margin:16px 0 4px}
+#matchPage{max-width:58px;min-height:37px;padding:4px 6px;text-align:center;appearance:textfield;font-variant-numeric:tabular-nums}
+#matchPage::-webkit-outer-spin-button,#matchPage::-webkit-inner-spin-button{appearance:none}
+#matchPages:empty{margin-top:7px}
+.zeroHelp{padding:28px 12px;text-align:center;background:var(--surface);border-radius:9px}
+@media(max-width:610px){
+ .matchLine{grid-template-columns:55px minmax(0,1fr) 89px 15px;gap:6px;min-height:51px}
+ .matchLine strong{font-size:14px}
+ .matchLine .rowTone,.matchLine .rowKind{font-size:12px}
+ .catalogTools>div,.catalogTools{gap:7px}
+ .catalogTools select{font-size:13px;padding:6px 7px}
+ .catalogTools input{font-size:16px;padding-inline:9px}
+ .catalogTools input::placeholder{font-size:13px}
+ #inside #matchPages button{padding-inline:11px;min-height:41px;font-size:13px}
+ #matchPage{font-size:16px}
+ .rowTone .chip{width:14px;height:14px}
+ .collection:has(.chooseAll){flex-wrap:wrap}
+ .collection:has(.chooseAll) #tune{margin-top:3px}
+}
+@media(max-width:365px){
+ .matchLine{grid-template-columns:51px minmax(0,1fr) 66px 13px;gap:4px}
+ .matchLine strong{font-size:13px}
+ .rowTone .chip{display:none}
+ #matchPage{max-width:45px}
+ #inside #matchPages button{padding-inline:7px}
+ #matchPages{font-size:12px}
+ .catalogTools select{padding:5px 3px;font-size:12px}
+}
+</style></head>
+<body>
+<header class="bar"><div class="wrap top">
+<button class="wordmark" id="brand" aria-label="夏夏设计工坊，回到精选">
+<svg viewBox="0 0 42 42" width="40" height="40" fill="none" aria-hidden="true"><g fill="#174ee8"><path id="wing" d="M18 1C23 1 26 5 25 11L22 20C21 24 16 23 13 19L7 10Q5 6 9 4Z"/><use href="#wing" transform="rotate(90 21 21)"/><use href="#wing" transform="rotate(180 21 21)"/><use href="#wing" transform="rotate(270 21 21)"/></g><path d="m21 11 2.1 7.9L31 21l-7.9 2.1L21 31l-2.1-7.9L11 21l7.9-2.1Z" fill="#f9fbff"/></svg><span>夏夏设计工坊</span></button>
+<div class="query"><div class="search"><i data-icon="search"></i><input id="find" type="search" placeholder="搜效果，比如「水墨 PPT」" aria-label="搜索组件、风格或用途" spellcheck="false" autocomplete="off"><button id="resetFind" hidden aria-label="清除搜索"><i data-icon="close"></i></button><kbd>/</kbd><button id="assistTop" title="写一句需求，复制提示词，让 AI 帮你选"><i data-icon="spark"></i>写提示词</button></div>
+<div class="suggest" id="suggest" hidden><p>说说你想做什么</p><div id="suggestions"></div><small>搜索只在本机进行。选好后再复制提示词。</small></div></div>
+<div class="navTools"><a class="repo" href="https://github.com/xiaxia-motion/xiaxia-design-skill" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 仓库">GitHub<i data-icon="link"></i></a><button id="saved" aria-pressed="false"><i data-icon="heart"></i>收藏<span id="total" hidden></span></button><button id="help"><i data-icon="info"></i><span>怎么用</span></button></div></div>
+<nav id="nav" class="wrap" aria-label="类型"></nav></header>
+<main class="wrap">
+<noscript>请开启 JavaScript 后查看互动效果。也可以直接到 <a href="https://github.com/xiaxia-motion/xiaxia-design-skill">GitHub 首页</a>复制完整提示词。</noscript>
+<div class="quickStart">
+<div class="onboard"><button id="walk" data-go="walk"><i data-icon="spark"></i>跟着选</button><span>先试效果，满意后下载，或复制给 AI。</span><button id="fullIndex" data-go="catalog"><span class="catalogWide">看全部 </span>4,020 种组合<i data-icon="chevron"></i></button></div>
+<button id="browseNow"></button></div><section id="feature" aria-label="当前选择">
+<div class="live" id="live">
+<button id="returnList" data-go="list-resume" hidden><i data-icon="left"></i>返回筛选结果</button><div id="stage" aria-label="互动预览"></div>
+<div class="foot"><div class="tip"><i data-icon="hand"></i><span id="try"></span></div><div class="liveTools"><button id="linkItem" aria-label="复制此款链接" title="复制此款链接"><i data-icon="link"></i><span>分享</span></button><button id="resetFrame" aria-label="重新载入预览" title="重新载入预览"><i data-icon="reset"></i></button><button id="expand" aria-label="放大预览" title="放大预览"><i data-icon="expand"></i><span>放大</span></button></div></div></div>
+<aside class="context">
+<div class="eyeline"><span id="kicker"></span><div class="arrows"><button id="back" aria-label="上一件"><i data-icon="left"></i></button><button id="next" aria-label="下一件"><i data-icon="right"></i></button></div></div>
+<div class="headline"><h1 id="title"></h1><button id="fav" aria-pressed="false" title="收藏这个版本" aria-label="收藏这个版本"><i data-icon="heart"></i></button></div>
+<p id="intro"></p>
+<div id="switcher" hidden></div>
+<div class="pair"><div class="pairTop"><h2 id="pairTitle">搭配建议</h2></div><p id="advice"></p><div id="links"></div></div>
+<div id="myPlan" hidden><span></span><button type="button" id="resetPlan">恢复原版</button></div><div class="actions"><button id="copy" class="primary"><i data-icon="copy"></i>复制提示词</button><button id="view" aria-label="查看或补充指令" title="查看或补充指令"><i data-icon="edit"></i>改需求</button></div>
+<div class="after"><button id="download"><i data-icon="down"></i><span>保存示例</span></button><button id="how">怎么用 Skill<i data-icon="right"></i></button></div>
+</aside></section>
+<section class="browse" id="browse">
+<div class="collection"><div><h2 id="result">按用途挑选</h2><p id="explain"></p></div><div id="tune"></div></div>
+<div id="filters"></div><div id="grid"></div>
+</section>
+<footer><div>夏夏设计工坊　<span>Skill v3.0.0</span></div><button data-go="walk">跟着选</button><button id="count">4,020 种组合怎么算的？</button><button id="toTop">回到顶部<i data-icon="up"></i></button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dlgTitle"><div class="dlgHead"><h2 id="dlgTitle"></h2><button id="closeDialog" aria-label="关闭"><i data-icon="close"></i></button></div><div id="inside"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script>const D={"styles":{"glass":["液态玻璃","Liquid Glass","透镜游移捕捉高光，透明轮廓随指尖偏折","bbd8fd","f1f8ff","102c56","1457cf"],"minimal":["黑白极简","Mono Minimal","发丝线和宽留白，光标移动让对齐标尺显影","f5f5f3","ffffff","1c1c1c","161616"],"brut":["新粗野主义","Neo Brutalism","实线厚框与硬投影，按下按钮移进自己的影子","ffe05f","fffef5","171314","f9538c"],"analog":["复古拟物","Skeuomorphism","木纹蒙皮与切削金属，背景电平针跟随操作","675343","e9ddc5","392d22","9c4416"],"soft":["新拟物","Neumorphism","漫反射双向投影，按下时从浮雕转为凹刻","dce4ee","dce4ee","374662","395bb1"],"jelly":["果冻软糖","Jelly Garden","糖衣反光与柔软边缘，弹性果粒在触点周围散开","ffe8e2","fff8f4","592625","c33e38"],"swiss":["瑞士网格","Swiss Grid","红色定位块与模数网格，横纵线响应位置校准","efeee7","f8f7f2","161716","ce2d16"],"bauhaus":["包豪斯构成","Bauhaus","红黄蓝原色几何，操作时圆与三角绕轴咬合","f3e8ca","fff7e8","231e19","145195"],"ink":["留白水墨","Sumi Ink","远近山峦随景深错位，朱砂点落在浅色宣纸上","e9e8dc","f8f7ee","262d2c","9f3026"],"pixel":["像素街机","Pixel Arcade","方格逐级亮起，八位像素触发离散跃迁","212447","2e3363","fff4d7","ffc955"],"metal":["精密金属","Machined Metal","拉丝高光沿着刻度移动，双层切边模拟金属面板","a4acb6","e1e4e6","252c37","315c89"],"print":["双色孔版","Riso Print","双色网点错版，叠印圆随操作分离与重合","f3e1c7","fff0d9","213662","1b4298"],"terminal":["磷光终端","Phosphor Terminal","磷光字符与扫描行，触控让脉冲穿过终端","061710","0a2219","b1f4c0","59ef94"],"paper":["手工剪纸","Paper Cutout","切纸层逐层错落，游标牵动明暗不同的叠纸边缘","f7b891","fff6e8","542d30","a23d29"],"aurora":["极光弥散","Aurora Bloom","发光色带沿谐波扭动，冷调余辉透过暗色面板","10132d","1b2340","f1faff","7df1dc"],"news":["报刊社论","Editorial","报纸衬线与双线分栏，空白边栏随鼠标进行圈注","e1ded2","f6f3ea","27221c","853729"],"memphis":["孟菲斯","Memphis","波浪折线与散落彩屑，被拨动的图形绕着手指旋转","f6cde2","fffbf3","262149","5739c7"],"clay":["黏土浮雕","Claymorphism","软厚边与底部压痕，陶土小球受力形变再回弹","c3b3fa","f9f2ff","412753","773dc1"],"blueprint":["工程蓝图","Blueprint","浅色制图格与十字定位，操作时引出双向标尺","193d7e","17458c","eaf5ff","bce8ff"],"eink":["电子墨水","E Ink","网点纸纤维和单色描边，局部反白后恢复墨迹","dfdfd8","edede7","18191a","202223"],"y2k":["千禧镭射","Y2K Chrome","镭射光盘随角度分色，星芒沿抛光边缘游走","c4beed","f4f0ff","402457","6d20be"],"deco":["装饰艺术","Art Deco","黄铜双框与放射扇面，角度控制扇形开合","16282b","183236","f8e9c3","efcb85"],"cork":["软木手账","Pinboard","纤维底与固定纸签，彩色图钉之间的细绳随指尖绷紧","c49360","fff6c9","4d3219","864122"],"neon":["霓虹灯管","Neon Tube","霓虹套管与辉光折线，灯管分段追逐触点","170e27","20152e","fceaff","ff91dc"],"ocean":["深海声呐","Sonar","同心声波与扇形扫描，目标位置发回相位回声","042730","073941","e1ffff","51ecd8"],"linen":["亚麻刺绣","Textile","经纬线交叠成布纹，绣线沿触点缝出连续针脚","c4ccac","f8f5e9","2c3f31","356e4f"],"hud":["赛车仪表","Motorsport","倾斜速度条与荧光标识，位置改变转速灯亮起的段数","14161a","22252b","f7f7ed","ddff31"],"pop":["波普漫画","Pop Art","集中线与漫画气泡，触点成为放射焦点","67c8f7","fff8d7","251933","c12a4f"],"wood":["木刻年轮","Woodcut","深浅木刻线绕过树节，重心漂移改变年轮的密度","e5bc86","ffedce","4a2b19","824426"],"orbit":["宇宙轨道","Orbital","椭圆轨迹与远近星点，卫星绕焦点分层公转","090f22","141d34","f0f3ff","aabfff"],"ticket":["票据档案","Ticket Stub","断线齿孔与条码纸带，检票光束横向核对票根","f4c054","fffcef","372919","ae3c24"],"minimaljp":["侘寂庭院","Wabi Sabi","枯山水砂纹避让石块，留白区的耙痕跟随重心","d8d2c4","f3f0e8","423c33","655d39"],"cyber":["赛博切角","Cyberpunk","切角面板与电路引线，信号沿折角线路依次点亮","121225","202039","eceeff","7bf5ff"],"pastel":["粉彩粉笔","Chalk Pastel","颗粒笔触与蜡笔色块，圆弧随触点移动继续涂写","d5dfec","fffafa","48374c","98436c"],"synth":["合成波","Synthwave","落日栅线与透视网格，地平线响应指针高度","20143a","251944","ffefff","ffabac"],"bento":["分格便当","Bento","不同尺度的模块拼接，附近格子依次吸附放大","e7ebf1","ffffff","17243b","354fbe"],"circuit":["透明电路","Circuit Board","圆形焊点与印刷走线，流动电荷逐条跨过节点","133e37","195348","e5fff4","d1f287"],"botanic":["植物图谱","Botanical","对生叶和叶脉围绕边缘，枝梢向触点生长","dce7cf","f8f9ec","213d2a","32633e"],"film":["电影胶片","Cinema Film","片孔与帧标记组成胶片，拨动后片带沿横轴推进","252322","312f2b","fff3d9","f9bb72"],"fold":["折纸几何","Origami","三角色面沿折痕相接，指尖拉动相邻顶点变换明暗","b2d8dc","f2ffff","1d3c4d","226785"]},"roles":{"player":"播放控制","precision":"变速精调尺","favorite":"收藏按钮","knob":"旋钮","switch":"开关","gallery":"轮播画廊","dock":"邻近放大工具坞","bars":"分项柱状图","line":"趋势折线","flip-card":"翻面卡片","month":"月历选日","slider":"滑杆","network":"关系网络","keypad":"数字键盘","rank-table":"表格排序","dialog":"可撤回确认弹窗","bottom-nav":"底部导航","segments":"分段选择","arrange":"手动调整排序","gauge":"指标仪表盘","sheet":"可拖动动作面板","hold-confirm":"长按确认","rating":"星级评价","area":"面积走势","radar":"多维雷达","rewind":"倒计时撤销条","radio-cards":"单选卡","tabs":"标签页","folding":"折叠面板","command":"快捷指令面板","dropdown":"下拉菜单","folders":"树形目录","wizard":"步骤向导","notices":"叠放通知中心","download":"下载进度按钮","passphrase":"口令可见性与强度","suggest":"联想搜索","moments":"节点时间轴","versus":"双项对照条","lens":"透视探照镜","chips":"多选标签","pagination":"分页器","stepper":"数量步进","curtain":"前后对比滑幕","breadcrumbs":"面包屑","heat":"密度热图","ring":"环形构成","entry":"行内校验表单","scatter":"样本散点","inline":"行内换算器"},"fx":{"xs-lab-reaction-fan":["弧形表情反应","轻点笑脸点赞，长按后沿扇面滑动，松手选中，滑出取消。按 ↑ 展开、← → 选取、回车确认，右下角可调参数。"],"xs-lab-jelly-orchard":["果冻切片游乐场","拖动四颗果冻，看切片碰撞、挤压和回弹。点击或按回车切换果盘。"],"xs-lab-morph-toolbar":["折叠式编辑工具栏","在明信片上画线、改色、换标题，切换工具时整条操作栏连续变形。可盖上邮戳并导出本地矢量图，按 Esc 收起。"],"xs-particles-local-nebula":["倾斜星云与金色航迹","移动改变星盘视角，轻点让金色光束掠过云层，俯冲到星核再飞出。"],"xs-particles-local-dandelion":["月下蒲公英","移动指针让花茎弯向风，点击吹开一束带绒伞的种子，静候它再次聚拢。"],"xs-particles-local-floating-ink":["九涡浮墨","移动指尖拨动金色细纹，点按让同一批颜料回到落点，再沿九涡铺开。"],"xs-particles-local-voyage":["折纸光舟 · 归港","移动指针调整航向，轻点放出两束花火。光舟驶过，水面会接住倒影。"],"xs-particles-local-luminous-bloom":["银丝花盏","移动指针看花瓣错落的弧面，点击让三层花瓣依次收拢、重新舒展。"],"xs-particles-local-flame":["流焰五重奏","移动指针牵引焰心，点击激起一阵高温火浪和金色余烬。"],"xs-particles-local-pinwheel":["繁花四叶风车","移动指针轻摇花杆，点按借一阵风旋起风车，花瓣沿叶尖切线飞散。"],"xs-particles-local-flock":["流光群鸟","拖动引领金蓝双翼转向，点按让鸟群化作四道流光再聚回。"],"xs-particles-local-synapse":["神经簇与金色突触","移动查看九簇神经元的空间层次，点按一个节点，让珊瑚色信号沿真实突触向外分路。"],"xs-particles-medusa":["深海荧光水母","移动指针牵引水母，点击激活触须上流动的荧光。"],"xs-particles-water-garden":["锦鲤涟漪","移动指针引导鱼群，点击水面投下鱼食，观察游向和涟漪。"],"xs-particles-event-horizon":["黑洞吸积盘与粒子耀斑","拖动改变吸积盘的倾角，点击触发一圈向外扩散的耀斑。"],"xs-particles-aurora-fjord":["极光峡湾","左右拖动揉开极光帘幕，点击让带电粒子加速落向山谷。"],"xs-particles-celebration":["礼花星瀑","点按任意位置绽放一朵礼花，移动时金色光屑沿指尖坠落。"],"xs-particles-chromatic-prism":["棱镜光谱","上下移动改变入射光的位置，点击让一束粒子脉冲经棱镜折射。"],"xs-particles-firefly-grove":["萤火秘境","在林间移动聚拢萤火，点击让它们从光斑四周飞散。"],"xs-particles-flux":["磁极流线","拖动调整两极位置，点按反转流线与粒子行进方向。"],"xs-particles-morpho":["蓝闪蝶鳞粉","左右移动改变双翼姿态，点按释放一阵闪烁的蓝色鳞粉。"],"xs-particles-phase-wave":["频谱潮汐","上下移动调整波幅，点击让一束亮波沿点阵穿过。"],"xs-particles-phyllotaxis":["花序与种子","拖动改变花盘的排列角，点击让花瓣乘风散开再归位。"],"xs-particles-ridge-map":["山脊等高线","移动查看地形起伏，点击激起环形波纹，观察山脊逐层回落。"],"xs-particles-soap-film":["虹彩泡膜","划过气泡观察薄膜折光，点击让最近的泡泡破裂成水珠。"],"xs-particles-solar-clock":["星仪刻度","上下拖动错开星轨相位，点击令刻度滑动到下一组天体方位。"],"xs-particles-trefoil":["三叶空间结","拖动旋转三维粒子结，点击让珠链暂时解开并重新收束。"],"xs-particles-type-dust":["点阵字浪","划过字母驱散墨点，点击让粒子重排成另一个单词。"],"28-volume-subwoofer":["振膜低音炮音量","拖动调节模拟音量"],"28-volume-spectrum":["频谱声柱墙音量","拖动调节模拟音量"],"28-volume-brutal":["粗野爆音筒音量","拖动调节模拟音量"],"28-volume-string":["拨弦声波轨音量","拖动调节模拟音量"],"28-volume-glass":["玻璃声波杯音量","拖动调节模拟音量"],"28-volume-dbmeter":["复古分贝针表音量","拖动调节模拟音量"],"28-volume-louvers":["建筑百叶调音板音量","拖动调节模拟音量"],"28-volume-fader":["电动控台推子音量","拖动调节模拟音量"],"28-volume-fork":["建筑音叉共鸣箱音量","拖动调节模拟音量"],"27-progress-liquid":["液态玻璃管进度条","拖动进度，观察材质变化"],"27-progress-fuse":["引信爆燃进度条","拖动进度，观察材质变化"],"27-progress-zipper":["金属拉链进度条","拖动进度，观察材质变化"],"27-progress-ink":["宣纸水墨进度条","拖动进度，观察材质变化"],"27-progress-laser":["激光灼刻进度条","拖动进度，观察材质变化"],"27-progress-flap":["多米诺翻牌进度条","拖动进度，观察材质变化"],"27-progress-magma":["熔岩能量舱进度条","拖动进度，观察材质变化"],"27-progress-jelly":["果冻糖霜进度条","拖动进度，观察材质变化"],"27-progress-cyber":["全息霓虹过载进度条","拖动进度，观察材质变化"],"26-switch-jelly":["果冻弹跳开关","点击开关切换状态"],"26-switch-sky":["昼夜穹顶开关","点击开关切换状态"],"26-switch-glass":["液态玻璃开关","点击开关切换状态"],"26-switch-metal":["金属拨杆开关","点击开关切换状态"],"26-switch-lamp":["拉绳台灯开关","点击开关切换状态"],"26-switch-brutal":["粗野积木开关","点击开关切换状态"],"26-switch-pixel":["像素掌机开关","点击开关切换状态"],"26-switch-flap":["机械翻牌开关","点击开关切换状态"],"26-switch-cyber":["全息赛博开关","点击开关切换状态"],"22-keyboard-typewriter":["高定复古打字机","点击键帽或使用键盘输入"],"22-keyboard-cat":["小猫陪打字","点击键帽或使用键盘输入"],"22-keyboard-garden":["字母花园","点击键帽或使用键盘输入"],"22-keyboard-melody":["旋律键盘","点击键帽或使用键盘输入"],"22-keyboard-laser":["激光输入框","点击键帽或使用键盘输入"]},"site":{"portfolio":["作品集","作品筛选、画廊与联系",["glass","swiss","film"]],"company":["企业官网","业务介绍、合作流程与咨询单",["minimaljp","ink","blueprint"]],"product":["产品展示","多角度展示、细节与问答",["swiss","metal","bauhaus"]],"store":["小商店","商品筛选、购物袋与本地清单",["bento","brut","botanic"]],"blog":["个人博客","文章搜索、阅读与收藏",["news","ink","orbit"]],"cafe":["咖啡菜单","饮品筛选、数量与点单清单",["linen","minimaljp","deco"]],"music":["音乐小站","曲目故事、完整播放器与本地导入",["aurora","glass","synth"]]},"slideStyles":{"aurora":["极光银环","080E26","F3FAFF","83E9FF","A699FF","4082FA"],"eclipse":["日蚀光晕","241522","FFF6E9","FFA484","FFD9A6","ED4564"],"prism":["冰川棱镜","EAF2FB","07234B","084BBA","439FE0","78D6CE"],"vinyl":["黑胶回放","241E20","FCEFE3","FFB155","FF7956","EBDFCB"],"silk":["丝绸光幕","220E31","FBF0FF","F4B2FF","E98198","A263FF"],"ink":["山水长卷","F6F2E8","18372F","A43522","428175","8DB2A6"],"bamboo":["竹影听风","EBF1E7","132E23","206348","A2442B","6A9958"],"lotus":["荷塘月色","FBF0E7","4D2637","A42B49","308580","E59791"],"crane":["云鹤衔日","1D3144","F6EDD9","FFC892","E76043","A4D9D4"],"fan":["折扇春秋","F7ECDA","422A23","9C2F1A","B18032","E5AE53"],"bauhaus":["包豪斯构成","F8F1DC","181923","BE3216","1946B7","F4B720"],"signal":["路标信号","F5EDDC","141F37","123EB9","EC4629","FFC429"],"paper":["拼贴画室","FFEBDD","461D2F","A43644","168782","FA974B"],"arch":["拱廊回响","ECE3D6","252B2A","8D3E1C","275E57","E8A559"],"sport":["赛道切片","142F68","FDFEF8","FAE54A","FF7256","5CB2FF"],"atlas":["翠岭等高线","063D38","F6F5D9","D1EF82","63D9A5","FFD976"],"delta":["河口三角洲","ECF4ED","133942","02595E","56B199","EAB957"],"metro":["城市轨道","F2F0E7","222524","B02E24","2356BD","E7AE32"],"stars":["星座地图","0B1830","F2F6FB","D1B8FF","79C4F7","F8DB78"],"island":["珊瑚岛屿","094968","FFF9D9","FFD68B","55DAD0","FF8056"],"bloom":["紫藤花序","EFE8FF","391C65","6030AB","EE72A2","A583EB"],"pearl":["珍珠泡沫","FAECF5","4B1B3E","8C306C","819AFF","E8A1C4"],"cherry":["夏日樱桃","FFF0D8","571932","A3213B","175937","F26C65"],"iris":["镜头光圈","1D213B","F3F3FF","B1C3FF","A783FF","FF88B0"],"shell":["贝壳螺旋","F8E7DE","592719","AA3C1B","C4855E","ECAD90"],"circuit":["电路迷宫","031E23","DFFCF2","5AFFB9","4ECCC6","B3D953"],"pulse":["心跳脉冲","260C24","FFF1F2","FF8EA7","B447A0","FFA358"],"spectrum":["彩色频谱","101018","F4F4FF","76DBFF","C663EF","FF9655"],"mesh":["数字风洞","101744","F2F5FF","87E6FF","5A86FC","E3B4FE"],"orbit":["卫星轨道","E8EFF8","102840","104EAB","3097D0","ECA04B"],"sunrise":["山谷日出","FFEDCF","492920","9F3218","E97443","F6B331"],"ocean":["海上风帆","DEEFF7","0B3751","005975","2299BE","F47742"],"desert":["沙丘驼影","F7DBB7","512311","953C24","E89A4D","C46031"],"forest":["松林晨雾","133634","F4F7DD","D9ECA2","7AB191","D5AA5F"],"alpine":["雪线之上","DAEAF4","133052","174579","5686B2","E37056"],"tower":["流光唱塔","161E36","E3F6FF","73ECFF","748DFB","B489FF"],"stairs":["进阶阶梯","FCEDD7","301D2E","AC323A","173A79","ED843B"],"box":["城市幕墙","EFF3E8","1B3130","16625A","DB5946","EABC36"],"origami":["折纸飞鸟","F1EDE8","201D35","4523A1","9882F3","FC6448"],"cube":["空间魔方","171E28","F1F9F8","BDF16D","349F8C","FFAB5C"]},"slides":{"cover":["首页","大标题与副标题"],"agenda":["目录","分栏条目索引"],"chapter":["章节","章节数字与章节引言"],"summary":["概览","重点结论与论据"],"split":["左右双栏","两项观点的并排叙述"],"quote":["引言","大字引文和署名"],"metric":["指标","关键数字与三项拆解"],"data":["横向条形","数值按行比较"],"columns":["纵向柱形","柱高反映数值比例"],"trend":["趋势","折线标出各项变化"],"share":["构成","百分比分段及图例"],"matrix":["四象限","分区归纳四项观察"],"table":["明细表","栏目数值与说明"],"process":["路线图","顺序节点与阶段动作"],"steps":["阶梯","递进关系图"],"funnel":["漏斗","逐层收窄的四级示意"],"cycle":["循环","四步闭环流程"],"pyramid":["金字塔","自下而上的三层结构"],"hub":["关系图","中心主题与四个分支"],"compare":["前后对照","从早期方案到当前方案"],"lesson":["课程","一项核心知识与练习清单"],"faq":["问答","逐项对照问题与解答"],"plan":["计划","时间网格及阶段排期"],"closing":["结尾","总结与下一步"],"background":["留白背景","保留可编辑的主题插画"]},"posters":{"video":["视频封面","把晚霞装进播放器","给一首歌，做一个会动的封面","3:4"],"note":["知识卡片","留白的三种用法","划分层次　引导视线　留出呼吸","3:4"],"product":["产品发布","微光阅读灯","从书桌到床头，轻轻转动就能调光","4:3"],"podcast":["播客封面","下班后的两小时","聊聊工作以外，最想做的那件事","1:1"],"event":["活动海报","海边音乐会","周六傍晚六点　白沙湾草地","3:4"],"quote":["每日金句","慢慢走，风景会等你。","清晨写给自己的一句话","3:4"],"news":["资讯头条","城市书房延长开放","周五起，夜间阅读区开放至十点","16:9"],"playlist":["音乐歌单","沿海公路","三首歌，陪你把车开到日落","3:4"],"book":["图书封面","山与海之间","一个建筑师的岛屿手记","3:4"],"invite":["邀请函","来春天里坐坐","四月的第一个周末　花园茶室","3:4"],"course":["课程海报","从零开始做动效","五节课，学会节奏、曲线和转场","4:3"],"album":["音乐专辑","回声档案","在陌生的城市，收集熟悉的声音","1:1"]},"scenes":{"aurora":"极光松原","tide":"暖日潮汐","ink":"烟雨叠山","bamboo":"竹影月白","dunes":"流金沙丘","sail":"云帆远洋","canyon":"青雾峡谷","lotus":"金鳞莲塘","grove":"晨光森林","alpine":"雪夜小屋","silk":"蚕丝浪涌","prism":"棱镜折光","bokeh":"迷离光斑","warp":"跃迁星轨","fiber":"光纤瀑布","fireworks":"烟火绽放","portal":"霓虹环廊","galaxy":"螺旋星系","eclipse":"日冕食相","meteor":"流星雨","jelly":"荧光水母","coral":"珊瑚花园","seed":"风中蒲公英","reed":"萤火芦苇","rain":"雨夜都市","atom":"电子云轨","grid":"落日网格","hypno":"黑白涡纹","fold":"折纸飞群","chrome":"液态银珠","bauhaus":"几何舞台","ribbon":"彩带穿梭","cube":"晶体方阵","wave":"律动声环","radar":"深海声呐","honey":"蜂巢信号","saturn":"行星光环","dna":"双螺旋","iris":"花瓣万象","sand":"星砂漏斗"},"layouts":{"full":"全景放映","left":"左侧留白","poster":"圆拱画报","lake":"水面倒影","strip":"胶片长卷","triptych":"错落三联","vinyl":"黑胶唱片","kaleido":"万花映镜","tv":"复古电视","clock":"悬浮时钟","prism":"棱镜切片","polaroid":"即显相纸"},"initial":{"site":{"portfolio":"glass","company":"minimaljp","product":"swiss","store":"bento","blog":"news","cafe":"linen","music":"aurora"},"ui":{"player":"glass","precision":"analog","favorite":"jelly","knob":"metal","switch":"soft","gallery":"film","dock":"glass","bars":"swiss","line":"aurora","flip-card":"paper","month":"ink","slider":"ocean","network":"orbit","keypad":"pixel","rank-table":"news","dialog":"pastel","bottom-nav":"brut","segments":"paper","arrange":"ticket","gauge":"hud","sheet":"cork","hold-confirm":"brut","rating":"minimaljp","area":"botanic","radar":"cyber","rewind":"memphis","radio-cards":"bento","tabs":"blueprint","folding":"print","command":"terminal","dropdown":"synth","folders":"fold","wizard":"deco","notices":"circuit","download":"neon","passphrase":"y2k","suggest":"wood","moments":"minimal","versus":"eink","lens":"pop","chips":"glass","pagination":"analog","stepper":"jelly","curtain":"film","breadcrumbs":"y2k","heat":"aurora","ring":"ink","entry":"swiss","scatter":"blueprint","inline":"metal"},"poster":{"video":"film","note":"minimaljp","product":"glass","podcast":"ink","event":"y2k","quote":"botanic","news":"news","playlist":"aurora","book":"swiss","invite":"deco","course":"paper","album":"bauhaus"},"ppt":{"cover":"crane","agenda":"signal","chapter":"metro","summary":"bloom","split":"iris","quote":"ink","metric":"eclipse","data":"atlas","columns":"origami","trend":"ocean","share":"cherry","matrix":"sport","table":"bamboo","process":"forest","steps":"stairs","funnel":"delta","cycle":"island","pyramid":"cube","hub":"stars","compare":"paper","lesson":"fan","faq":"vinyl","plan":"alpine","closing":"spectrum","background":"lotus"},"bg":{"aurora":"full","tide":"full","ink":"full","bamboo":"full","dunes":"full","sail":"full","canyon":"full","lotus":"full","grove":"full","alpine":"full","silk":"full","prism":"full","bokeh":"full","warp":"full","fiber":"full","fireworks":"full","portal":"full","galaxy":"full","eclipse":"full","meteor":"full","jelly":"full","coral":"full","seed":"full","reed":"full","rain":"full","atom":"full","grid":"full","hypno":"full","fold":"full","chrome":"full","bauhaus":"full","ribbon":"full","cube":"full","wave":"full","radar":"full","honey":"full","saturn":"full","dna":"full","iris":"full","sand":"full"}},"tags":{"app":["player","focus","journal"],"site":["portfolio","company","product","store","blog","music","cafe"],"ui":["player","precision","favorite","knob","switch","gallery","dock","bars","line","flip-card","month","slider","network","keypad","rank-table","dialog","bottom-nav","segments","arrange","gauge","sheet","hold-confirm","rating","area","radar","rewind","radio-cards","tabs","folding","command","dropdown","folders","wizard","notices","download","passphrase","suggest","moments","versus","lens","chips","pagination","stepper","curtain","breadcrumbs","heat","ring","entry","scatter","inline"],"fx":["xs-lab-reaction-fan","xs-lab-jelly-orchard","xs-lab-morph-toolbar","xs-particles-local-nebula","xs-particles-local-dandelion","xs-particles-local-floating-ink","xs-particles-local-voyage","xs-particles-local-luminous-bloom","xs-particles-local-flame","xs-particles-local-pinwheel","xs-particles-local-flock","xs-particles-local-synapse","xs-particles-medusa","xs-particles-water-garden","xs-particles-event-horizon","xs-particles-aurora-fjord","xs-particles-celebration","xs-particles-chromatic-prism","xs-particles-firefly-grove","xs-particles-flux","xs-particles-morpho","xs-particles-phase-wave","xs-particles-phyllotaxis","xs-particles-ridge-map","xs-particles-soap-film","xs-particles-solar-clock","xs-particles-trefoil","xs-particles-type-dust","28-volume-subwoofer","28-volume-spectrum","28-volume-brutal","28-volume-string","28-volume-glass","28-volume-dbmeter","28-volume-louvers","28-volume-fader","28-volume-fork","27-progress-liquid","27-progress-fuse","27-progress-zipper","27-progress-ink","27-progress-laser","27-progress-flap","27-progress-magma","27-progress-jelly","27-progress-cyber","26-switch-jelly","26-switch-sky","26-switch-glass","26-switch-metal","26-switch-lamp","26-switch-brutal","26-switch-pixel","26-switch-flap","26-switch-cyber","22-keyboard-typewriter","22-keyboard-cat","22-keyboard-garden","22-keyboard-melody","22-keyboard-laser"],"ppt":["cover","agenda","chapter","summary","split","quote","metric","data","columns","trend","share","matrix","table","process","steps","funnel","cycle","pyramid","hub","compare","lesson","faq","plan","closing","background"],"poster":["video","note","product","podcast","event","quote","news","playlist","book","invite","course","album"],"bg":["aurora","tide","ink","bamboo","dunes","sail","canyon","lotus","grove","alpine","silk","prism","bokeh","warp","fiber","fireworks","portal","galaxy","eclipse","meteor","jelly","coral","seed","reed","rain","atom","grid","hypno","fold","chrome","bauhaus","ribbon","cube","wave","radar","honey","saturn","dna","iris","sand"]},"version":"3.0.0","old":"用这个技能里的玻璃播放器模板做一台「落日邮局」。拖动进度能切换昼夜，还能导入自己的歌。\n请下载解压，按 SKILL.md 原样生成，只给我离线 HTML。不安装，不发布，不付费。\nhttps://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip","license":"MIT License\n\nCopyright (c) 2026 夏夏的AI灵感\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"},A={"app:player":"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","app:focus":"content/app_focus-b0cbec586ae3.bin","app:journal":"content/app_journal-4775a3f4fa5f.bin","fx:xs-lab-reaction-fan":"content/fx_xs-lab-reaction-fan-b94ff95feacb.bin","fx:xs-lab-jelly-orchard":"content/fx_xs-lab-jelly-orchard-bbff73854939.bin","fx:xs-lab-morph-toolbar":"content/fx_xs-lab-morph-toolbar-5c4c61a8862d.bin","fx:xs-particles-local-nebula":"content/fx_xs-particles-local-nebula-6bfbc1cd0b59.bin","fx:xs-particles-local-dandelion":"content/fx_xs-particles-local-dandelion-e4ad1a8a9cff.bin","fx:xs-particles-local-floating-ink":"content/fx_xs-particles-local-floating-ink-7ca2438b99a6.bin","fx:xs-particles-local-voyage":"content/fx_xs-particles-local-voyage-e6744c788758.bin","fx:xs-particles-local-luminous-bloom":"content/fx_xs-particles-local-luminous-bloom-6b769a32b90a.bin","fx:xs-particles-local-flame":"content/fx_xs-particles-local-flame-86ec9032df25.bin","fx:xs-particles-local-pinwheel":"content/fx_xs-particles-local-pinwheel-50a61fc3ecb2.bin","fx:xs-particles-local-flock":"content/fx_xs-particles-local-flock-077bcd8f34fb.bin","fx:xs-particles-local-synapse":"content/fx_xs-particles-local-synapse-dff9a4af9822.bin","fx:xs-particles-medusa":"content/fx_xs-particles-medusa-f38b78ebccc5.bin","fx:xs-particles-water-garden":"content/fx_xs-particles-water-garden-bf83f651f623.bin","fx:xs-particles-event-horizon":"content/fx_xs-particles-event-horizon-d7288d4e2f83.bin","fx:xs-particles-aurora-fjord":"content/fx_xs-particles-aurora-fjord-900da485a722.bin","fx:xs-particles-celebration":"content/fx_xs-particles-celebration-723b4659d9c9.bin","fx:xs-particles-chromatic-prism":"content/fx_xs-particles-chromatic-prism-585b10c5e778.bin","fx:xs-particles-firefly-grove":"content/fx_xs-particles-firefly-grove-9eeccecbf15d.bin","fx:xs-particles-flux":"content/fx_xs-particles-flux-74635cbfe461.bin","fx:xs-particles-morpho":"content/fx_xs-particles-morpho-805ebb09b833.bin","fx:xs-particles-phase-wave":"content/fx_xs-particles-phase-wave-15fe359dcf0f.bin","fx:xs-particles-phyllotaxis":"content/fx_xs-particles-phyllotaxis-7efbd2bd3efc.bin","fx:xs-particles-ridge-map":"content/fx_xs-particles-ridge-map-dd4942caf963.bin","fx:xs-particles-soap-film":"content/fx_xs-particles-soap-film-b5bda5538901.bin","fx:xs-particles-solar-clock":"content/fx_xs-particles-solar-clock-fac7c699ad54.bin","fx:xs-particles-trefoil":"content/fx_xs-particles-trefoil-f15f9b0369ec.bin","fx:xs-particles-type-dust":"content/fx_xs-particles-type-dust-1f839e125e90.bin","fx:28-volume-subwoofer":"content/fx_28-volume-subwoofer-bcd7602f6165.bin","fx:28-volume-spectrum":"content/fx_28-volume-spectrum-c93ea2aa6e48.bin","fx:28-volume-brutal":"content/fx_28-volume-brutal-74e66aba868c.bin","fx:28-volume-string":"content/fx_28-volume-string-8f8aa5cf896f.bin","fx:28-volume-glass":"content/fx_28-volume-glass-80b57d894ce7.bin","fx:28-volume-dbmeter":"content/fx_28-volume-dbmeter-dfadd03e8820.bin","fx:28-volume-louvers":"content/fx_28-volume-louvers-25736a1d675c.bin","fx:28-volume-fader":"content/fx_28-volume-fader-ecd5f3f698b3.bin","fx:28-volume-fork":"content/fx_28-volume-fork-04585d5a85ac.bin","fx:27-progress-liquid":"content/fx_27-progress-liquid-fad51e1e3c49.bin","fx:27-progress-fuse":"content/fx_27-progress-fuse-4d5e38692181.bin","fx:27-progress-zipper":"content/fx_27-progress-zipper-94e1c1a565a8.bin","fx:27-progress-ink":"content/fx_27-progress-ink-19d014020641.bin","fx:27-progress-laser":"content/fx_27-progress-laser-cebd3b981588.bin","fx:27-progress-flap":"content/fx_27-progress-flap-572603a1eedb.bin","fx:27-progress-magma":"content/fx_27-progress-magma-50654c850113.bin","fx:27-progress-jelly":"content/fx_27-progress-jelly-018c9e895a4b.bin","fx:27-progress-cyber":"content/fx_27-progress-cyber-73844f1cd7e8.bin","fx:26-switch-jelly":"content/fx_26-switch-jelly-4822b96384a6.bin","fx:26-switch-sky":"content/fx_26-switch-sky-1c05b6304a8b.bin","fx:26-switch-glass":"content/fx_26-switch-glass-e0f59003d48b.bin","fx:26-switch-metal":"content/fx_26-switch-metal-12b6d3736367.bin","fx:26-switch-lamp":"content/fx_26-switch-lamp-103a943fd8e0.bin","fx:26-switch-brutal":"content/fx_26-switch-brutal-a3b8e0519052.bin","fx:26-switch-pixel":"content/fx_26-switch-pixel-42e63d405f2e.bin","fx:26-switch-flap":"content/fx_26-switch-flap-22721a8560b0.bin","fx:26-switch-cyber":"content/fx_26-switch-cyber-a8f59a6e4e69.bin","fx:22-keyboard-typewriter":"content/fx_22-keyboard-typewriter-5a6a855fdac9.bin","fx:22-keyboard-cat":"content/fx_22-keyboard-cat-df9504bff57b.bin","fx:22-keyboard-garden":"content/fx_22-keyboard-garden-57e11cd23e7a.bin","fx:22-keyboard-melody":"content/fx_22-keyboard-melody-dc29797d3d66.bin","fx:22-keyboard-laser":"content/fx_22-keyboard-laser-f6b659923563.bin","ui":"content/ui-2f161ef2273f.bin","poster":"content/poster-6b934412f2bc.bin","bg":"content/bg-a815c94bb047.bin","site":"content/site-5f178b4f03de.bin","ppt:aurora":"content/ppt_aurora-7b1e72599801.bin","ppt:eclipse":"content/ppt_eclipse-16c961f0d452.bin","ppt:prism":"content/ppt_prism-3c6be93df92c.bin","ppt:vinyl":"content/ppt_vinyl-5985c3abc7dc.bin","ppt:silk":"content/ppt_silk-123b015836a1.bin","ppt:ink":"content/ppt_ink-42d8ca3ef006.bin","ppt:bamboo":"content/ppt_bamboo-7157f5be8758.bin","ppt:lotus":"content/ppt_lotus-b6cc07d4d598.bin","ppt:crane":"content/ppt_crane-09e053f5edd5.bin","ppt:fan":"content/ppt_fan-7ae0413b30ad.bin","ppt:bauhaus":"content/ppt_bauhaus-0edde61e7ca3.bin","ppt:signal":"content/ppt_signal-01d2c1ecdd86.bin","ppt:paper":"content/ppt_paper-853f5fa3bf02.bin","ppt:arch":"content/ppt_arch-96e185f1d43c.bin","ppt:sport":"content/ppt_sport-4317d39e5ef7.bin","ppt:atlas":"content/ppt_atlas-5eef572def0d.bin","ppt:delta":"content/ppt_delta-ad354077b1ce.bin","ppt:metro":"content/ppt_metro-fcf7289ba9a6.bin","ppt:stars":"content/ppt_stars-7766bc2815f0.bin","ppt:island":"content/ppt_island-8e3889636cab.bin","ppt:bloom":"content/ppt_bloom-8b75dc03688a.bin","ppt:pearl":"content/ppt_pearl-0d52456d3940.bin","ppt:cherry":"content/ppt_cherry-0e37e8628361.bin","ppt:iris":"content/ppt_iris-587fd56af9e5.bin","ppt:shell":"content/ppt_shell-91cf3f5750bd.bin","ppt:circuit":"content/ppt_circuit-bd42c18176b9.bin","ppt:pulse":"content/ppt_pulse-ca9593b30750.bin","ppt:spectrum":"content/ppt_spectrum-8b4e68fd7f01.bin","ppt:mesh":"content/ppt_mesh-9aaa54d22c60.bin","ppt:orbit":"content/ppt_orbit-4091a31d787f.bin","ppt:sunrise":"content/ppt_sunrise-046898676852.bin","ppt:ocean":"content/ppt_ocean-f1559cda929a.bin","ppt:desert":"content/ppt_desert-fa2693aa8ece.bin","ppt:forest":"content/ppt_forest-160b784bdf55.bin","ppt:alpine":"content/ppt_alpine-6ec02ae035dd.bin","ppt:tower":"content/ppt_tower-7d8f7ae8c50c.bin","ppt:stairs":"content/ppt_stairs-dd8bf2077b19.bin","ppt:box":"content/ppt_box-b9b71ba5ede7.bin","ppt:origami":"content/ppt_origami-bba1629e0876.bin","ppt:cube":"content/ppt_cube-a9cc367ebe9d.bin"},J={"app:player":"thumb/app_player-0b493f4285b4.jpg","app:focus":"thumb/app_focus-309d9e87ebe7.jpg","app:journal":"thumb/app_journal-8330636880f2.jpg","site:portfolio":"thumb/site_portfolio-7e63a7b9d5da.jpg","site:company":"thumb/site_company-26e4139099d1.jpg","site:product":"thumb/site_product-ddd386d0e8a2.jpg","site:store":"thumb/site_store-9fd08072d897.jpg","site:blog":"thumb/site_blog-bc5f723bcc6c.jpg","site:music":"thumb/site_music-096663121f80.jpg","site:cafe":"thumb/site_cafe-96959f5dbe32.jpg","ui:player":"thumb/ui_player-278c460ad005.jpg","ui:precision":"thumb/ui_precision-645b2ac8fa16.jpg","ui:favorite":"thumb/ui_favorite-d5850d2cfc84.jpg","ui:knob":"thumb/ui_knob-8152377fe72b.jpg","ui:switch":"thumb/ui_switch-1accb911fd4d.jpg","ui:gallery":"thumb/ui_gallery-d8d4caefed3b.jpg","ui:dock":"thumb/ui_dock-030ef2de4b9c.jpg","ui:bars":"thumb/ui_bars-6ec819068f6e.jpg","ui:line":"thumb/ui_line-e7099c391579.jpg","ui:flip-card":"thumb/ui_flip-card-5142f795e3b6.jpg","ui:month":"thumb/ui_month-0271b1d0a68a.jpg","ui:slider":"thumb/ui_slider-e9c8053f246f.jpg","ui:network":"thumb/ui_network-4f3aad7919a2.jpg","ui:keypad":"thumb/ui_keypad-39010fd0ae0a.jpg","ui:rank-table":"thumb/ui_rank-table-fe5a2fe6319e.jpg","ui:dialog":"thumb/ui_dialog-a9caf0ebbabf.jpg","ui:bottom-nav":"thumb/ui_bottom-nav-ef13cf5300a5.jpg","ui:segments":"thumb/ui_segments-ce37b323b97b.jpg","ui:arrange":"thumb/ui_arrange-2da075ff1c25.jpg","ui:gauge":"thumb/ui_gauge-e00c331edbcf.jpg","ui:sheet":"thumb/ui_sheet-937b58f202dd.jpg","ui:hold-confirm":"thumb/ui_hold-confirm-a05fb0277f92.jpg","ui:rating":"thumb/ui_rating-94307583d90e.jpg","ui:area":"thumb/ui_area-971aab934008.jpg","ui:radar":"thumb/ui_radar-48c3bf76a04a.jpg","ui:rewind":"thumb/ui_rewind-50aacc552e1e.jpg","ui:radio-cards":"thumb/ui_radio-cards-7218990c4d59.jpg","ui:tabs":"thumb/ui_tabs-aab71397a5d2.jpg","ui:folding":"thumb/ui_folding-318119c692f5.jpg","ui:command":"thumb/ui_command-bd336a4c8363.jpg","ui:dropdown":"thumb/ui_dropdown-8d46b859183e.jpg","ui:folders":"thumb/ui_folders-8015ae6eec0a.jpg","ui:wizard":"thumb/ui_wizard-d71f7044eebb.jpg","ui:notices":"thumb/ui_notices-6c4fec7de400.jpg","ui:download":"thumb/ui_download-9de99d74e157.jpg","ui:passphrase":"thumb/ui_passphrase-52a85894d4fa.jpg","ui:suggest":"thumb/ui_suggest-4f08bd90a5e7.jpg","ui:moments":"thumb/ui_moments-6d012364eb85.jpg","ui:versus":"thumb/ui_versus-eac56843f2c6.jpg","ui:lens":"thumb/ui_lens-8cdf5347ae54.jpg","ui:chips":"thumb/ui_chips-62d240d7cfb0.jpg","ui:pagination":"thumb/ui_pagination-4dcd2526e4b3.jpg","ui:stepper":"thumb/ui_stepper-6f6c17acb41b.jpg","ui:curtain":"thumb/ui_curtain-2fe47b08d089.jpg","ui:breadcrumbs":"thumb/ui_breadcrumbs-0494233b47a8.jpg","ui:heat":"thumb/ui_heat-650eae64946b.jpg","ui:ring":"thumb/ui_ring-f1cb54d206b0.jpg","ui:entry":"thumb/ui_entry-36537e87e7ab.jpg","ui:scatter":"thumb/ui_scatter-cac3abcf62b4.jpg","ui:inline":"thumb/ui_inline-8066980ef9a1.jpg","fx:xs-lab-reaction-fan":"thumb/fx_xs-lab-reaction-fan-aa6fbadcefda.jpg","fx:xs-lab-jelly-orchard":"thumb/fx_xs-lab-jelly-orchard-7d5b63330664.jpg","fx:xs-lab-morph-toolbar":"thumb/fx_xs-lab-morph-toolbar-c7974a25bb8b.jpg","fx:xs-particles-local-nebula":"thumb/fx_xs-particles-local-nebula-38ca10cc6987.jpg","fx:xs-particles-local-dandelion":"thumb/fx_xs-particles-local-dandelion-40653ee5367e.jpg","fx:xs-particles-local-floating-ink":"thumb/fx_xs-particles-local-floating-ink-4efe7409e96e.jpg","fx:xs-particles-local-voyage":"thumb/fx_xs-particles-local-voyage-2bcffd03a914.jpg","fx:xs-particles-local-luminous-bloom":"thumb/fx_xs-particles-local-luminous-bloom-5791efc97c85.jpg","fx:xs-particles-local-flame":"thumb/fx_xs-particles-local-flame-0257ab5bd7db.jpg","fx:xs-particles-local-pinwheel":"thumb/fx_xs-particles-local-pinwheel-9467ccf99a0f.jpg","fx:xs-particles-local-flock":"thumb/fx_xs-particles-local-flock-9a5bb59d5cb3.jpg","fx:xs-particles-local-synapse":"thumb/fx_xs-particles-local-synapse-a12efcb58afb.jpg","fx:xs-particles-medusa":"thumb/fx_xs-particles-medusa-b509a1541701.jpg","fx:xs-particles-water-garden":"thumb/fx_xs-particles-water-garden-25507e6365da.jpg","fx:xs-particles-event-horizon":"thumb/fx_xs-particles-event-horizon-7dd289ca2537.jpg","fx:xs-particles-aurora-fjord":"thumb/fx_xs-particles-aurora-fjord-38c6115289aa.jpg","fx:xs-particles-celebration":"thumb/fx_xs-particles-celebration-541d88abc502.jpg","fx:xs-particles-chromatic-prism":"thumb/fx_xs-particles-chromatic-prism-83edbc6be535.jpg","fx:xs-particles-firefly-grove":"thumb/fx_xs-particles-firefly-grove-af26eb207285.jpg","fx:xs-particles-flux":"thumb/fx_xs-particles-flux-3ba2f01cd74f.jpg","fx:xs-particles-morpho":"thumb/fx_xs-particles-morpho-87301d3df6fe.jpg","fx:xs-particles-phase-wave":"thumb/fx_xs-particles-phase-wave-b74b325092d3.jpg","fx:xs-particles-phyllotaxis":"thumb/fx_xs-particles-phyllotaxis-05a1bf568022.jpg","fx:xs-particles-ridge-map":"thumb/fx_xs-particles-ridge-map-7a65040b3c3d.jpg","fx:xs-particles-soap-film":"thumb/fx_xs-particles-soap-film-8d393f2bb3bf.jpg","fx:xs-particles-solar-clock":"thumb/fx_xs-particles-solar-clock-5f708dae0e4a.jpg","fx:xs-particles-trefoil":"thumb/fx_xs-particles-trefoil-a051dd39fb28.jpg","fx:xs-particles-type-dust":"thumb/fx_xs-particles-type-dust-b38f5b83dd04.jpg","fx:28-volume-subwoofer":"thumb/fx_28-volume-subwoofer-9189ff9e8a32.jpg","fx:28-volume-spectrum":"thumb/fx_28-volume-spectrum-52f66152607d.jpg","fx:28-volume-brutal":"thumb/fx_28-volume-brutal-51944e07e948.jpg","fx:28-volume-string":"thumb/fx_28-volume-string-4f9d88a46544.jpg","fx:28-volume-glass":"thumb/fx_28-volume-glass-d7621b6481c1.jpg","fx:28-volume-dbmeter":"thumb/fx_28-volume-dbmeter-ba0b20948650.jpg","fx:28-volume-louvers":"thumb/fx_28-volume-louvers-057e899587d4.jpg","fx:28-volume-fader":"thumb/fx_28-volume-fader-7cb2b481f696.jpg","fx:28-volume-fork":"thumb/fx_28-volume-fork-8c85be92ecda.jpg","fx:27-progress-liquid":"thumb/fx_27-progress-liquid-cf4480385649.jpg","fx:27-progress-fuse":"thumb/fx_27-progress-fuse-e0e2d2bb2c90.jpg","fx:27-progress-zipper":"thumb/fx_27-progress-zipper-bffae5d6fd6e.jpg","fx:27-progress-ink":"thumb/fx_27-progress-ink-3777c7781c0b.jpg","fx:27-progress-laser":"thumb/fx_27-progress-laser-546c162b4b48.jpg","fx:27-progress-flap":"thumb/fx_27-progress-flap-a38f6f765705.jpg","fx:27-progress-magma":"thumb/fx_27-progress-magma-179d76f8f0be.jpg","fx:27-progress-jelly":"thumb/fx_27-progress-jelly-18de91beb3fd.jpg","fx:27-progress-cyber":"thumb/fx_27-progress-cyber-a14beac6248d.jpg","fx:26-switch-jelly":"thumb/fx_26-switch-jelly-ee46c7e0c68f.jpg","fx:26-switch-sky":"thumb/fx_26-switch-sky-17a63314e8ea.jpg","fx:26-switch-glass":"thumb/fx_26-switch-glass-abce7b3cdb10.jpg","fx:26-switch-metal":"thumb/fx_26-switch-metal-1c92c959a1ab.jpg","fx:26-switch-lamp":"thumb/fx_26-switch-lamp-f0ddb16d8477.jpg","fx:26-switch-brutal":"thumb/fx_26-switch-brutal-21060fbc3711.jpg","fx:26-switch-pixel":"thumb/fx_26-switch-pixel-28d83339248d.jpg","fx:26-switch-flap":"thumb/fx_26-switch-flap-d96c06db28c1.jpg","fx:26-switch-cyber":"thumb/fx_26-switch-cyber-2b8dd2542ce2.jpg","fx:22-keyboard-typewriter":"thumb/fx_22-keyboard-typewriter-872c3cebfd5f.jpg","fx:22-keyboard-cat":"thumb/fx_22-keyboard-cat-b2f8c671261e.jpg","fx:22-keyboard-garden":"thumb/fx_22-keyboard-garden-08768a0fdad6.jpg","fx:22-keyboard-melody":"thumb/fx_22-keyboard-melody-88bf0f21b5a7.jpg","fx:22-keyboard-laser":"thumb/fx_22-keyboard-laser-48821f668260.jpg","ppt:cover":"thumb/ppt_cover-4b988c992388.jpg","ppt:agenda":"thumb/ppt_agenda-5ea10049db1a.jpg","ppt:chapter":"thumb/ppt_chapter-056d12cf1b84.jpg","ppt:summary":"thumb/ppt_summary-494d851ac792.jpg","ppt:split":"thumb/ppt_split-c5ee879b7893.jpg","ppt:quote":"thumb/ppt_quote-ad3864fe6076.jpg","ppt:metric":"thumb/ppt_metric-139703d860c9.jpg","ppt:data":"thumb/ppt_data-66243ecc62d7.jpg","ppt:columns":"thumb/ppt_columns-7dd292a817cc.jpg","ppt:trend":"thumb/ppt_trend-9df1be521254.jpg","ppt:share":"thumb/ppt_share-9495188c6d74.jpg","ppt:matrix":"thumb/ppt_matrix-ca24cb9afead.jpg","ppt:table":"thumb/ppt_table-ee6031834a9e.jpg","ppt:process":"thumb/ppt_process-c7c72feca6bf.jpg","ppt:steps":"thumb/ppt_steps-9cfe955fbdb4.jpg","ppt:funnel":"thumb/ppt_funnel-e273bb3794ca.jpg","ppt:cycle":"thumb/ppt_cycle-c0b6ece2bbf0.jpg","ppt:pyramid":"thumb/ppt_pyramid-f3e8ffaa0d5a.jpg","ppt:hub":"thumb/ppt_hub-4fe7be6326c2.jpg","ppt:compare":"thumb/ppt_compare-c1c154464d36.jpg","ppt:lesson":"thumb/ppt_lesson-9e53a712f42f.jpg","ppt:faq":"thumb/ppt_faq-0b407fc0ea95.jpg","ppt:plan":"thumb/ppt_plan-77fac52602df.jpg","ppt:closing":"thumb/ppt_closing-922dc8c7dd18.jpg","ppt:background":"thumb/ppt_background-9290ccfad319.jpg","poster:video":"thumb/poster_video-4686a8a24c05.jpg","poster:note":"thumb/poster_note-5dba5bf76a7a.jpg","poster:product":"thumb/poster_product-fec848e461b4.jpg","poster:podcast":"thumb/poster_podcast-90e6d06acd0d.jpg","poster:event":"thumb/poster_event-13219b13f3f1.jpg","poster:quote":"thumb/poster_quote-0423f794962c.jpg","poster:news":"thumb/poster_news-29d6b67de37c.jpg","poster:playlist":"thumb/poster_playlist-dd37c4f6bebf.jpg","poster:book":"thumb/poster_book-848d7c9345a5.jpg","poster:invite":"thumb/poster_invite-fcb86b9d00ef.jpg","poster:course":"thumb/poster_course-915a383f80f9.jpg","poster:album":"thumb/poster_album-501853cd4fa2.jpg","bg:aurora":"thumb/bg_aurora-2c8f24acfaef.jpg","bg:tide":"thumb/bg_tide-b10cddb4f7ac.jpg","bg:ink":"thumb/bg_ink-e7ac25b21f45.jpg","bg:bamboo":"thumb/bg_bamboo-56fb4fccd2b8.jpg","bg:dunes":"thumb/bg_dunes-66da9021654a.jpg","bg:sail":"thumb/bg_sail-0887b7590f69.jpg","bg:canyon":"thumb/bg_canyon-db4cb9dd9f2a.jpg","bg:lotus":"thumb/bg_lotus-6a7c56a82f28.jpg","bg:grove":"thumb/bg_grove-0097cd8954a4.jpg","bg:alpine":"thumb/bg_alpine-3027040599e0.jpg","bg:silk":"thumb/bg_silk-84b56a9e7d16.jpg","bg:prism":"thumb/bg_prism-ecfa2c83e781.jpg","bg:bokeh":"thumb/bg_bokeh-ba1d3796adf0.jpg","bg:warp":"thumb/bg_warp-726371ee8865.jpg","bg:fiber":"thumb/bg_fiber-cdf2ead17266.jpg","bg:fireworks":"thumb/bg_fireworks-852a8a6ef534.jpg","bg:portal":"thumb/bg_portal-17d7a11341a0.jpg","bg:galaxy":"thumb/bg_galaxy-bf0af94251a2.jpg","bg:eclipse":"thumb/bg_eclipse-ae3c8674e73c.jpg","bg:meteor":"thumb/bg_meteor-0d85931d5e6f.jpg","bg:jelly":"thumb/bg_jelly-6920ae1cd116.jpg","bg:coral":"thumb/bg_coral-68763880f36a.jpg","bg:seed":"thumb/bg_seed-480e6fa4d33b.jpg","bg:reed":"thumb/bg_reed-55c6d786343f.jpg","bg:rain":"thumb/bg_rain-31095a62586e.jpg","bg:atom":"thumb/bg_atom-06027094d8f3.jpg","bg:grid":"thumb/bg_grid-4a49dfa0aa92.jpg","bg:hypno":"thumb/bg_hypno-fdc3919c13f9.jpg","bg:fold":"thumb/bg_fold-90a376f655be.jpg","bg:chrome":"thumb/bg_chrome-dd2b7ade80df.jpg","bg:bauhaus":"thumb/bg_bauhaus-1601b0a5f67a.jpg","bg:ribbon":"thumb/bg_ribbon-3ce352ac063b.jpg","bg:cube":"thumb/bg_cube-90c1f415ea88.jpg","bg:wave":"thumb/bg_wave-e022a247e016.jpg","bg:radar":"thumb/bg_radar-c16ae1a28222.jpg","bg:honey":"thumb/bg_honey-6e7c74c86ce5.jpg","bg:saturn":"thumb/bg_saturn-bd951d177614.jpg","bg:dna":"thumb/bg_dna-e9f14fd116d2.jpg","bg:iris":"thumb/bg_iris-8001f8aa5017.jpg","bg:sand":"thumb/bg_sand-836461adff63.jpg"};</script>
+<script>'use strict';
+// 图鉴断网工作，样稿从原版生成器提取。只展开正在看的数据。
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#x27;','"':'&quot;'}[c])), jsonSafe=v=>JSON.stringify(v).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+const cache=new Map(), encoder=new TextEncoder();
+async function material(key) {
+ if(cache.has(key))return cache.get(key);
+ if(typeof DecompressionStream==='undefined')throw new Error('当前浏览器不能展开离线素材，请在新版 Chrome、Edge 或 Safari 中打开。指令仍可复制。');
+ const task=(async()=>{const source=A[key];let raw;
+ if(!Object.hasOwn(A,key)||typeof source!=='string')throw new Error('没有找到预览素材');
+ if(source.startsWith('content/')){
+   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),18000);
+   try{
+     const response=await fetch(source,{mode:'same-origin',credentials:'omit',signal:ctl.signal});
+     if(!response.ok)throw new Error('预览素材暂时不可用');
+     raw=new Uint8Array(await response.arrayBuffer());
+   }finally{clearTimeout(timer)}
+ }else{
+   const bin=atob(source);raw=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)raw[i]=bin.charCodeAt(i)
+ }
+ const io=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'));
+ return JSON.parse(await new Response(io).text())})();
+ if(cache.size>10)cache.delete(cache.keys().next().value);
+ cache.set(key,task);try{return await task}catch(e){cache.delete(key);throw e}
+}
+// 在本地保留原生的单页 PPTX 包结构。文件头和目录按 ZIP 标准写入。
+const crcTab=Array.from({length:256},(_,i)=>{let x=i;for(let j=0;j<8;j++)x=(x&1)?0xedb88320^(x>>>1):x>>>1;return x>>>0});
+function crc32(a){let c=0xffffffff;for(const v of a)c=crcTab[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function pptx(files) {
+ const objects=[],central=[];let offset=0,nbytes=0;
+ const b2=(view,off,val)=>view.setUint16(off,val,true), b4=(view,off,val)=>view.setUint32(off,val,true);
+ for(const [key,text] of Object.entries(files)){
+   const name=encoder.encode(key),bytes=encoder.encode(text),crc=crc32(bytes);
+   const h=new Uint8Array(30),d=new DataView(h.buffer);
+   b4(d,0,0x04034b50);b2(d,4,20);b2(d,6,2048);b2(d,12,((2026-1980)<<9)|(12<<5)|14);
+   b4(d,14,crc);b4(d,18,bytes.length);b4(d,22,bytes.length);b2(d,26,name.length);
+   objects.push(h,name,bytes);
+   const z=new Uint8Array(46),dv=new DataView(z.buffer);
+   b4(dv,0,0x02014b50);b2(dv,4,20);z.set(h.subarray(4,30),6);b4(dv,42,offset);
+   central.push(z,name);offset+=30+bytes.length+name.length;nbytes+=46+name.length;
+ }
+ const end=new Uint8Array(22),v=new DataView(end.buffer);b4(v,0,0x06054b50);b2(v,8,central.length/2);b2(v,10,central.length/2);b4(v,12,nbytes);b4(v,16,offset);
+ return new Blob([...objects,...central,end],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
+}
+const makeID=(type,key,tone)=>[type,key,tone].filter(Boolean).join(':');
+function item(id){let [type,key,style]=id.split(':');style=style||D.initial[type]?.[key]||'';return {type,key,style,id:makeID(type,key,style),ref:type+':'+key}}
+function label(o){
+ const {type:c,key:k}=o;switch(c){
+ case 'site':return D.site[k][0];case 'app':return {player:'落日邮局',focus:'专注一刻',journal:'海岛来信'}[k];
+ case 'ui':return D.roles[k];case 'fx':return D.fx[k][0];case 'ppt':return D.slides[k][0];case 'poster':return D.posters[k][0];case 'bg':return D.scenes[k]
+ }}
+function variants(o){return o.type==='bg'?D.layouts:o.type==='ppt'?D.slideStyles:['site','ui','poster'].includes(o.type)?D.styles:null}
+function nameOf(o){const row=variants(o)?.[o.style];return row?(typeof row==='string'?row:row[0]):''}
+function valid(o){const options=variants(o);return Object.hasOwn(D.tags,o.type)&&D.tags[o.type].includes(o.key)&&(options?Object.hasOwn(options,o.style):!o.style)}
+async function sourceOf(o,save=false){
+ const {type:c,key:k,style:t,ref}=o;
+ if(!valid(o))throw Error('没有在本版找到这个样例。');
+ if(c==='app'||c==='fx')return material(ref);
+ if(c==='ui'){
+   const main=await material('ui'),id=t+'/'+k,[token,conf]=main.params[id],origin='xs-'+t+'-'+k;
+   const title=esc(conf.topic+' · '+D.roles[k]+' · '+conf.style);
+   let raw=main.tpl[token].replaceAll('@@TITLE@@',()=>title)+'function mount(render){const root=document.querySelector("#stage");const c='+JSON.stringify(conf)+';render(root,c);'+main.parts.paint[t]+'\n'+main.parts.body[k];
+   if(k==='switch')raw=raw.replaceAll('.ct.ct1 .ct-sw[aria-checked=true] i{transform:rotate(180deg)}','.ct.ct1 .ct-sw[aria-checked=true] i{transform:rotate(360deg)}');
+   return raw+'\n<!-- '+origin+'\n'+(main.refs[origin]?'设计参考 '+main.refs[origin]+'\n':'')+D.license+'\n-->'
+ }
+ if(c==='site'){
+   const {shell,data}=await material('site'),page=data.defaults[k];
+   const spec={...data,kind:k,style:t,page};
+   return shell.replace('@@STATION@@',()=>esc(page.name)).replace('@@SITEINFO@@',()=>jsonSafe(spec))
+ }
+ if(c==='poster'){
+   const m=await material('poster'),spec={themes:m.themes,templates:m.templates,ratios:m.ratios,theme:t,template:k,title:m.templates[k][1],subtitle:m.templates[k][2],author:'',ratio:ratioFor(o),seed:0};
+   return m.doc.replace('@@DATA@@',()=>JSON.stringify(spec).replaceAll('<','\\u003c'))
+ }
+ if(c==='bg'){
+   const m=await material('bg');
+   return m.doc.replace('@@SCENE@@',k).replace('@@LAYOUT@@',t)
+ }
+ if(c==='ppt'){
+   const m=await material('ppt:'+t),[svg,xml]=m.samples[k];return save?pptx({...m.shell,'ppt/slides/slide1.xml':xml}):svg
+ }
+}
+function saveBlob(blob,name){
+ const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=name;anchor.hidden=true;document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+
+// 下载链接、附件和已经导入三种环境，文案仅取同一款作品，默认保留视频原文。
+let sending='link';
+const targets={
+ link:['含下载链接','AI 能下载文件时，整段复制并发送，保留最后一行网址。'],
+ zip:['附上 ZIP','将 Skill 压缩包和这段话一起发给能解压并运行脚本的 AI。'],
+ local:['已导入 Skill','先在自己的工具里选中 xiaxia-design，再粘贴这段话。']
+};
+function destinations(v='link'){
+ return `<div class="delivery"><div class="sendMethod" role="group" aria-label="提供 Skill 的方式">${Object.keys(targets).map(k=>`<button type="button" data-to="${k}" aria-pressed="${k===v}">${targets[k][0]}</button>`).join('')}</div><p class="small" id="methodNote"></p></div>`
+}
+function targetPrompt(text,how=sending){
+ if(how==='link')return text;
+ const [first,second]=text.split('\n');
+ const local=how==='local';
+ const intro=local?'请使用已导入的 xiaxia-design 技能。':'请解压我随附的 xiaxia-design.zip，使用其中的技能。';
+ const part=second.replace(/^(请)?(先)?下载(并)?解压[，。]*/,'').replace(/^并读 /,'请读 ');
+ return intro+first+'\n'+part
+}
+function bindTarget(mode,changed){
+ const el=$('methodNote');
+ if(!el)return;
+ function refresh(key){
+   sending=key;
+   for(const tab of document.querySelectorAll('.sendMethod [data-to]'))tab.setAttribute('aria-pressed',String(tab.dataset.to===key));
+   el.innerHTML=targets[key][1]+(key==='zip'?' <a href="'+esc(url)+'">下载 ZIP</a>':'');
+   if($('copyhelp')&&!$('copyhelp').textContent.includes('浏览器未允许'))$('copyhelp').textContent='';
+   changed()
+ }
+ document.querySelectorAll('.sendMethod [data-to]').forEach(tab=>tab.onclick=()=>refresh(tab.dataset.to));refresh(mode)
+}
+
+
+// 用户确认过的四页、组合、先问和导入方式按用途分别保留。只保存在当前页面。
+const plans=new Map();
+function planText(o,note,plan={}){
+ const r=plan.extra?recipe(o):null;
+ const base=r?r.full(note):promptFor(o,note);
+ return targetPrompt(plan.mode==='talk'?reviewPrompt(base):base,plan.target||'link')
+}
+function mainText(o){return planText(o,notes.get(o.ref)||'',plans.get(o.ref))}
+function planLabel(o){
+ const v=plans.get(o.ref);
+ const tags=[];
+ if(v?.extra)tags.push(o.type==='ppt'?'4 页 PPT':'网站加控件');
+ if(v?.mode==='talk')tags.push('先确认再制作');
+ if(v?.target&&v.target!=='link')tags.push(targets[v.target][0]);
+ return tags.join(' · ')
+}
+function refreshPlan(o){
+ const m=$('myPlan'),hint=planLabel(o);
+ if(!m)return;
+ m.hidden=!hint;m.querySelector('span').textContent=hint;
+ $('copy').innerHTML=icon('copy')+(hint||notes.has(o.ref)?'复制定制提示词':'复制提示词')
+}
+function retain(o,q){
+ const v={extra:!!q.extra,mode:q.mode||'now',target:q.target||'link'};
+ if(v.extra||v.mode!=='now'||v.target!=='link')plans.set(o.ref,v);
+ else plans.delete(o.ref);
+ if(o.ref===picked.ref)refreshPlan(o)
+}
+function restorePlan(o,manual=false){
+ const v=plans.get(o.ref)||{};
+ session={kind:o.type,which:o,category:'',text:notes.get(o.ref)||'',from:'',mode:v.mode||'now',target:v.target||'link',extra:v.extra||false,scope:'',key:'',step:3};
+ walkReview();
+ if(manual){$('checkText').open=true;$('chosenPrompt').focus();$('chosenPrompt').select();toast('已选中完整提示词，请手动复制。')}
+}
+
+// 推荐按用户要完成的事编排。名称和编号跟随当前发行包。
+const tabs={home:['精选','', 'spark'],site:['网站',7,'site'],app:['应用',3,'play'],ui:['UI 控件','2,000','layers'],fx:['交互动效',60,'motion'],ppt:['PPT','1,000','slides'],poster:['封面海报',480,'image'],bg:['动态背景',480,'wave']};
+const homes=['app:player','site:portfolio','fx:27-progress-zipper','ppt:cover','app:focus','bg:lotus','fx:xs-particles-medusa','poster:album','site:cafe','ui:knob','app:journal','site:product','fx:28-volume-string','site:blog','bg:warp','poster:video','fx:26-switch-lamp','ui:curtain','site:music','ppt:process'];
+const tips={
+home:['挑一个想做的效果','点开示例直接试。想改成自己的版本，点「改需求」再复制提示词。'],
+site:['你想做哪种网站？','7 种用途都能改内容和换风格。先决定访客打开网页后要做什么。'],
+app:['想直接拿来用？','这 3 款应用保留了完整操作。只想试一个按钮，可以去 UI 控件。'],
+ui:['挑一个操作，再换外观','50 类功能各有 40 种风格。图里是其中一款，选中后可切换。'],
+fx:['让一个动作成为重点','60 个单独设计的互动效果。一个页面先挑一个最需要反馈的位置。'],
+ppt:['这页要讲什么？','25 种版式可换 40 套主题。保存单页 PPTX 可继续编辑，示例数据请替换。'],
+poster:['准备发在哪里？','12 种用途各有 40 套主题。文字、画幅和照片都能在示例里改。'],
+bg:['背景要衬托什么？','40 个动态场景各有 12 种构图。打开示例可放映或保存静态 4K 图片。'],
+stars:['我的收藏','按选中时的风格保存在当前浏览器。需要长期保留，请下载示例。']};
+const appInfo={
+player:['音乐播放器','专辑试听或分享歌单时，可以把音频进度变成海面的昼夜变化。支持导入自己的歌。','拖动波形切换昼夜，点播放听一段。','只想听歌就选这一款。还想展示创作故事，可以换成音乐小站。','site:music','poster:album'],
+focus:['包豪斯专注钟','给学习、写作和直播自习用的计时器。转动表盘设置时间，随时暂停或继续。','先试一次左下角的 5 秒演示。','计时区留给倒计时。需要分享学习计划时，再配一张可编辑的计划表。','ppt:plan','poster:note'],
+journal:['剪纸旅行手账','适合记录一段旅途。翻到喜欢的一页，修改文字、点票根盖章，再保存自己的副本。','点票根盖章，试试「写手账」。','少量图文适合这本手账。要发长篇游记或让读者搜索，选博客。','site:blog','poster:book']};
+const siteInfo={
+portfolio:['摄影、设计和视频作品展示。访客可以按分类选作品，再点开大图。','点开主图，再往下试试分类筛选。','首屏只放最强的一件作品。展示修图过程时，可以另外选前后对比滑幕。','ui:curtain','ui:gallery','摄影师 摄影 照片 摄像 摄影集 图片 画廊 个人主页 个人网站 简历 求职 作品站 相册 插画 艺术家'],
+company:['给工作室或公司介绍业务、服务流程和联系方式。访客能整理咨询内容，需自行发送。','点一项业务查看详情，试试整理咨询。','先展示最常接的业务，再讲合作流程。把常见问题放进折叠面板，可少占首屏。','ui:folding','ppt:process','工作室 公司 品牌介绍 团队 服务页 机构 咨询 健身房 门店 官网'],
+product:['介绍一件产品。访客可切换外观和角度，查看细节与常见问题。','点击主图下方的小图，切换产品视角。','只有一件主打产品时用这一页。需要展示多种商品、数量和合计时改用小店。','site:store','poster:product','产品 落地页 产品页 音箱 单品 详情 商品页 独立站 发布会 营销'],
+store:['适合商品目录和选品清单。能搜索、加购物袋、算合计。不会收款或向店主发送订单。','加两种商品，打开购物袋看看合计。','先用分类收窄商品，再让用户改数量。价格要换成自己的实际数字。','ui:stepper','site:cafe','店铺 小店 网店 开店 电商 商品 商城 购物袋 购物车 卖货 商店 选购'],
+blog:['适合专栏、读书笔记或游记。支持正文搜索和本次阅读收藏。','搜索一段文字，再打开文章阅读。','长内容先给标题与摘要。要给文章配一张分享图，可以另用知识卡片。','poster:note','app:journal','博客 写作 文章 阅读 日记 周刊 笔记 游记 专栏'],
+music:['把播放器和曲目介绍放在同一页，适合音乐人或播客介绍作品。能听内置曲和临时导入的歌曲。','点选不同曲目，试试播放器。','每首曲目配一段创作故事。导入的本地歌曲只供当前试听，保存网页不会打包音乐。','app:player','poster:playlist','音乐网站 音乐站 歌单 电台 播客 乐队 听歌 音乐主页'],
+cafe:['适合咖啡店、奶茶店的手机菜单。可改饮品、数量和备注，生成本地点单清单。','加两杯饮品，再打开清单写备注。','先列品名和单价，选好后再显示合计。清单不会自动发给店主，也不会扣款。','ui:stepper','poster:event','餐厅 饮品 咖啡 奶茶 餐饮 菜单 点餐 点单 扫码 甜品 价格 拿铁 美式']};
+const uiRows=`player|演示播放器的进度和播放按钮，不含真实音频。|点击播放，再拖动进度。|app:player|音乐 播放器 暂停 听歌
+precision|给剪辑速度或数值做细微调整。|沿刻度移动，观察步进。|ui:slider|速度 数值 变速 刻度
+favorite|收藏作品、文章或商品。|点一下收藏，再点取消。|site:blog|点赞 喜欢 爱心 收藏按钮 点赞按钮
+knob|让音量、亮度或温度能连续调整。|转动旋钮看看数值。|ui:precision|音响 音量 调温 旋转
+switch|控制开关状态，例如夜间模式或静音。|点一下，再试试切回原状态。|fx:26-switch-lamp|切换 暗黑 夜间模式 暗黑模式 深色模式 主题切换 灯光 开灯 夜灯
+gallery|在固定位置轮流展示产品或照片。|切到下一张图。|site:portfolio|相册 走马灯 轮播图 图片
+dock|在桌面界面里集中摆放常用工具。|从左向右扫过图标。|ui:bottom-nav|桌面 dock 图标 程序坞
+bars|比较几组数值，快速判断谁更高。|选中不同数据项。|ppt:data|数据 柱图 条形图 柱状图
+line|查看连续一段时间内的变化。|沿趋势线查看各个节点。|ppt:trend|折线图 趋势 销量
+flip-card|把答案、说明或背面信息放到卡片之后。|翻开卡片，再切回正面。|ui:gallery|抽卡 卡片 单词 背面
+month|为行程、活动或预约挑一天。|点一个日期，再切换月份。|ui:wizard|日历 月历 预约 日期
+slider|快速调整一个有范围的数值。|拖动把手改变数值。|ui:knob|滑块 滑条 音量 亮度
+network|展示人物、组织或知识点之间的联系。|点选节点查看关联。|ppt:hub|关系图 关系网 图谱
+keypad|在手机上输入一段数字。|试着输入数字，只用虚构内容。|ui:entry|键盘 输入 数字键
+rank-table|让读者按不同指标重排列表。|点击列标题试排序。|ui:pagination|排行榜 表格 排序 电子表格
+dialog|在重要操作之前说明后果并让用户确认。|打开弹窗，再取消一次。|ui:rewind|确认 对话框 弹出
+bottom-nav|在手机上切换几个常用主页面。|点不同图标换栏目。|ui:tabs|导航栏 底栏 手机 菜单
+segments|在少数平级选项间快速切换。|点不同选项观察选择状态。|ui:radio-cards|选项 切换 分段器
+arrange|给歌单、任务或收藏手动排顺序。|拖动一项，调整它的位置。|ui:rewind|拖动排序 拖拽 排列
+gauge|突出一个有目标区间的关键指标。|调整指示值。|ui:line|数据 仪表盘 表盘 仪表
+sheet|让手机用户从底部选动作，同时保留原画面。|展开面板，再试着拖回去。|ui:bottom-nav|抽屉 弹层 上拉 底部弹窗
+hold-confirm|给需要防误触的操作多一点确认时间。|按住至完成，也可以提前松开。|ui:rewind|长按 确认 删除
+rating|让用户对本次体验打分。|点几颗星，再改分数。|ui:entry|打分 评价 星星 好评
+area|展示一段时间内数量的起伏。|沿面积图查看数值。|ui:line|面积图 报表 波动
+radar|对照多项能力或属性的分布。|选中维度查看变化。|ppt:matrix|数据 雷达图 能力
+rewind|让刚执行的操作有机会撤回。|倒计时结束前点击撤销。|ui:dialog|撤销 取消 后悔 提示
+radio-cards|从套餐或方案中选一个。|在几张卡片间切换。|ui:wizard|套餐 单选 方案
+tabs|把同一页面的内容按栏目切换。|点标题查看另一栏。|ui:folding|tab 标签页 选项卡 导航
+folding|把常见问题或细节折叠起来，按需阅读。|点击标题展开或收起。|site:product|手风琴 问答 FAQ 收起
+command|给桌面工具添加可搜索的操作列表。|输入关键词筛选命令。|ui:suggest|命令 快捷键 搜索
+dropdown|从较长的列表中选择一个值。|展开菜单再选择。|ui:segments|下拉框 选项
+folders|展示文件夹和多层内容结构。|展开一层，再点选子项。|ui:breadcrumbs|文件夹 树形目录 层级
+wizard|引导用户分步骤完成填写或设置。|依次操作上一步和下一步。|ui:entry|分步 新手 引导 步骤 预约
+notices|整理多条提醒或消息。|试试展开和收起消息。|ui:sheet|提醒 通知 消息中心
+download|给下载动作提供进行、完成等状态反馈。|点击按钮，观察模拟进度。|fx:27-progress-zipper|进度条 加载 下载 loading
+passphrase|演示密码强度和可见性切换。|只用虚构文字，别输入真实密码。|ui:entry|密码 登录 注册 强度
+suggest|在输入几个字后给出候选内容。|输入关键词，选择建议。|ui:chips|搜索 联想 自动补全
+moments|按时间展示里程碑、订单或经历。|点不同节点查看进展。|ppt:process|时间线 时间轴 物流 历程
+versus|直观比较同一指标中的两个对象。|调整双方比例。|ppt:compare|比较 AB 对比
+lens|展示产品纹理、图片局部或隐藏细节。|移动查看局部。|ui:curtain|放大镜 探照灯
+chips|把分类组合成多条件筛选。|同时选择几枚标签。|site:store|标签 多选 分类 筛选
+pagination|分批浏览较长的搜索结果或列表。|切换页码。|ui:rank-table|翻页 页数 分页
+stepper|为商品或点单选择数量。|点加号和减号。|site:cafe|数量 购物车 加减 份数
+curtain|对照修图前后、改版前后或两种材质。|左右拖动分界线。|site:portfolio|前后对比 修图 对照 滑幕
+breadcrumbs|帮助用户回到上一级页面。|点路径中的上级名称。|ui:folders|路径 导航 面包屑
+heat|按日期显示活动频度、签到或使用密度。|查看不同颜色的方格。|ui:month|热力图 打卡 签到
+ring|突出占比或某项目标的完成程度。|点选一个环形分区。|ppt:share|环形图 饼图 占比
+entry|演示报名、登录或联系表单的填写校验。|用虚构资料测试字段校验。|ui:wizard|输入框 表单 登录 注册 登录按钮 报名 联系 注册表单 邮箱 手机号
+scatter|查看多组样本的分布与相关性。|查看数据点的位置。|ppt:matrix|散点图 数据 分布
+inline|在输入时进行单位或数值换算。|改一个数值查看换算结果。|ui:keypad|计算器 换算 转换 单位`.split('\n').map(x=>x.split('|'));
+const controls=Object.fromEntries(uiRows.map(([k,...v])=>[k,v]));
+const uiGroups={'常用操作':'player precision favorite knob switch slider arrange rewind rating hold-confirm download','导航与浏览':'gallery dock flip-card month bottom-nav segments tabs folding dropdown folders moments lens pagination curtain breadcrumbs','输入与反馈':'keypad dialog sheet radio-cards command wizard notices passphrase suggest chips stepper entry inline','图表与数据':'bars line network rank-table gauge area radar versus heat ring scatter'};
+const pptGroups={'开场与结尾':'cover agenda chapter summary quote closing background','数据汇报':'metric data columns trend share matrix table','讲解与规划':'split process steps funnel cycle pyramid hub compare lesson faq plan'};
+const fxGroups={'开关':'26-','进度条':'27-','音量':'28-','键盘':'22-','粒子场景':'xs-particles','手势实验':'xs-lab'};
+const bgGroups={'山水自然':'aurora tide ink bamboo dunes sail canyon lotus grove alpine','光影与星空':'silk prism bokeh warp fiber fireworks portal galaxy eclipse meteor','生命与城市':'jelly coral seed reed rain atom grid hypno fold chrome','舞台与几何':'bauhaus ribbon cube wave radar honey saturn dna iris sand'};
+const groups={ui:uiGroups,ppt:pptGroups,fx:fxGroups,bg:bgGroups};
+function group(o){return Object.entries(groups[o.type]||{}).find(([k,list])=>o.type==='fx'?o.key.startsWith(list):list.split(' ').includes(o.key))?.[0]||''}
+const appAliases={player:'音乐 听歌 歌曲 唱片 音乐播放器 导入 本地音频 播放 玻璃 昼夜 日落邮局',focus:'专注钟 计时 番茄钟 专注 学习 自习 倒计时 计时器 包豪斯',journal:'旅行 手帐 手账 游记 盖章 剪纸 日记 相册'};
+const fxAliases={'28-volume-string':'琴弦 音量 拨动 弹琴 吉他','26-switch-lamp':'吊灯 拉绳开关 夜灯 拉灯','27-progress-zipper':'牛仔布 拉链 充电','xs-particles-medusa':'水母 深海 荧光 海底','xs-lab-morph-toolbar':'工具栏 变形 明信片','xs-particles-water-garden':'鱼 锦鲤 荷塘','xs-lab-reaction-fan':'表情 长按 点赞','26-switch-sky':'白天 夜晚 昼夜','22-keyboard-cat':'猫咪 打字 键盘'};
+const posterAliases={video:'小红书 抖音 快手 短视频 竖版 视频封面',note:'学习 笔记 科普 课程 摘录',product:'新品 发布会 广告 电商',podcast:'播客 电台',event:'活动 音乐节 音乐会 展览 招募 报名',quote:'语录 金句',news:'新闻 快讯 头条',playlist:'音乐 歌单 歌曲',book:'书籍 读书 杂志',invite:'邀请函 请柬 结婚 婚礼 婚宴 生日 聚会',course:'课程 培训 招生 讲座 上课 教学',album:'专辑 歌曲 唱片 音乐封面'};
+const pptAliases={cover:'开场 封面 答辩 路演 标题',process:'时间线 时间轴 进程 路线 复盘 进度',data:'年终总结 汇报 报表 工作总结 数据分析 条形图',trend:'折线图 增长 数据分析 趋势',plan:'排期 甘特图 时间表 规划 计划',compare:'对照 前后对比',columns:'柱形图 柱状图 销量',share:'比例 占比',lesson:'课件 教学 课程 课堂 老师',background:'背景 留白 壁纸',summary:'总结 要点'};
+const extras={fx:fxAliases,app:appAliases,ppt:pptAliases,poster:posterAliases};
+const groupIcons={site:'site',app:'play',ui:'layers',fx:'motion',ppt:'slides',poster:'image',bg:'wave'};
+const choose=(id)=>item(id);
+function context(o){
+ const {type:c,key:k,style:t}=o,n=label(o),s=nameOf(o);
+ let top=tabs[c][0],intro='',action='',advice='',links=[],short='';
+ if(c==='app'){
+   const info=appInfo[k];[top,intro,action,advice,...links]=info;short=top+' · '+({player:'拖动进度换昼夜',focus:'转动表盘设时长',journal:'翻页、盖章、写游记'})[k]
+ }else if(c==='site'){
+   const v=siteInfo[k];intro=v[0];action=v[1];advice=v[2];links=v.slice(3,5);short=D.site[k][1];top='可编辑网站'
+ }else if(c==='ui'){
+   const v=controls[k];intro=v[0];action=v[1];short=intro;top='UI 控件 · '+group(o);links=[v[2]];
+   advice=k==='player'?'需要导入自己的歌时，请选完整应用「落日邮局」。':k==='entry'||k==='passphrase'?'表单只演示输入状态。真实登录或收件需要接入你的服务。':group(o)==='图表与数据'?'先确定一个读者要回答的问题。这里展示的是示例数据，使用前请替换。':'把这个控件放在要操作的内容旁边。需要延伸到下一步时，试试下面的搭配。';
+ }else if(c==='fx'){
+   const g=group(o);top='交互动效 · '+g;action=D.fx[k][1].split('。')[0].slice(0,42)+'。';
+   const z={'开关':['适合给开灯、换模式这类动作做明确反馈。切换前后应一眼看出状态。','同一组设置保留一个最有趣的开关，其余用简洁控件。','ui:switch'],
+   '进度条':['用在加载、充电或进度展示上，让人能看懂现在完成了多少。','页面里只保留一条主要进度。实际进度需连接项目数据。','ui:download'],
+   '音量':['适合展示声音调节的手感。这里模拟音量变化，不会调节设备音量。','想真正播放自己的歌，请使用音乐播放器。','app:player'],
+   '键盘':['适合输入反馈、互动邀请或趣味打字演示。请只输入虚构文字。','正式表单中尽量少用打字特效，保留对内容的注意力。','ui:entry'],
+   '粒子场景':['适合展览开场、互动首屏或全屏玩赏。移动或点按，让画面回应你的动作。','互动场景适合独立展示。要在画面上加标题，可以改选带留白的动态背景。','bg:aurora:left'],
+   '手势实验':['适合把一个小动作做成可以反复试玩的细节。','放在操作最集中的位置，保留清晰的退出方式。','ui:dock']}[g];
+   intro=z[0];advice=z[1];links=z.slice(2);short=D.fx[k][1].split('。')[0];
+   if(k==='28-volume-string'){short='拖动琴弦，松手看余振';action='拖住琴弦，松手看它回弹。'}
+   if(k==='27-progress-zipper'){short='拉动牛仔布拉链，观察百分比';action='拖住金属拉头，试着拉到尽头。'}
+ }else if(c==='ppt'){
+   top='可编辑 PPT · '+group(o);short=D.slides[k][1];intro='用「'+s+'」主题做'+n+'，适合'+short+'。';action='可保存单页 PPTX，文字与图形能分开修改。';
+   if(k==='background')intro='用「'+s+'」的插画给标题或照片留位置。下载后可在演示软件里移动图形。';
+   advice=group(o)==='数据汇报'?'先放结论，再放依据。图表使用示例数字，改数后需要重新生成图形。':'一份演示用同一个主题。先放标题，再讲过程，最后落到行动。';links=(k==='cover'?['process','closing']:k==='process'?['cover','plan']:['cover','process']).map(x=>'ppt:'+x+':'+t)
+ }else if(c==='poster'){
+   top='封面海报 · '+ratioFor(o);intro='用「'+s+'」制作'+n+'。可以换照片、改文案和比例，再导出高清 PNG。';short=ratioFor(o)+' · '+D.posters[k][1];action='在示例里改标题，使用页面内的保存按钮。';
+   advice='标题先讲清一件事。在手机上缩小看一遍，再决定要不要加副标题。';links=[['album','playlist','podcast'].includes(k)?'app:player':k==='product'?'site:product':k==='course'?'ppt:lesson':'poster:note:'+t,k==='note'?'poster:video:'+t:'bg:ink:left'].filter(x=>item(x).id!==o.id)
+ }else if(c==='bg'){
+   top='动态背景 · '+group(o);intro='用「'+s+'」呈现'+n+'。可全屏播放、暂停，也可以把喜欢的画面保存为 4K 静帧。';short=group(o)+' · 可暂停放映';action='点画面隐藏工具栏，再点一次恢复。';
+   advice=t==='left'?'左侧适合放标题。动态网页适合现场放映，放进普通 PPT 可以先存静帧。':'要在背景上放标题，优先选左侧留白。只有场景时保留全景。';links=['bg:'+k+':'+(t==='left'?'full':'left'),'ppt:background']
+ }
+ return {top,intro,action,advice,links:links.map(item),short}
+}
+
+const all=Object.entries(D.tags).flatMap(([c,ks])=>ks.map(k=>item(c+':'+k)));
+const Q=['能做什么','有哪些组件','我想做个网站','摄影作品集','音乐播放器','答辩 PPT','咖啡菜单','小红书封面','琴弦音量','液态玻璃','动态背景'];
+const normal=s=>String(s).toLowerCase().replace(/[\s.·、，。？！：；\-_（）!?,《》【】“”「」／:]/g,'');
+const aliases={glass:'苹果透明玻璃 苹果液态玻璃 透明玻璃 苹果风 玻璃 毛玻璃 iOS',bauhaus:'包豪斯 包浩斯',soft:'软拟物 新拟物',ink:'水墨 中国风 国风 中式 山水',minimal:'简约 极简 黑白',aurora:'极光 渐变 梦幻',metal:'金属 工业',film:'胶片 电影感',pixel:'像素',paper:'剪纸',blueprint:'蓝图',swiss:'瑞士',news:'杂志 报纸',clay:'黏土 粘土',botanic:'植物',eink:'墨水屏',neon:'霓虹',cyber:'赛博',jelly:'果冻',ocean:'深海',origami:'折纸',forest:'森林',crane:'仙鹤 飞鹤'};
+function detectTone(q,c){
+ if(!['ui','site','poster','ppt'].includes(c))return null;
+ const deck=c==='ppt',source=deck?D.slideStyles:D.styles;
+ const matches=[];
+ for(const k in source){
+   const list=[source[k][0],...(deck?[]:[source[k][1]]),k,...(aliases[k]||'').split(' ')];
+   for(let name of list){
+      name=normal(name);
+      if(name&&q.includes(name)&&(!/^[a-z]+$/.test(name)||name.length>=3))matches.push([k,name])
+   }
+ }
+ return matches.sort((a,b)=>b[1].length-a[1].length)[0]
+}
+const strip=s=>normal(s).replace(/我想要?|麻烦|帮我|我需要|我要|给我|请|做一?个|设计一?个|来一?个|生成|做一?张|做一?份|设计一?张|做个|做|一个|有没有|能不能|可以|要个|适合|给|的|风格/g,'');
+// 先区分想逛全库、想找控件和已经有具体目标的请求。
+function directory(raw){
+ if(/^(?:你|这里|库里|这个库|这个技能|这个skill|我|你们|这里有)?(?:一共)?(?:有)?(?:能|可以)?(?:帮我|帮忙)?(?:做什么|做哪些|做点什么|实现什么|拿来做什么)$/.test(normal(raw))||/4000多|四千多|4020/.test(normal(raw)))return 'all';
+ const q=normal(raw).replace(/^(?:请问|我想知道|想看看|我想看看|我想看|帮我看看)/,'').replace(/(?:呢|吗|吧|呀|啊|么啊)$/,'');
+ if(/^(?:(?:你们|你|我们|这份库|这个库|库|这个skill|技能|这个技能|这里|这|skill)(?:里面|里|的)?)*(?:都)?(?:(?:有|包含|提供|支持)(?:哪些|什么)(?:能用的|可以用的|可用的)?(?:ui)?(?:组件|控件)|(?:ui)?(?:组件|控件)(?:都有哪些|有哪些|有什么|清单|目录))$/.test(q))return 'ui';
+ if(/^(?:(?:你们|你|我们|这份库|这个库|库|这个skill|技能|这个技能|这里|这|skill)(?:里面|里|的)?)*(?:都)?(?:有哪些|有什么|有什么用|有什么功能|有哪些功能|能做什么|能做啥|能干什么|能帮我做什么|可以做什么|可以干什么|怎么选|能做哪些东西|能做哪些|有哪些类型|全部分类|全部类型|使用场景|看看目录|设计目录)$/.test(q))return 'all';
+ return ''
+}
+function rankMatches(raw){
+ const d=directory(raw);
+ if(d==='ui')return all.filter(o=>o.type==='ui');
+ if(d==='all')return ['site:portfolio','app:player','ui:curtain','fx:28-volume-string','ppt:cover','poster:video','bg:lotus'].map(item);
+ const q=normal(raw.replace(/(?:不是|不要|别做|不做|不想要|不需要|不用|别用)[^，。,.；！\s]{1,14}/g,' ')),word=strip(q);
+ if(!q||!word||/^(有哪些|有什么|能做什么|帮我选|随便|推荐几|看一看|你能做什么|你有什么|有什么组件|有哪些组件)$/.test(q))return homes.map(item);
+ const shortcut=[
+  [/夜间模式|夜晚模式|深色模式|暗黑模式|切换深浅|昼夜模式|黑夜模式/,['ui:switch','fx:26-switch-sky','fx:26-switch-lamp','fx:26-switch-glass']],
+  [/登录按钮|登录页|注册按钮|登录框|注册页|登录表单|账号登录|注册表单/,['ui:entry','ui:passphrase','ui:keypad','ui:dialog']],
+  [/^(?:按钮|按键|按钮组件|按钮控件|button)$/,['ui:favorite','ui:download','ui:hold-confirm','ui:switch','ui:stepper','fx:xs-lab-reaction-fan']],
+  [/^(?:表单|填写表单|联系表单|报名表单|报名表)$/,['ui:entry','ui:wizard','ui:radio-cards','ui:dropdown','ui:month']],
+  [/^(?:数据|图表|图表组件|可视化|看板|数据可视化)$/,uiGroups['图表与数据'].split(' ').map(k=>'ui:'+k)],
+  [/^(?:动态背景|动态壁纸|电脑壁纸|壁纸|大屏背景|直播背景|背景图|直播间背景|背景)$/,D.tags.bg.map(k=>'bg:'+k)],
+  [/^(?:网站|网页|建站|网站模板|网站有哪些|站点|个人建站)$/,D.tags.site.map(k=>'site:'+k)],
+  [/^(?:ui|ui组件|控件|ui控件|组件)$/,D.tags.ui.map(k=>'ui:'+k)],
+  [/^(?:进度条|加载进度|加载条)$/,['fx:27-progress-zipper','ui:download',...D.tags.fx.filter(k=>k.startsWith('27-')&&k!=='27-progress-zipper').map(k=>'fx:'+k)]],
+  [/^(?:音乐播放器|播放器|可以导入音乐|播放音乐|音乐)$/,['app:player','site:music','ui:player']],
+  [/^(?:液态玻璃|玻璃|毛玻璃|透明玻璃|苹果液态玻璃|苹果透明玻璃)$/,['app:player','fx:26-switch-glass','site:portfolio:glass',...D.tags.ui.map(k=>'ui:'+k+':glass')]]
+ ];
+ for(const [pattern,ids] of shortcut)if(pattern.test(word)){
+    const t=detectTone(q,'ui');return ids.map(id=>{const a=item(id);return t&&['ui','site'].includes(a.type)?item(a.ref+':'+t[0]):a})
+ }
+
+ const category=[['bg',/动态背景|动态壁纸|舞台背景|直播背景/],['ppt',/ppt|幻灯片|答辩|演示文稿|课件|路演|工作汇报|年终总结|甘特图/],['poster',/海报|封面|小红书|请柬|邀请函|横幅|知识卡片|发抖音/],['bg',/背景|直播间|大屏|壁纸|屏保|放映/],['site',/网站|官网|网页|建站|主页|小站|博客|作品集|咖啡菜单|网店|点餐|点单|商城/],['app',/音乐播放器|本地歌曲|导入音乐|落日邮局|专注钟|番茄钟|手账|手帐|计时器/],['fx',/交互动效|特效|特写|拉链|琴弦|机械翻牌|粒子|水母|拨弦|互动背景|吊灯|夜灯/],['ui',/组件|控件|ui|图表|导航|按钮|开关|滑杆|登录|表单|轮播|对比滑|仪表/]].find(([c,r])=>r.test(q))?.[0];
+ const aimed=/网站(里|用|上|加|的)|放到网站/.test(q)&&/按钮|开关|控件|组件|轮播|滑块|进度条/.test(q)?'ui':category;
+ const results=[],tones=Object.fromEntries(['site','ui','poster','ppt'].map(c=>[c,detectTone(q,c)]));
+ for(const obj of all) {
+    const {type:c,key:k}=obj;
+    const tone=tones[c];let s=0;
+    const name=normal(label(obj)),kw=normal(k),free=strip(word.replace(tone?.[1]||'Ø','').replace(/(外观|风的|风$)/g,''));
+    const names=[name,kw],matches=(c==='site'?siteInfo[k][5]:c==='ui'?controls[k][3]:(extras[c]?.[k]||'')).split(' ').map(normal).filter(Boolean);
+    if(c==='app')matches.push(normal(appInfo[k][0]));
+    if(aimed===c)s+=27;else if(aimed)s-=14;
+    if(aimed==='bg'&&c==='ppt'&&k==='background')s-=145;
+    if(c==='ui'&&free.length>=2&&normal(controls[k].slice(0,2).join(' ')).includes(free))s+=31;
+    if(c==='fx'&&free.length>=2&&normal(D.fx[k][1]).includes(free))s+=26;
+    if(aimed==='site'&&c==='site'&&/音乐.*作品集|作品集.*音乐|作品集.*播放器/.test(q)&&k==='music')s+=65;
+    if(aimed==='site'&&c==='site'&&/作品集/.test(q)&&k==='portfolio')s+=30;
+    if(aimed==='ui'&&c==='ui'&&/表单|报名/.test(q)&&k==='entry')s+=85;
+    if(tone && (c===aimed||!aimed))s+=13;
+    if(c==='bg'&&normal(D.scenes[k])===q)s+=150;
+    if(names.includes(word)||names.includes(q))s+=155;
+    if(free&&names.includes(free))s+=135;
+    if(name.length>=2&&q.includes(name))s+=85;
+    if(free.length>=2&&name.includes(free))s+=60;
+    if(kw.length>=5&&q.includes(kw))s+=80;
+    let match=0;
+    for(const a of matches)if(a.length>=2){
+       if(word===a||free===a)match=Math.max(match,82);
+       else if(q.includes(a))match=Math.max(match,33+4*Math.min(a.length,8));
+       else if(free.length>=2&&a.includes(free))match=Math.max(match,23)
+    }
+    s+=match;
+    if(c==='fx'&&/琴弦|拉链|开关|水母|灯|键盘|进度条|音量/.test(q))for(const a of ['琴弦','拉链','开关','水母','键盘','进度条','音量'])if(q.includes(a)&&name.includes(a))s+=12;
+    if(c==='fx'&&k==='28-volume-string'&&q.includes('琴弦'))s+=95;
+    if(c==='ui'&&k==='player'&&/试听|导入|听歌|自己.*歌|播放音乐|音乐播放器/.test(q))s-=92;
+    if(c==='app'&&k==='player'&&/听歌|导入.*歌|音乐播放器|导入音乐|落日邮局/.test(q))s+=100;
+    if(c==='app'&&k==='player'&&/音乐网站|音乐小站/.test(q))s-=88;
+    if(c==='site'&&k==='portfolio'&&/摄影|作品集|展示照片/.test(q))s+=105;
+    if(c==='site'&&k==='music'&&/音乐网站|电台网站|音乐小站/.test(q))s+=110;
+    if(c==='site'&&k==='cafe'&&/点菜|菜单|点餐|拿铁/.test(q))s+=105;
+    if(c==='site'&&k==='company'&&/公司官网|企业官网|工作室官网/.test(q))s+=90;
+    if(c==='ppt'&&k==='cover'&&/答辩|路演|开场/.test(q))s+=85;
+    if(c==='ppt'&&k==='data'&&/汇报|数据分析|年终总结/.test(q))s+=93;
+    if(c==='poster'&&k==='video'&&/小红书|短视频|抖音/.test(q))s+=90;
+    if(c==='poster'&&k==='invite'&&/婚礼|请柬/.test(q))s+=130;
+    if(c==='ui'&&k==='switch'&&/开关/.test(q)&&tone)s+=48;
+    if(c==='ui'&&k==='switch'&&tone&&!aimed)s+=5;
+    if(c==='ui'&&k==='knob'&&/新拟物|金属/.test(q)&&!aimed)s+=8;
+    if(!aimed&&tone&&free.length===0&&c==='ui')s+=14;
+    if(q.includes('粒子')&&c==='fx'&&k.startsWith('xs-particles'))s+=25;
+    if(c==='bg'&&q.includes('水母')&&aimed==='bg')s+=120;
+    let chosen=tone?item(obj.ref+':'+tone[0]):obj;
+    if(c==='bg'&&/留白|放标题/.test(q))chosen=item(obj.ref+':left');
+    if(s>0)results.push([s,chosen])
+ }
+ results.sort((a,b)=>b[0]-a[0]);
+ const best=results[0]?.[0]||0;
+ const keep=results.filter(([s])=>best<53||s>=48);
+ return keep.map(([s,o])=>o)
+}
+const url='https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xiaxia-design.zip';
+function promptFor(o,custom=''){
+ const {type:c,key:k,style:t}=o,s=nameOf(o),n=label(o);
+ if(c==='app'&&k==='player'&&!custom.trim())return D.old;
+ let request='',target='可离线打开的 HTML 原文件',details='';
+ if(c==='site'){
+    request='用「'+s+'」风格做一个'+n+'网站。'+({portfolio:'保留作品分类、主图轮播和大图查看。',company:'写清业务、合作流程和咨询文字导出。',product:'展示产品的不同角度和细节，保留问答。',store:'能搜商品、增减数量、合计和保存购物清单。',blog:'能搜索文章、点开阅读全文和收藏。',cafe:'保留饮品分类、数量、备注与本地清单。',music:'要有曲目介绍、能实际播放和临时导入歌曲的播放器。'})[k];
+    details='选网页模板 --kind '+k+' --style '+t+'，给我可编辑版，能换图、改文字和另存展示版。若有自带资料请用 --brief 写入，逐一核对名称、价格和内容。缺少资料时只用明确的示例，不能把本地演示当成已上线的服务。'
+ }else if(c==='app'){
+    request=({player:'用完整玻璃播放器模板做一台「落日邮局」，可导入本地音乐，拖动进度切换昼夜。',focus:'做一台包豪斯专注钟「专注一刻」，旋钮调时，能倒计时、暂停、归零和做五秒演示。',journal:'做一本剪纸旅行手账「海岛来信」，保留翻页、盖章、编辑、保存副本。'})[k];
+    details='请用完整应用 --app '+k+'，保留真实交互。'
+ }else if(c==='ui'){
+    request='给我一个「'+s+'」风格的'+n+'，单独一件，保留可操作的示例和状态变化。';
+    details='用普通控件 --style '+t+' --role '+k+'。'+(k==='player'?'这里只需要模拟进度的界面控件。':'')
+ }else if(c==='fx'){
+    request='用原版「'+n+'」做一个可直接试玩的动效，保留原本的操作方式。';details='指定特写 --special '+k+'，优先按编号取原件。'
+ }else if(c==='ppt'){
+    request='用「'+s+'」主题制作一页可编辑的 PPT，版式选「'+n+'」。';target='可以继续编辑的 PPTX 文件';
+    details='使用 --theme '+t+' --pages '+k+'，保留可编辑文字和形状。有实际资料时按资料生成并核对原数值，缺失内容要标示为示例。'
+ }else if(c==='poster'){
+    request='用「'+s+'」主题做'+ratioFor(o)+'的'+n+'，能改文字、换照片和导出高清 PNG。';details='使用海报工具 --theme '+t+' --template '+k+' --ratio '+ratioFor(o)+'。'
+ }else if(c==='bg'){
+    request='做一个「'+n+'」动态背景，采用「'+s+'」构图，可以全屏、暂停和保存 4K 静帧。';details='使用背景工具 --scene '+k+' --layout '+t+'。未提标题时保持无字。'
+ }
+ const add=custom.trim().replace(/\s+/g,' ');
+ return request+(add?' 以我的补充要求为准，具体是「'+add+'」，请用我的资料替换相应示例。':'')+'\n请下载解压，按 SKILL.md 调用。'+details+'只给我'+target+'。不安装，不发布，不付费。\n'+url
+}
+
+// 只把已确认的选择写进指令。未选用途时，先提供三种用户能听懂的做法。
+const starting={
+ portfolio:['摄影作品集','首图轮播、分类和大图查看','把前后对比滑幕放在第一件作品下面。让读者拖动查看修图前后，保留原来的分类和大图。','curtain'],
+ company:['工作室官网','介绍业务与合作流程','在服务列表与咨询区之间加入折叠式常见问题，保留原有咨询文字导出。','folding'],
+ product:['新品介绍','切换角度、查看细节和问答','在产品主图下方加一个局部放大镜，采用同一张产品图，保留多角度切换。','lens'],
+ store:['小店选品','商品筛选、购物袋和合计','在商品卡片上用步进器调整数量，与原来的购物袋和合计同步，同一商品不要重复显示。','stepper'],
+ blog:['旅行博客','搜索正文和阅读收藏','在正文列表上方放分类标签筛选，与已有搜索联动，保留文章和阅读收藏。','chips'],
+ cafe:['手机菜单','饮品搜索、数量和本地清单','在每款饮品旁放数量步进器，与清单使用同一份数量。单价保留原值并核对合计，不能下单或扣款。','stepper'],
+ music:['音乐小站','真实试听与曲目故事','在下方的曲目介绍区加一个可展开的专辑故事栏，保留原播放器、导入和选曲。','folding']
+};
+const recipes={
+ 'site:portfolio':['对比修图前后','curtain'],'site:company':['展开常见问题','folding'],'site:product':['放大产品细节','lens'],'site:store':['商品增减数量','stepper'],'site:blog':['按分类找文章','chips'],'site:cafe':['饮品增减数量','stepper'],'site:music':['展开专辑故事','folding']
+};
+function recipe(o){
+ if(o.type==='site'){
+    const [name,role]=recipes[o.ref],addon=item('ui:'+role+':'+o.style),title=label(o)+' ＋ '+label(addon),why=starting[o.key][2];
+    const full=note=>'做一个「'+nameOf(o)+'」风格的'+label(o)+'网站。'+why+(note.trim()?'我的具体内容为「'+note.trim().replace(/\s+/g,' ')+'」。':'')+
+    '\n请下载解压，按 SKILL.md 用网页 --kind '+o.key+' --style '+o.style+' 制作整站，参考 UI 控件 --style '+o.style+' --role '+role+' 在输出副本中定制组合。原有内容和必要功能都要保留，不要只交付控件。核对我给出的名称、价格和素材，示例要标明。交付一个可以离线打开的 HTML。做不到的部分请说明。不安装，不发布，不付费。\n'+url;
+    return {name,title,why,full,addon}
+ }
+ if(o.type==='ppt'){
+   const inMiddle=['cover','closing'].includes(o.key)?'summary':o.key;
+   const seq=Array.from(new Set(['cover',inMiddle,'process','closing']));
+   if(seq.length<4)seq.splice(1,0,'summary');
+   const why='按同一套主题，依次制作'+seq.map(k=>'「'+D.slides[k][0]+'」').join('、')+'。';
+   return {title:'同一主题做 4 页 PPT',why,name:'做成一套',full:note=>'请用「'+nameOf(o)+'」做 4 页可编辑 PPT。'+why+(note.trim()?'我的内容为「'+note.trim().replace(/\s+/g,' ')+'」。':'')+'\n下载解压，按 SKILL.md 使用演示文稿 --theme '+o.style+' --pages '+seq.join(',')+'，提供了资料就按资料生成。文字和形状可编辑，缺少的数值不要编造，示例须标明。只交付 PPTX。不安装，不发布，不付费。\n'+url}
+ }
+ return null
+}
+let helpDraft='',enteredFrom='';
+function setNote(o,value){
+ if(value.trim())notes.set(o.ref,value);else notes.delete(o.ref);
+ refreshPlan(o)
+}
+function useText(title,intro,initial,create,hint,showExample=null,mode='recipe'){
+ const body=`<p>${esc(intro)}</p><label class="inputs" style="margin-top:15px">我的需求<textarea id="idea" rows="2" maxlength="360" placeholder="用一句话说你要做什么">${esc(initial)}</textarea></label>
+ <p class="small">${esc(hint)}</p>${destinations()}<label class="inputs" style="display:block;margin-top:16px">完整提示词<textarea id="asked" rows="7" readonly></textarea></label>
+ <div class="row">${mode==='guide'?btn('在图鉴里找','localFind','lineBtn'):''}${showExample?btn('单看控件','peek','lineBtn','data-key="'+showExample.id+'"'):''}${btn(icon('copy')+'复制完整提示词','guideCopy','primary')}</div>`;
+ messageDialog(title,body);$('asked').dataset.context=mode;
+ const update=()=>{$('asked').value=targetPrompt(create($('idea').value))};bindTarget(mode==='recipe'?(plans.get(picked.ref)?.target||'link'):'link',update);
+ $('idea').oninput=()=>{if(mode==='guide')helpDraft=$('idea').value;else setNote(picked,$('idea').value);update()};update()
+}
+// 在同一段对话里也能先看清单。只在明确询问可选范围时启用，不打断制作请求。
+function pickPrompt(s){
+ const ask=s.trim().replace(/\s+/g,' ')||'我还没想好做什么';
+ const what=directory(ask);
+ if(what){
+    const want=what==='ui'?'我想看看有哪些 UI 控件。按能帮我完成的事情分组，每组先举两个例子，告诉我放在哪里、什么时候用。':'我想看看这份库能做什么。按网站、应用、UI 控件、交互动效、PPT、封面海报、动态背景列 7 个选项。每类举一个真实例子，说清用在什么地方。';
+    return want+'\n请下载解压，先读 SKILL.md 和包内目录，只列实际有的内容。给选项编号，等我选定用途后再推荐 3 套搭配。先别生成文件。不安装，不发布，不付费。\n'+url;
+ }
+ return ask.replace(/[，,。！!?？]+$/,'')+'。请先从这个设计库里挑三个最适合的方案，按 1、2、3 列出。每个用一句话说清做出来是什么、能怎么用、为什么适合我。'+
+ '\n请下载解压，先阅读 SKILL.md 和对应目录。先别生成。一次只问一个影响成品的问题，已说过的跳过。选完用途后再确认外观、内容和交付格式。等我确认后再用原模板做成可下载文件。不要让我查组件编号，无法实现的功能请说明。不安装，不发布，不付费。\n'+url
+}
+function chooseHelp(){
+ if(search && search!==enteredFrom)helpDraft=search;
+ enteredFrom=search;
+ useText('写一句需求，先挑方向','输入“能做什么”先看分类，或写一句需求挑三个方向。你可以在图鉴里找，也可以复制下面的提示词发给 AI。',helpDraft||search||'我想做一个网站',pickPrompt,'本地查找时，具体需求会带进首个结果。关闭图鉴即清空草稿。',null,'guide')
+}
+function openRecipe(){
+ const r=recipe(picked);
+ if(!r)return;
+ useText(r.title,r.why,notes.get(picked.ref)||'',r.full,picked.type==='ppt'?'保存单页只包含当前这页。用下面的指令请 AI 制作完整的四页演示。':'这里生成搭配指令。预览和下载仍是原版示例。组合需要 AI 按要求定制，请检查结果。',r.addon)
+}
+async function transferGuide(){
+ const field=$('asked');let ok=false;
+ try{await navigator.clipboard.writeText(field.value);ok=true}catch{field.focus();field.select();try{ok=document.execCommand('copy')}catch{}}
+ if(ok){if(field.dataset.context==='recipe')retain(picked,{extra:true,target:sending});closeDialog();toast('已复制完整提示词，请粘贴到你使用的 AI 工具中。')}
+ else{field.focus();field.select();toast('请使用系统复制，完整内容已选中。')}
+}
+function usePair(o,links){
+ const r=recipe(o);
+ if(o.type==='site')links=links.map(v=>v.type==='ui'?item(v.ref+':'+o.style):v);
+ $('pairTitle').textContent=r?'搭配建议':'使用建议';
+ const head=$('pairTitle').parentNode;
+ head.querySelectorAll('button').forEach(el=>el.remove());
+ if(r)head.insertAdjacentHTML('beforeend',btn(icon('layers')+(o.type==='ppt'?'搭配四页':'搭配成一页'),'recipe'));
+ if(r?.addon&&!links.some(v=>v.ref===r.addon.ref))links=[r.addon,...links.slice(0,1)];
+ if(r?.addon)$('advice').textContent=r.why;
+ return links
+}
+
+// 预览和图鉴仅同步目录中已有的类别、风格与画幅。用户输入和本地素材不在消息中传递。
+const aspectMemory=new Map();
+const ratioFor=o=>aspectMemory.get(o.id)||D.posters[o.key][3];
+function withSync(src,o){
+ // 在预览的独立脚本中运行，执行后即从文档删除，保留原有编辑器导出行为。
+ let read='null',apply='';
+ if(o.type==='site'){
+   read='[kind,style]';
+   apply='if(data.styles[m.key] && !modal.open)chooseStyle(m.key);'
+ }else if(o.type==='poster'){
+   read='[data.template,data.theme,data.ratio]';
+   apply="if(data.themes[m.key]){const el=document.getElementById('theme');el.value=m.key;el.dispatchEvent(new Event('change',{bubbles:true}))}"
+ }else if(o.type==='bg'){
+   read='[cfg.scene,cfg.layout]';
+   apply="if(cfg.layouts[m.key]){const el=document.getElementById('layout');el.value=m.key;el.dispatchEvent(new Event('change',{bubbles:true}))}"
+ }
+ const hook=`<script>(()=>{const cur=document.currentScript;cur?.remove();let recent='';
+ const emit=()=>{const f=${read};if(!f||parent===window)return;const mark=JSON.stringify(f);if(mark!==recent){recent=mark;parent.postMessage({source:'xx-local-v1',values:f},'*')}};
+ document.addEventListener('click',e=>{
+   const link=e.target.closest?.('a[href^="#"]');if(!link)return;
+   const root=document.getElementById('app'),target=document.getElementById(link.getAttribute('href').slice(1));if(!target)return;
+   e.preventDefault();
+   const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+   if(root&&root.contains(target)&&root.scrollHeight>root.clientHeight)root.scrollTo({top:root.scrollTop+target.getBoundingClientRect().top-root.getBoundingClientRect().top-10,behavior});
+   else target.scrollIntoView({block:'start',behavior});
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))parent.postMessage({source:'xx-local-v1',back:true},'*')},true);
+ window.addEventListener('message',e=>{const m=e.data;if(e.source!==parent||m?.source!=='xx-local-theme'||typeof m.key!=='string')return;${apply}emit()});
+ if(${o.type==='site'||o.type==='poster'||o.type==='bg'}){document.addEventListener('click',()=>setTimeout(emit,0));document.addEventListener('change',()=>setTimeout(emit,0));emit()}
+ })()<\/script>`;
+ return src.includes('</body>')?src.replace(/<\/body>(?![\s\S]*<\/body>)/i,()=>hook+'</body>'):src+hook
+}
+function liveTone(v){
+ const frame=$('stage').querySelector('iframe');
+ if(!frame||frame.dataset.ready!=='yes'||v.ref!==picked.ref||!['site','poster','bg'].includes(v.type))return false;
+ frame.contentWindow.postMessage({source:'xx-local-theme',key:v.style},'*');return true
+}
+window.addEventListener('message',e=>{
+ const frame=$('stage').querySelector('iframe');
+ if(!frame||e.source!==frame.contentWindow||e.data?.source!=='xx-local-v1')return;
+ if(e.data.back){if(document.body.classList.contains('large'))enlarge();return}
+ const vals=e.data.values;
+ if(!['site','poster','bg'].includes(picked.type)||!Array.isArray(vals)||vals.length!==(picked.type==='poster'?3:2)||!vals.slice(0,2).every(v=>typeof v==='string'&&!v.includes(':')))return;
+ const [k,t,r]=vals,v=item(makeID(picked.type,k,t));
+ if(!valid(v))return;
+ frame.dataset.ready='yes';
+ if(v.type==='poster'&&['3:4','4:3','1:1','9:16','16:9'].includes(r))aspectMemory.set(v.id,r);
+ if(picked.id===v.id){if(v.type==='poster')$('kicker').textContent='封面海报 · '+ratioFor(v);return}
+ picked=v;params(v);frame.title=label(v)+'互动预览';
+ if(tab!=='stars'){
+   if(!shown.some(o=>o.ref===v.ref))shown.unshift(v);
+   else shown=shown.map(o=>o.ref===v.ref?v:o)
+ }
+ drawGrid()
+})
+
+const paths={
+ heart:'M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.45 5.45 0 0 0-7.7 7.7L12 21l8.8-7.7a5.4 5.4 0 0 0 0-7.7Z',
+ spark:'M9 3c0 5-2 8-7 9 5 1 7 4 7 9 1-5 3-8 8-9-5-1-7-4-8-9ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5',
+ site:'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm-2 5h18M7 6.5h.1M9.7 6.5h.1M9 9v11',
+ play:'M10 8v8l6-4zM12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z',
+ layers:'m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5',
+ motion:'M2 7h7m-7 5h5m-5 5h7m6-12a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z',
+ slides:'M2 4h20M4 4v13h16V4M12 17v5m-4 0h8M8 13V9m4 4V7m4 6v-3',
+ image:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-5 5 5M8 7a1 1 0 1 1 0 2 1 1 0 1 1 0-2',
+ wave:'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
+ search:'M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 1 1 0-15ZM16 16l5 5',
+ info:'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20ZM9 9a3 3 0 1 1 5 2.2c-1.5 1-2 1.2-2 3M12 17.5v.15',
+ close:'M5 5l14 14M5 19 19 5',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',up:'M5 14l7-7 7 7',chevron:'M5 9l7 7 7-7',
+ copy:'M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2V10Zm8-6q0-1-2-1H5Q3 3 3 5v9q0 2 1 2',
+ edit:'M14 5l5 5M3 21l5.5-1.5 12-12q1-1 0-2l-2-2q-1-1-2 0l-12 12Z',
+ down:'M12 2v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+ expand:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',
+ compress:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+ hand:'M7 12V4a2 2 0 0 1 4 0v7-3a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v2a1.6 1.6 0 0 1 3 1v2c0 4-3 7-7 7h-3c-4 0-6-4-9-8-1.5-2 1-4 3-2l1 1Z',
+ shuffle:'M3 5h1c6 0 9 14 15 14h2m-4-4 4 4-4 4M3 19c3 0 5-2 6-4M14 9c1-2 3-4 7-4m-4-4 4 4-4 4',
+ link:'M8 16l8-8m-7 0 3.6-3.6a5 5 0 1 1 7 7L16 15M8 9l-3.6 3.6a5 5 0 1 0 7 7L15 16',check:'M4 12l5 5L20 6'
+};
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" class="ico ${k==='heart'?'love':''}"><path d="${paths[k]}"/></svg>`;
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const btn=(text,doIt,cl='',attrs='')=>`<button type="button" data-go="${doIt}" class="${cl}" ${attrs}>${text}</button>`;
+const plate=(id,mode='')=>`<img src="${J[id]}" loading="${mode==='waiting'||J[id].startsWith('data:')?'eager':'lazy'}" alt="" class="${mode}" decoding="async">`;
+const noMotion=matchMedia('(prefers-reduced-motion: reduce)'),breakpoint=matchMedia('(max-width:760px)');
+const markKey='xiaxia-design-selection-v1';
+let bookmarks=[],ephemeral=false;
+try{bookmarks=JSON.parse(localStorage.getItem(markKey)||'[]').filter(id=>typeof id==='string'&&valid(item(id)))}catch(e){ephemeral=true;bookmarks=[]}
+let tab='home',filter='',search='',shown=homes.map(item),picked=shown[0],toastTimer,serial=0,liveSrc=null,queryTimer=null;
+const notes=new Map();
+function toast(message){const host=$('modal').open?$('modal'):document.body;host.append($('toast'));$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3300)}
+function messageDialog(title,body){
+ $('modal').classList.remove('chooser','overview','briefing');
+ $('closeDialog').setAttribute('aria-label','关闭对话框');
+ clearTimeout(toastTimer);$('toast').hidden=true;
+ $('dlgTitle').textContent=title;$('inside').innerHTML=body;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+ $('closeDialog').focus({preventScroll:true})
+}
+function closeDialog(){if($('modal').open)$('modal').close();$('toast').hidden=true;document.body.append($('toast'))}
+function topOfDetail(instant=false){$('feature').scrollIntoView({block:'start',behavior:noMotion.matches||instant?'instant':'smooth'})}
+function toneSwatch(o){
+ const v=variants(o)[o.style];
+ if(o.type==='bg')return icon('wave');
+ const a=o.type==='ppt'?[v[1],v[3],v[4]]:[v[3],v[4],v[6]];
+ return `<i class="chip" style="background:linear-gradient(130deg,#${a[0]} 0 36%,#${a[1]} 36% 65%,#${a[2]} 65%)"></i>`
+}
+function variantsUI(o){
+ $('switcher').hidden=!variants(o);
+ $('switcher').innerHTML=variants(o)?`<div class="variants">${btn(toneSwatch(o)+'<span>'+esc(nameOf(o))+'</span>'+icon('chevron'),'variants','select','aria-label="选择'+(o.type==='bg'?'构图':'风格')+'，当前'+esc(nameOf(o))+'"')}${btn(o.type==='bg'?'换构图':'换风格','nextTone','chooseNext')}</div>`:''
+}
+function modalThemes(){
+ const o=picked, values=Object.keys(variants(o));
+ messageDialog(o.type==='bg'?'选择构图':'选择'+(o.type==='ppt'?'演示主题':'风格'),`<p>${o.type==='bg'?'同一场景可换 12 种构图。':'保留「'+esc(label(o))+'」，可在 '+values.length+' 种选择中切换。'}更换会重新加载示例，请先保存预览里改过的内容。</p><div class="choices">${values.map(t=>{const v=item(o.ref+':'+t);return btn(toneSwatch(v)+esc(nameOf(v)),'tone','tone',`aria-pressed="${t===o.style}" data-key="${t}"`)}).join('')}</div>`)
+}
+function countFav(){
+ $('total').textContent=bookmarks.length;$('total').hidden=!bookmarks.length;
+ $('saved').setAttribute('aria-pressed',String(tab==='stars'));const on=bookmarks.includes(picked.id);
+ $('fav').setAttribute('aria-pressed',String(on));$('fav').title=on?'取消收藏':'收藏这个版本';
+ $('fav').setAttribute('aria-label',$('fav').title)
+}
+function toggleFav(o){
+ const yes=!bookmarks.includes(o.id);
+ bookmarks=yes?[o.id,...bookmarks]:bookmarks.filter(i=>i!==o.id);
+ try{localStorage.setItem(markKey,JSON.stringify(bookmarks))}catch(e){ephemeral=true}
+ if(tab==='stars'){shown=bookmarks.map(item);if(!shown.length){serial++;$('feature').hidden=true;$('stage').replaceChildren();dropSource()}else if(!bookmarks.includes(picked.id))showPiece(shown[0])}
+ countFav();drawGrid();
+ toast((yes?'已收藏「':'已取消收藏「')+label(o)+'」'+(ephemeral?'，仅本次打开有效':''))
+}
+function drawNav(){
+ $('nav').innerHTML=Object.entries(tabs).map(([id,[name,n,g]])=>btn(icon(g)+name+(n?`<span class="count">${n}</span>`:''),'tab','',`data-key="${id}" aria-pressed="${tab===id}"`)).join('');
+ countFav()
+}
+function drawGrid(){
+ $('browseNow').hidden=!shown.length;
+ $('browseNow').innerHTML=(tab==='search'?'看结果':tab==='home'?'看精选':tab==='stars'?'看收藏':'看'+tabs[tab][0])+'（'+shown.length+'）'+icon('chevron');
+
+ const searching=tab==='search',found=shown.length;
+ const title=searching?(found?'与你的需求相关':'没找到完全对应的作品'):tips[tab][0];
+ $('result').textContent=title;
+ $('explain').textContent=searching?(found?`按相关性排了 ${found} 个示例，可点选查看。`:'换个用途或操作试试。'):tips[tab][1];
+ if(searching&&directory(search)==='all'){$('result').textContent='7 类用途，每类先试一个';$('explain').textContent='想继续挑选，点上方同名分类。想看控件清单，搜“有哪些组件”。'}
+ if(searching&&directory(search)==='ui'){$('result').textContent='50 类控件，每类可换 40 种风格';$('explain').textContent='选择一个想完成的操作，试一试，再点换风格。上方的 UI 控件还可按用途筛选。'}
+ if(tab==='stars'&&ephemeral)$('explain').textContent='当前浏览器只在这次打开期间保留收藏。需要长期保留，请下载示例。';
+ $('tune').innerHTML=found>1?btn(icon('shuffle')+'随机试一件','shuffle','random'):'';
+ if(included.includes(tab))$('tune').insertAdjacentHTML('afterbegin',btn(icon('search')+'查全部 '+pretty(countsOf(tab))+' 种','list-start','chooseAll','data-key="'+tab+'"'));
+ $('filters').innerHTML=groups[tab]?['全部',...Object.keys(groups[tab])].map(v=>btn(v,'filter','',`data-key="${v==='全部'?'':v}" aria-pressed="${v===(filter||'全部')}"`)).join(''):'';
+ if(tab==='search'&&found&&directory(search)==='')$('explain').textContent='找到 '+found+' 个相关示例。换风格后，以上方的实际预览为准。';
+ if(!found){
+    $('grid').innerHTML=`<div class="empty">${tab==='stars'?'喜欢哪个版本，点旁边的爱心就能留在这里。':'你可以直接搜“拉链”“咖啡菜单”“答辩 PPT”，也可以先选一种用途。'}<br>${['home','site','ui','ppt'].map(t=>btn(tabs[t][0],'tab','',`data-key="${t}"`)).join('')}</div>`;return
+ }
+ $('grid').innerHTML=shown.map(o=>{
+   const info=context(o),tone=nameOf(o),selected=o.id===picked.id||!['stars','search'].includes(tab)&&o.ref===picked.ref,on=bookmarks.includes(o.id);
+   const alt=tab==='stars'||searching&&o.style!==D.initial[o.type]?.[o.key];
+   const caption=alt&&tone?tone+' · '+info.short:info.short;
+   const intro=(tab==='home'||searching&&directory(search)==='all')?tabs[o.type][0]+' · '+label(o):tab==='home'&&o.type==='ppt'?'PPT · '+label(o):label(o);
+   const toneChanged=Boolean(variants(o))&&o.style!==D.initial[o.type]?.[o.key];
+   const thumb=plate(o.ref,['poster','ppt','bg'].includes(o.type)?'fit':'')+(toneChanged?'<i class="variantTag">'+esc(nameOf(o))+' · 点看效果</i>':'');
+   return `<article class="piece" data-item="${o.id}">${btn(`<span class="cover" ${o.type==='ppt'?`style="--tint:#${D.slideStyles[D.initial.ppt[o.key]][1]}"`:''}>${thumb}</span><span class="info"><span class="name">${esc(intro)}</span><span class="desc">${esc(caption)}</span></span>`,'select','pick',`data-key="${o.id}" aria-current="${selected}"`)}<div class="markPlace">${btn(icon('heart'),'bookmark','mark',`data-key="${o.id}" aria-pressed="${on}" aria-label="${on?'取消收藏':'收藏'}${esc(label(o))}"`)}</div></article>`;
+ }).join('')
+}
+function params(o){
+ reflectSelection(o);
+ const now=context(o),s=nameOf(o);
+ $('title').textContent=label(o);$('title').classList.toggle('long',Array.from(label(o)).length>8);
+ $('kicker').textContent=now.top;
+ $('intro').textContent=now.intro;$('advice').textContent=now.advice;$('try').textContent=now.action;
+ $('links').innerHTML=usePair(o,now.links).map(v=>btn(`<span>${esc(v.type==='bg'&&v.key===o.key?nameOf(v):v.type==='ppt'?'PPT '+label(v):o.type==='site'&&v.type==='ui'?'单看'+label(v):label(v))}</span>`+icon('right'),'related','pairLink',`data-key="${v.id}"`)).join('');
+ $('download').querySelector('span').textContent=o.type==='ppt'?'下载示例 PPTX':'下载示例';
+
+ $('next').disabled=$('back').disabled=shown.length<2;variantsUI(o);countFav();refreshPlan(o)
+}
+function sizeFrame(){
+ const frame=$('stage').querySelector('iframe');if(!frame)return;
+ const w=$('stage').clientWidth,h=$('stage').clientHeight;
+ if(!w||!h)return;
+ const width=({ui:782,fx:800,site:1152,app:926,bg:924,poster:1050})[picked.type]||870;
+ let minH=({ui:415,fx:480,site:664,app:545,bg:485,poster:560})[picked.type]||410;
+ let ratio=document.body.classList.contains('large')?1:Math.min(1,w/width,h/minH);
+ frame.style.width=(w/ratio)+'px';frame.style.height=(h/ratio)+'px';frame.style.transform='scale('+ratio+')'
+}
+function dropSource(){
+ if(liveSrc){URL.revokeObjectURL(liveSrc);liveSrc=null}
+}
+async function showPiece(o,scroll=false){
+ if(!valid(o))return;
+ const token=++serial;picked=o;params(o);const stage=$('stage');dropSource();
+ stage.dataset.type=o.type;stage.setAttribute('aria-busy','true');
+ stage.innerHTML=plate(o.ref,'waiting')+'<span class="pending">正在载入可操作的样例…</span>';
+ document.querySelectorAll('.pick').forEach(el=>el.setAttribute('aria-current',String((tab==='stars'||tab==='search')?o.id===el.dataset.key:item(el.dataset.key).ref===o.ref)));
+ if(scroll)topOfDetail();
+ try{
+   const src=await sourceOf(o);if(token!==serial)return;
+   if(o.type==='ppt'){
+     const pic=new Image();pic.alt=label(o)+'，'+nameOf(o)+'主题示例';liveSrc=URL.createObjectURL(new Blob([src],{type:'image/svg+xml'}));pic.src=liveSrc;
+     await pic.decode();if(token!==serial)return;stage.replaceChildren(pic);
+   }else{
+     const frame=document.createElement('iframe');frame.title=label(o)+'互动预览';frame.setAttribute('sandbox','allow-scripts allow-downloads allow-modals allow-forms');frame.setAttribute('allow','fullscreen; autoplay');frame.setAttribute('allowfullscreen','');frame.referrerPolicy='no-referrer';
+     frame.srcdoc=withSync(src,o);
+     stage.replaceChildren(frame);sizeFrame()
+   }
+ }catch(e){
+   if(token===serial)stage.innerHTML=`<div class="failed">${typeof DecompressionStream==='undefined'?esc(e.message):'暂时没能打开这款。检查网络后重试，或直接复制提示词。'}<br>${btn('重新加载','again')}</div>`;
+   console.error(e)
+ }finally{if(token===serial)stage.setAttribute('aria-busy','false')}
+}
+function openTab(t,selected=null,fl='',listOnly=false){
+ $('returnList').hidden=true;
+ if(!Object.hasOwn(tabs,t))return;
+ restoreGrid();
+
+ clearTimeout(queryTimer);closeSuggest();search='';$('find').value='';$('resetFind').hidden=true;
+ tab=t;filter=fl;
+ shown=t==='home'?homes.map(item):t==='stars'?bookmarks.map(item):all.filter(o=>o.type===t&&(!fl||group(o)===fl));
+ if(selected&&shown.some(o=>o.ref===selected.ref)&&t!=='stars')shown=shown.map(o=>o.ref===selected.ref?selected:o);
+ $('feature').hidden=!shown.length;
+ drawNav();drawGrid();
+ if(listOnly&&shown.length){serial++;picked=shown[0];$('stage').replaceChildren();dropSource();return}
+ if(shown.length)showPiece(selected||shown[0]);else{serial++;$('stage').replaceChildren();dropSource();resetRoute()}
+}
+function closeSuggest(){$('suggest').hidden=true}
+function doSearch(v){
+ $('returnList').hidden=true;
+ restoreGrid();
+ clearTimeout(queryTimer);closeSuggest();search=v.trim();$('find').value=v;$('resetFind').hidden=!v;
+ if(!search){openTab('home');return}
+ tab='search';filter='';shown=findResults(search);$('feature').hidden=!shown.length;drawNav();drawGrid();
+ if(shown.length)showPiece(shown[0]);else{serial++;$('stage').replaceChildren();dropSource();resetRoute()}
+}
+function step(n){
+ const i=shown.findIndex(o=>o.id===picked.id),a=i<0?shown.findIndex(o=>o.ref===picked.ref):i;
+ if(shown.length)showPiece(shown[(a+shown.length+n)%shown.length])
+}
+function changeTone(k){
+ const v=item(picked.ref+':'+k);if(!valid(v))return;
+ if(tab!=='stars'&&tab!=='search')shown=shown.map(o=>o.ref===v.ref?v:o);
+ if(!liveTone(v))showPiece(v);drawGrid()
+}
+
+// 公开地址仅带分类、作品和样式。搜索内容、私人资料、收藏状态都留在本机。
+const homeURL='https://xiaxia-motion.github.io/xiaxia-design-skill/';
+const optionsByType={
+ site:['做个网站','作品集、菜单、博客和小店','site:portfolio','7 种用途','整页可编辑，能换文字、图片和风格。','想让访客做什么？','HTML 网页'],
+ app:['用一款完整应用','听歌、专注计时、写旅行手账','app:player','3 款应用','播放器可以导入本地音乐，专注钟能倒计时，手账可盖章。','想用什么工具？','HTML 应用'],
+ ui:['挑一个 UI 控件','开关、导航、表单和图表','ui:knob','50 类功能 × 40 种风格','选一个操作，再挑喜欢的手感和外观。','你想让人怎么操作？','HTML 控件'],
+ fx:['找一个交互动效','拉链、拨琴弦、台灯、粒子','fx:27-progress-zipper','60 个独立动效','每个动效有自己的操作和外观，拿来即可试玩。','想试什么动作？','HTML 动效'],
+ ppt:['做 PPT','答辩、课程、汇报和路线图','ppt:cover','25 种版式 × 40 套主题','选页面用途和视觉主题，可以继续编辑文字与形状。','这一页要讲什么？','可编辑 PPTX'],
+ poster:['做封面或海报','小红书封面、专辑、邀请函','poster:album','12 种用途 × 40 套主题','用浏览器改标题和照片，再导出 PNG。','准备把图片用在哪里？','HTML 编辑器，可导出 PNG'],
+ bg:['选动态背景','直播、会议、演出和桌面放映','bg:lotus','40 个场景 × 12 种构图','全屏放映或保存为一张 4K 静帧。','画面里想出现什么？','HTML 背景，可存 4K 静帧']
+};
+const kindOrder=['site','app','ui','fx','ppt','poster','bg'];
+const included=['ui','fx','ppt','poster','bg'];
+const countsOf=t=>D.tags[t].length*(t==='ui'||t==='poster'?Object.keys(D.styles).length:t==='ppt'?Object.keys(D.slideStyles).length:t==='bg'?Object.keys(D.layouts).length:1);
+const allCount=included.reduce((s,t)=>s+countsOf(t),0);
+const pretty=n=>n.toLocaleString('en-US');
+const categoryRow=(t,task)=>{
+ const [name,examples,illustration,calc,intro]=optionsByType[t];
+ const headline=task?name:tabs[t][0],a=task?examples:calc;
+ return btn(plate(illustration)+'<span class="rowLabel"><strong>'+esc(headline)+'</strong><span>'+esc(a)+'</span></span>'+
+ (!task&&included.includes(t)?'<b>'+pretty(countsOf(t))+'</b>':'')+icon('right'),task?'pick-type':'browseType','typeOption','data-key="'+t+'"')
+};
+function catalog(){
+ messageDialog(pretty(allCount)+' 种设计组合',`<p class="catalogNote">点一类看样例，再换风格、主题或构图。</p>
+ <div class="catalogList">${included.map(t=>categoryRow(t,false)).join('')}</div><button class="allLines" data-go="list-start">${icon('search')}按名称和风格查全库${icon('right')}</button>
+ <h3>还可以做整套作品</h3><p class="catalogNote">网站和完整应用另列，不重复计入 ${pretty(allCount)} 种组合。</p>
+ <div class="catalogList more">${['site','app'].map(t=>categoryRow(t,false)).join('')}</div>
+ <div class="row">${btn('一步步帮我选','walk','primary')}${btn('查看计算方式','pick-math','lineBtn')}</div>`);
+ $('modal').classList.add('overview')
+}
+const simpleCategory=q=>/^(网站|ppt|幻灯片|海报|开关|ui|组件|控件|ui控件|动效|交互动效|键盘|动态背景|图表|表单|进度条|全库|有哪些组件|能做什么)$/i.test(q.trim());
+function restoreGrid(){document.body.classList.remove('listing')}
+function listFirst(){
+ document.body.classList.add('listing');
+ if(Object.hasOwn(optionsByType,tab))setRoute(tab);
+ else if(tab==='stars'||tab==='search')resetRoute();
+}
+function browseType(t){
+ if(!Object.hasOwn(optionsByType,t))return;
+ openTab(t,null,'',true);listFirst();window.scrollTo({top:0,behavior:'instant'})
+}
+let readingRoute=false;
+function setRoute(s){
+ if(readingRoute)return;
+ const hash=s?'#'+s:'';
+ if(location.hash===hash)return;
+ try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch{}
+}
+function resetRoute(){setRoute('')}
+function itemHash(o){
+ let extra=o.type==='poster'&&ratioFor(o)!==D.posters[o.key][3]?'/'+ratioFor(o).replace(':','x'):'';
+ return o.id.replaceAll(':','/')+extra
+}
+function reflectSelection(o){
+ if(document.body.classList.contains('listing'))return;
+ if(tab==='home'&&o.id==='app:player')resetRoute();else setRoute(itemHash(o))
+}
+function routeItem(id,scroll=false){
+ const bits=id.split('/'),c=bits[0],k=bits[1],t=bits[2]||'',r=bits[3]||'';
+ if(!Object.hasOwn(optionsByType,c)||!D.tags[c].includes(k)||bits.length>4||!t&&bits.length>2)return false;
+ if(r&&(c!=='poster'||!['3x4','4x3','1x1','9x16','16x9'].includes(r)))return false;
+ const v=item(makeID(c,k,t));if(!valid(v))return false;
+ if(c==='poster')aspectMemory.set(v.id,r?r.replace('x',':'):D.posters[k][3]);
+ openTab(c,v);
+ if(scroll)topOfDetail(true);
+ return true
+}
+function startRoute(){
+ let hash=location.hash.slice(1);if(hash.length>114)hash='invalid';
+ if($('modal').open)closeDialog();
+ if(document.body.classList.contains('large'))enlarge();
+ readingRoute=true;
+ try{
+   if(Object.hasOwn(optionsByType,hash))browseType(hash);
+   else if(['start','all','help','ask','index'].includes(hash)){
+      openTab('home');
+      ({start:walkStart,all:catalog,help:instructions,ask:chooseHelp,index:openCatalogue})[hash]()
+   }else if(!hash||!routeItem(hash)){
+      openTab('home');if(hash)toast('这款暂时找不到，试试搜名字或看全部分类。')
+   }
+ }finally{readingRoute=false}
+}
+window.addEventListener('hashchange',startRoute);
+$('modal').addEventListener('close',()=>{if(!$('modal').open&&['#start','#all','#help','#ask','#index'].includes(location.hash))reflectSelection(picked)});
+$('linkItem').onclick=async()=>{
+ const s=homeURL+'#'+itemHash(picked);
+ try{await navigator.clipboard.writeText(s);toast('已复制这款的图鉴链接，不含个人资料。')}
+ catch{
+   messageDialog('分享这款设计','<p>链接只保留作品与外观，不含你输入的需求和文件。</p><label class="inputs">地址<textarea id="shareURL" readonly rows="3">'+esc(s)+'</textarea></label><a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">打开这款设计</a>');
+   $('shareURL').select()
+ }
+};
+
+
+// 从发行包目录建立组合索引。只存编号、中文名和类别，不会预先载入全部可执行示例。
+const catalogueRows=[],exactNames=new Map();
+const typeLabels={app:'应用',site:'网站',ui:'UI 控件',fx:'交互动效',ppt:'PPT',poster:'封面海报',bg:'动态背景'};
+function addExact(s,x){
+ const n=normal(s);
+ if(!exactNames.has(n))exactNames.set(n,[]);
+ const vs=exactNames.get(n);
+ if(!vs.some(a=>a.id===x.id))vs.push(x)
+}
+for(const base of all){
+ const lookup=variants(base);
+ for(const tag of lookup?Object.keys(lookup):['']){
+   const o=item(makeID(base.type,base.key,tag));
+   const n=label(o),tone=nameOf(o),c=typeLabels[o.type];
+   const raw=c+' '+n+' '+tone;
+   const tags=o.type==='bg'?'背景 壁纸':o.type==='ppt'?'幻灯片 演示文稿':o.type==='ui'?'控件 组件':o.type==='fx'?'动效 特写':o.type==='poster'?'海报':'';
+   const styleWords=['ui','poster','ppt'].includes(o.type)?aliases[o.style]||'':'';
+   const row={o,n,tone,c,text:normal([raw,o.id,group(o),tags,tone+n,n+tone,styleWords].join('|'))};
+   addExact(raw,o);addExact(c+' '+tone+' '+n,o);
+   addExact(o.id,o);addExact(o.id.replaceAll(':','/'),o);
+   addExact(tone+n,o);addExact(n+tone,o);
+   if(included.includes(o.type))catalogueRows.push(row)
+ }
+}
+// 第一次来能同时看到各类代表作。同一分类中先按功能浏览，再依次看每种外观。
+{
+ const head=['ui:switch:glass','fx:27-progress-zipper','ppt:process:ink','poster:album:bauhaus','bg:lotus:left','ui:knob:metal','fx:26-switch-lamp','ppt:cover:crane','poster:video:film','bg:jelly:full','ui:favorite:jelly','fx:28-volume-string'];
+ const order=new Map(head.map((id,i)=>[id,i]));
+ const rowIndex=({o})=>{
+   if(order.has(o.id))return order.get(o.id);
+   const choices=variants(o);
+   const themes=choices?Object.keys(choices):[''];
+   const basic=D.initial[o.type]?.[o.key]||'';
+   const variant=((themes.indexOf(o.style)-themes.indexOf(basic))+themes.length)%themes.length;
+   return head.length+variant*400+D.tags[o.type].indexOf(o.key)*included.length+included.indexOf(o.type)
+ };
+ for(const x of catalogueRows)x.order=rowIndex(x);
+ catalogueRows.sort((a,b)=>a.order-b.order)
+}
+const localWords=[
+ [/^(?:我想|我想要|我要|我想做|来个|给我|做个|我想做个|用)?(?:视频|上期|原视频|影片)(?:的)?同款(?:播放器)?$/,['app:player','fx:27-progress-zipper','fx:28-volume-string']],
+ [/落日.*播放|播放器.*落日|日落.*听歌|落日.*音乐|日落.*播放|拖.*昼夜|听自己的歌|听我自己的歌/,['app:player','site:music']],
+ [/水母.*(?:背景|放映|壁纸|舞台)|(?:背景|壁纸).*水母/,['bg:jelly','fx:xs-particles-medusa']],
+ [/知识卡片|学习卡片|小红书笔记封面/,['poster:note','poster:video']],
+ [/修图.*对比|对比.*修图|对比滑块|照片.*前后|修图前后/,['ui:curtain','site:portfolio:film']],
+ [/(?:网页|网站|页面|小店|商品|菜单).*(?:加减|增减|步进)|(?:加减|增减).*(?:数量|商品|杯数)/,['ui:stepper','site:store','site:cafe']],
+ [/^(?:拍照|照片|摄影|摄影师|个人简介|简历|找工作|求职作品集)$/,['site:portfolio','ui:gallery','ui:curtain']],
+ [/^(?:按风格选|所有风格|看风格|有哪些风格|风格|风格有哪些|40种风格|设计风格)$/,Object.keys(D.styles).map(t=>'ui:switch:'+t)],
+ [/^(?:想做|做|我要|来一张|一张)?(?:海报|海报设计|封面海报)$/,D.tags.poster.map(k=>'poster:'+k)],
+ [/^(?:我想做|我要|我需要|来个)?(?:特写|特效|动效|交互动效|动效特写)$/,D.tags.fx.map(k=>'fx:'+k)],
+ [/拉绳|拉灯|吊灯|台灯开关/,['fx:26-switch-lamp','fx:26-switch-sky','ui:switch']],
+ [/琴弦|拨弦音量/,['fx:28-volume-string']],
+ [/毕业照|毕业纪念册/,['site:portfolio:film','app:journal','poster:event']],
+ [/能播放.*(?:音|歌)|(?:想听|本地|导入|播放自己|导进).*(?:歌曲|音乐|音频|歌)$/,['app:player','site:music']],
+ [/玻璃.*网页开关|(?:苹果|ios|液态|透明).*玻璃.*开关/,['ui:switch:glass','fx:26-switch-glass']],
+ [/^小红书$/,['poster:video','poster:note','poster:album']],
+ [/年会.*(?:背景|舞台|大屏)|舞台.*(?:大屏|背景)|会议.*背景/,['bg:silk','bg:aurora','bg:fireworks']]
+];
+function filterCompose(raw){
+ const key=normal(raw);
+ const full=exactNames.get(key);
+ if(full){
+   // “液态玻璃开关”既是独立特写名，也能由普通开关和玻璃风组成。精确名优先，同时保留另一种。
+   if(full.length>1)return [...full].sort((a,b)=>/[\s·]/.test(raw)?Number(!a.style)-Number(!b.style):Number(!!a.style)-Number(!!b.style));
+   return full
+ }
+ const q=normal(raw.replace(/(?:不是|不要|别做|不做|不想要|不需要|不用|别用)[^，。,.；！\s]{1,14}/g,' '));
+ const kind=Object.keys(typeLabels).find(c=>q.startsWith(normal(typeLabels[c])));
+ const noKind=kind?q.slice(normal(typeLabels[kind]).length):q;
+ const layout=Object.entries(D.layouts).find(([k,v])=>q.includes(normal(v)))?.[0]||(/左侧|左边|左面|放文字|留白|放标题/.test(q)?'left':'');
+ let found=null;
+ if(!noKind&&!kind)return null;
+ for(const [reg,ids] of localWords)if(reg.test(q)){found=ids.map(item);break}
+ if(!found)found=rankMatches(raw);
+ if(!found.length)return [];
+ if(layout)found=found.map(o=>o.type==='bg'?item(o.ref+':'+layout):o);
+ if(kind&&found.some(o=>o.type===kind))found=found.filter(o=>o.type===kind);
+ return found
+}
+function findResults(raw){return filterCompose(raw)??rankMatches(raw)}
+let lineQuery='',lineType='',lineStyle='',linePage=0;
+function openCatalogue(type='',term='',resume=false){
+ if(!resume){lineType=type;lineQuery=term;lineStyle='';linePage=0}
+ else{type=lineType;term=lineQuery}
+ messageDialog('查找全部组合',`<div class="catalogTools"><input id="matchName" maxlength="72" type="search" aria-label="搜组合名称" placeholder="搜名称、风格或编号，如「玻璃 开关」" value="${esc(term)}">
+ <div><select aria-label="选择类别" id="matchType"><option value="">全部 4,020 种</option>${included.map(t=>'<option value="'+t+'" '+(type===t?'selected':'')+'>'+tabs[t][0]+' · '+pretty(countsOf(t))+'</option>').join('')}</select><select id="matchStyle" aria-label="选择风格或构图"></select></div>
+ </div>
+ <div class="hitsLine"><span id="matchTotal" role="status"></span>${btn('清空筛选','list-clear')}</div>
+ <div id="matchItems"></div><div id="matchPages"></div><p class="small">网站和应用另列，回到${btn('用途总览','catalog','refBack')}可以查看。</p>`);
+ $('modal').classList.add('overview','briefing');
+ $('matchName').oninput=()=>{lineQuery=$('matchName').value;linePage=0;renderLines()};
+ $('matchType').onchange=()=>{lineType=$('matchType').value;lineStyle='';linePage=0;setListStyles();renderLines()};
+ $('matchStyle').onchange=()=>{lineStyle=$('matchStyle').value;linePage=0;renderLines()};
+ setListStyles();
+ $('matchStyle').value=lineStyle;
+ renderLines()
+}
+function setListStyles(){
+ const sel=$('matchStyle'),lst=[...new Set(catalogueRows.filter(x=>!lineType||x.o.type===lineType).map(x=>x.tone).filter(Boolean))];
+ const name=lineType==='bg'?'构图':lineType==='ppt'||lineType==='poster'?'主题':lineType==='fx'?'独立动效':lineType==='ui'?'风格':'风格与构图';
+ sel.innerHTML='<option value="">'+(lst.length?'全部'+name:'固定款式')+'</option>'+lst.map(t=>'<option>'+esc(t)+'</option>').join('');
+ sel.disabled=lst.length===0
+}
+function renderLines(){
+ const types=catalogueRows.filter(x=>(!lineType||x.o.type===lineType)&&(!lineStyle||x.tone===lineStyle));
+ // 允许把类别放在词首或词尾。只在对应的分类里匹配别名。
+ const terms=lineQuery.trim().toLowerCase().replace(/(ppt|幻灯片|演示文稿|海报|动态背景|背景|动效|特写|ui控件|ui组件|控件|组件)/g,' $1 ').split(/\s+/).filter(Boolean).map(normal).map(s=>s.replace(/(?:苹果透明玻璃|苹果液态玻璃|苹果玻璃|透明玻璃)/g,'液态玻璃').replace(/风格?$/,'')||s);
+ let rows=types.filter(x=>terms.every(s=>x.text.includes(s)||normal(x.o.id.replaceAll(':','/'))===s));
+ if(rows.length>1&&lineQuery.trim()){
+   const exact=exactNames.get(normal(lineQuery));
+   if(exact?.length){const ids=new Set(exact.map(o=>o.id));rows.sort((a,b)=>Number(ids.has(b.o.id))-Number(ids.has(a.o.id)))}
+ }
+ if(!rows.length&&lineQuery.trim()){
+   const matched=findResults(lineQuery);
+   const ids=new Set(matched.map(v=>v.id));
+   rows=types.filter(x=>ids.has(x.o.id));
+   $('matchTotal').textContent=rows.length?'相近示例 '+pretty(rows.length)+' 种':'没有匹配的组合'
+ }else $('matchTotal').textContent=pretty(rows.length)+' 种组合';
+ const pageSize=12,last=Math.max(0,Math.ceil(rows.length/pageSize)-1);linePage=Math.min(linePage,last);
+ $('matchItems').innerHTML=rows.slice(linePage*pageSize,linePage*pageSize+pageSize).map(({o,n,tone,c})=>btn('<span class="rowKind">'+esc(c)+'</span><strong>'+esc(n)+'</strong><span class="rowTone">'+(tone?unitSwatch(o)+esc(tone):'原版')+'</span>'+icon('right'),'chooseItem','matchLine','data-key="'+itemHash(o)+'"')).join('')||'<p class="zeroHelp">试试搜「玻璃」或「拉链」。网站与完整应用请在用途总览里找。</p>';
+ $('matchPages').innerHTML=last>0?btn('上一页','list-prev','lineBtn',linePage===0?'disabled':'')+'<label>第 <input id="matchPage" inputmode="numeric" aria-label="跳到第几页" type="number" min="1" max="'+(last+1)+'" value="'+(linePage+1)+'"> / '+(last+1)+' 页</label>'+btn('下一页','list-next','lineBtn',linePage===last?'disabled':''):'';
+ const input=$('matchPage');
+ if(input){
+   input.onfocus=()=>input.select();
+   input.onchange=()=>{const n=parseInt(input.value,10);linePage=n>0?Math.min(last,n-1):linePage;renderLines();$('modal').scrollTop=0};
+   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}}
+ }
+}
+function unitSwatch(o){return o.type==='bg'?'':toneSwatch(o)}
+function listCommand(todo,key){
+ if(todo==='list-resume'){openCatalogue('','',true);return}
+ if(todo==='list-start'){openCatalogue(key||'');return}
+ if(todo==='list-clear'){openCatalogue();return}
+ linePage=Math.max(0,linePage+(todo==='list-prev'?-1:1));renderLines();$('modal').scrollTop=0;$('matchName').focus({preventScroll:true})
+}
+
+
+// 按作品、用途、外观、内容逐步收敛。图鉴只在浏览器整理文本，不自动将输入发给任何人。
+let session=null,peekToken=0;
+const pickerTitles=['选作品','挑用途','试效果','确认需求'];
+function walkStart(){
+ if(session?.resume&&session.which?.ref===picked.ref){
+   session.resume=false;session.which=picked;session.pinned=null;session.text=notes.get(picked.ref)||'';walkLook();return
+ }
+ const text=$('find').value.trim();
+ session={kind:'',which:null,category:'',text:'',from:text,mode:'now',extra:false,scope:'',key:'',step:0};
+ closeSuggest();walkType()
+}
+function pageInWizard(step,heading,body){
+ const header=pickerTitles.map((x,n)=>btn('<span>'+(n<step?icon('check'):n+1)+'</span>'+x,'pick-step','progressPart','data-key="'+n+'" '+(step===n?'aria-current="step"':n<step?'':'disabled'))).join('');
+ session.observer?.disconnect();session.step=step;
+ peekToken++;
+ messageDialog(heading,'<div class="path" aria-label="选择进度">'+header+'</div>'+body);
+ $('modal').classList.add('chooser');
+ const trail=$('modal').querySelector('[aria-current="step"]');if(trail)trail.disabled=true
+}
+function walkType(){
+ pageInWizard(0,'你想做什么？',`<p class="whichHint">选一个最接近的方向，后面可以看实物、换样式。</p>
+ <div class="byPurpose">${kindOrder.map(t=>categoryRow(t,true)).join('')}</div>
+ <div class="askLink">没想好做什么？${btn('让 AI 一步步问我'+icon('right'),'goAsk')}</div>`)
+}
+function walkOptions(){
+ const c=session.kind,g=groups[c],opts=optionsByType[c];
+ const groupButtons=g?'<div class="scope">'+['全部',...Object.keys(g)].map(z=>btn(z,'pick-group','','data-key="'+(z==='全部'?'':z)+'" aria-pressed="'+((session.scope||'全部')===z)+'"')).join('')+'</div>':'';
+ const blurb=c==='site'?'先看访客要完成的事，下一步再决定风格。':c==='app'||c==='fx'?'每款有独立外观。选好之后，在下一步试试它。':'先按用途选一款。下一步可以看不同'+(c==='bg'?'构图。':c==='ppt'?'主题。':'风格。');
+ let list=all.filter(o=>o.type===c&&(!session.scope||group(o)===session.scope));
+ if(session.from){
+   const rank=findResults(session.from).map(o=>o.ref);list.sort((a,b)=>(rank.indexOf(a.ref)+1||999)-(rank.indexOf(b.ref)+1||999))
+ }
+ const optsHTML=list.map(o=>{
+   let t=label(o),s=context(o).short;
+   if(c==='site'){t=starting[o.key][0];s=starting[o.key][1]}
+   if(c==='fx')s=D.fx[o.key][1].split('。')[0];
+   if(c==='app')t=appInfo[o.key][0];
+   if(c==='bg'){s=group(o)+' · 12 种构图'}
+   return btn('<span class="posterShot">'+plate(o.ref)+'</span><strong>'+esc(t)+'</strong><small>'+esc(s)+'</small>','pick-object','sampleOption','data-key="'+o.id+'" aria-pressed="'+(o.ref===session.which?.ref)+'"')
+ }).join('');
+ pageInWizard(1,opts[5],`<p class="whichHint">${esc(blurb)}</p>${groupButtons}<div class="sampleSet">${optsHTML}</div>
+ <div class="bottomBar">${btn(icon('left')+'上一步','pick-step','lineBtn','data-key="0"')}<span>${list.length} 个样例</span></div>`)
+}
+function recStyles(o){
+ const c=o.type,k=o.key;
+ const picks=c==='site'?D.site[k][2]:c==='ppt'?['ink','signal','aurora','crane']:c==='bg'?['full','left','triptych','polaroid']:c==='poster'?['film','bauhaus','ink','glass']:['glass','soft','pixel','metal'];
+ return [...new Set([o.style,D.initial[c]?.[k],...picks])].filter(v=>v&&Object.hasOwn(variants(o),v)).slice(0,4)
+}
+function miniTitle(o){
+ return [label(o),nameOf(o),o.type==='poster'?ratioFor(o):''].filter(Boolean).join(' · ')
+}
+function styleOptions(o){
+ const options=variants(o);if(!options)return '<p class="fixedArt">这是固定款式，保留原作的外观和交互。</p>';
+ const what=o.type==='ppt'?'主题':o.type==='bg'?'构图':'风格';
+ const list=Object.keys(options);
+ if(!session.pinned)session.pinned=recStyles(o);
+ const shortlist=session.pinned;
+ const each=t=>{
+  const v=item(o.ref+':'+t);
+  return btn(toneSwatch(v)+'<span>'+esc(nameOf(v))+'</span>','pick-tone','tone','data-key="'+t+'" aria-pressed="'+(t===o.style)+'"')
+ };
+ return `<div class="styleHead"><strong>换${what}看效果</strong>${btn('全部 '+list.length+' 种'+icon('chevron'),'pick-more','allTone','aria-expanded="false"')}</div>
+ <div class="shortlist">${shortlist.map(each).join('')}</div>
+ <div class="moreTones" hidden>${list.filter(t=>!shortlist.includes(t)).map(each).join('')}</div>`
+}
+async function previewPicker(o){
+ const box=$('tryIt'),token=++peekToken;
+ box.setAttribute('aria-busy','true');box.innerHTML=plate(o.ref,'waiting');
+ $('testingWhat').textContent=miniTitle(o);
+ $('testingHint').textContent=context(o).action;
+ try{
+   const doc=await sourceOf(o);
+   if(!box.isConnected||token!==peekToken)return;
+   if(o.type==='ppt'){
+     const picture=new Image();picture.alt=miniTitle(o);picture.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(doc);
+     box.replaceChildren(picture);
+   }else{
+     const f=document.createElement('iframe');
+     f.sandbox='allow-scripts';f.title=label(o)+'试用';f.referrerPolicy='no-referrer';
+     // 选款页的内容样例只试手感，网站、海报、背景在此冻结编辑，避免预览与外部选择不一致。
+     if(['site','poster','bg'].includes(o.type)){f.inert=true;f.tabIndex=-1}
+     f.srcdoc=doc;box.replaceChildren(f);
+     const resize=()=>{
+        if(!box.isConnected||token!==peekToken)return;
+        const w=box.clientWidth,h=box.clientHeight,baseWidth={site:1152,poster:990,app:926,bg:960,fx:810,ui:790}[o.type];
+        if(w&&h){const scale=Math.min(1,w/baseWidth);f.style.cssText='width:'+w/scale+'px;height:'+h/scale+'px;transform:scale('+scale+')'}
+     };
+     requestAnimationFrame(resize);
+     if(session.observer)session.observer.disconnect();session.observer=new ResizeObserver(resize);session.observer.observe(box)
+   }
+   if(['site','poster','bg'].includes(o.type))$('testingHint').textContent='这里先看样式。要动手改内容，可以打开完整预览。';
+ }catch(e){
+    if(token===peekToken){box.innerHTML='<p>样例暂时没加载出来。'+btn('重新尝试','pick-retry')+'</p>'}
+ }finally{if(token===peekToken)box.setAttribute('aria-busy','false')}
+}
+function walkLook(){
+ const o=session.which;
+ pageInWizard(2,'看看实际效果',`<div class="trialHead"><strong id="testingWhat"></strong>${btn(icon('expand')+'完整预览','pick-open','toFull')}</div>
+ <div class="tryIt" id="tryIt"></div><p id="testingHint" class="trialHint"></p>
+ ${styleOptions(o)}
+ <div class="bottomBar">${btn(icon('left')+'换一款','pick-step','lineBtn','data-key="1"')}${btn('就用这款'+icon('right'),'pick-step','primary','data-key="3"')}</div>`);
+ previewPicker(o)
+}
+function reviewPrompt(text){
+ const [r,d,u]=text.split('\n');
+ return r+' 请先确认需求，等我说「开始制作」后再生成。'+'\n请先下载解压并读 SKILL.md。保留已选的用途和外观，不要重复问我说过的内容。只问会影响结果的缺项，每次一个，给两三个可选答案和一个推荐理由，也允许我自填。最后列出用途、内容、风格、操作和文件格式让我确认。确认后再执行以下制作要求。'+d.replace(/^(?:请)?下载解压，/,'').replace(/^按 SKILL.md 调用。/,'').replace(/^按 SKILL.md 原样生成，/,'用原版模板生成，').replace(/^按 SKILL.md /,'')+'\n'+u
+}
+function finalPrompt(){return planText(session.which,session.text,session)}
+function walkReview(){
+ const o=session.which,c=o.type,r=recipe(o);
+ const output=optionsByType[c][6];
+ const special=r?`<div class="typeChoice"><label><input type="checkbox" id="withExtra" ${session.extra?'checked':''}>${c==='ppt'?'扩成同主题 4 页 PPT':'加上「'+esc(label(r.addon))+'」'}</label><p class="extraHelp" ${session.extra?'':'hidden'}>${esc(r.why)} 这是交给 AI 定制的要求，图鉴只提供原版样例。</p></div>`:'';
+ const note={site:'例，站名「蓝调时刻」，展示人像和街拍，保留作品筛选',app:'例，标题改成「海风来信」',ui:'例，用在阅读页右上角，让用户切换夜间模式',fx:'例，用在个人主页的欢迎页，标题改成「欢迎回来」',ppt:'例，标题「校园开放日」，面向家长，缺数据先留空',poster:'例，标题「山海之外」，副标题「一路向南」',bg:'例，标题「年度分享会」，留出左侧文字空间'}[c];
+ pageInWizard(3,'确认你想拿到的作品',`<div class="ticket"><div class="pickedVisual" id="choiceArt"></div><div><strong>${esc(miniTitle(o))}</strong><p id="deliveryWhat">${esc(output)}</p></div>${btn('换款','pick-step','toFull','data-key="2"')}</div>${special}
+ <label class="inputs">还有什么想改的？<small>选填</small><textarea id="briefIt" maxlength="360" rows="2" placeholder="${esc(note)}">${esc(session.text)}</textarea></label>
+ <p class="small">只写需要的文字和要求，不填隐私。照片、音乐不会自动带入。</p>
+ <div class="method" role="group" aria-label="如何交给 AI ">${[['now','按选定款直接做'],['talk','先让 AI 问我']].map(([k,s])=>btn(s,'pick-method','','data-key="'+k+'" aria-pressed="'+(session.mode===k)+'"')).join('')}</div>
+ <p id="modeHelp" class="noteLine"></p>
+ ${destinations(session.target)}<details id="checkText"><summary>查看完整提示词</summary><textarea readonly aria-label="完整提示词" id="chosenPrompt" rows="6"></textarea></details>
+ <p id="sendTo">粘贴到能读取文件、运行 Python 3 的 AI 工具中。</p>
+ <div class="bottomBar">${btn('回看效果','pick-step','lineBtn','data-key="2"')}${btn(icon('copy')+'复制完整提示词','pick-copy','primary')}</div>
+ <div class="justSample">想直接下载示例？${btn('打开原版'+icon('right'),'pick-open')}</div>`);
+ drawTicket(o);
+ bindTarget(session.target||'link',()=>{session.target=sending;updateRequest()});
+ $('briefIt').oninput=()=>{session.text=$('briefIt').value;updateRequest()};
+ if($('withExtra'))$('withExtra').onchange=()=>{session.extra=$('withExtra').checked;updateRequest()};
+ updateRequest()
+}
+function updateRequest(){
+ const o=session.which;
+ $('chosenPrompt').value=finalPrompt();
+ if($('withExtra'))document.querySelector('.extraHelp').hidden=!session.extra;
+ $('deliveryWhat').textContent=optionsByType[o.type][6]+(o.type==='ppt'?(session.extra?' · 4 页':' · 1 页'):session.extra?' · 加配控件':'');
+ $('modeHelp').textContent=session.mode==='talk'?'只问缺少的信息，一次一个问题。确认方案后再做。':$('chosenPrompt').value===D.old?'与视频中的提示词及下载链接完全一致。':'按当前选择制作。示例图片、时间和价格请在使用前核对。'
+}
+async function copyWalk(){
+ const field=$('chosenPrompt'),v=field.value;
+ try{await navigator.clipboard.writeText(v)}catch{
+   $('checkText').open=true;field.focus();field.select();let ok=false;
+   try{ok=document.execCommand('copy')}catch{}
+   if(!ok){toast('完整提示词已选中，请点击系统的「复制」。');return}
+ }
+ if($('modal').open)closeDialog();
+ const o=session.which;
+ retain(o,session);
+ if(session.text.trim())notes.set(o.ref,session.text.trim());else notes.delete(o.ref);
+ openTab(o.type,o);window.scrollTo(0,0);
+ toast(session.mode==='talk'?'已复制。发给 AI 后先选方案，确认再做。':'已复制完整提示词。请粘贴到你使用的 AI 工具中。')
+}
+function walkAction(what,key,el){
+ if(what==='math'){accounting();return}
+ if(!session)return;
+ if(what==='step'&&Number(key)>session.step+1)return;
+ if(what==='step'){[walkType,walkOptions,walkLook,walkReview][Number(key)]();return}
+ if(what==='type'){if(session.kind!==key){session.scope='';session.kind=key;session.which=null}walkOptions();return}
+ if(what==='group'){session.scope=key;walkOptions();return}
+ if(what==='object'){
+   if(!session.which||session.which.ref!==item(key).ref){
+    const def=item(key);const tone=detectTone(normal(session.from),def.type);
+    session.which=tone?item(def.ref+':'+tone[0]):def;
+    session.pinned=null;const last=plans.get(def.ref);
+    session.extra=!!last?.extra;session.mode=last?.mode||'now';session.target=last?.target||'link';
+    session.text=notes.get(def.ref)||'';
+   }
+   walkLook();return
+ }
+ if(what==='more'){
+   const box=document.querySelector('.moreTones');box.hidden=!box.hidden;el.setAttribute('aria-expanded',String(!box.hidden));
+   el.innerHTML=(box.hidden?'全部 '+Object.keys(variants(session.which)).length+' 种':'收起')+icon(box.hidden?'chevron':'up');
+   if(!box.hidden)box.scrollIntoView({block:'nearest'});return
+ }
+ if(what==='retry'){previewPicker(session.which);return}
+ if(what==='tone'){
+   const o=item(session.which.ref+':'+key);session.which=o;
+   document.querySelectorAll('[data-go=pick-tone]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+   const holder=document.querySelector('.moreTones');
+   if(holder&&!holder.hidden){
+      if(!session.pinned.includes(key))session.pinned=[key,...session.pinned.slice(0,3)];
+      walkLook();return
+   }
+   previewPicker(o);return
+ }
+ if(what==='method'){
+   session.mode=key;document.querySelectorAll('[data-go=pick-method]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));updateRequest();return
+ }
+ if(what==='copy'){copyWalk();return}
+ if(what==='open'){
+   const o=session.which;retain(o,session);if(session.text.trim())notes.set(o.ref,session.text.trim());else notes.delete(o.ref);
+   closeDialog();openTab(o.type,o);topOfDetail(true);
+   toast('可直接试玩或下载原版。点「跟着选」可继续刚才的选择。');session.resume=true;return
+ }
+}
+$('modal').addEventListener('close',()=>{if(!$('modal').open){session?.observer?.disconnect();peekToken++}});
+
+
+async function drawTicket(o){
+ const host=$('choiceArt');if(!host)return;
+ if(!variants(o)||o.style===D.initial[o.type]?.[o.key]&&o.type!=='poster'){host.innerHTML=plate(o.ref);return}
+ host.innerHTML=toneSwatch(o);
+ if(o.type!=='ppt')return;
+ try{const doc=await sourceOf(o);if(!host.isConnected)return;
+  const im=new Image();im.alt=miniTitle(o);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(doc);host.replaceChildren(im)
+ }catch{}
+}
+
+function instructions(){
+ messageDialog('怎么用夏夏设计工坊？',`<h3>想直接用</h3><p>在图鉴选一个样例，试玩后点「下载示例」。HTML 用浏览器打开，PPTX 用演示软件打开。海报可在页面内改图改字、导出 PNG。原版示例不含你在预览里改过的内容，请在作品内部另存修改。</p>
+ <h3>想让 AI 做自己的版本</h3><p>选款后点「改需求」，补充主题、文字或资料，复制完整提示词发给能下载、解压和运行 Python 3 脚本的 AI 工具。网络受限时，选择「附上 ZIP」并上传压缩包。图鉴本身不会自动向 AI 发送内容。</p>
+ <h3>还没想好</h3><p>点「跟着选」，从用途挑到实际效果，最后可选「先让 AI 问我」。或点「写提示词」，复制引导提示词给自己的工具。每次只需要决定一件事。</p>
+ <h3>想长期使用</h3><p>在支持自定义 Skill 的工具中导入 <a href="${url}">xiaxia-design.zip</a> 或其中的 xiaxia-design 文件夹，选中技能。回到这里点「改需求」，选「已导入 Skill」复制提示词。</p>
+ <p>实际听歌用完整应用或音乐小站，播放控件只演示进度。真实收款、收件或上线需另行接入。分享前检查资料与图片。</p>
+ <div class="row">${btn('跟着选','walk','primary')}<a href="https://github.com/xiaxia-motion/xiaxia-design-skill/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">完整使用指南</a></div>`)
+}
+function accounting(){
+ messageDialog('4,020 种组合是怎么算的？',`<p>按当前 v3.0.0 发行包实际支持的搭配计算。每个缩略图代表一种功能、独立动效、版式、用途或场景，选中后可以继续换外观。</p>
+ <h3>2,060 个交互示例</h3><p>50 种控件 × 40 套风格，再加 60 个单独设计的动效特写。</p>
+ <h3>1,000 种 PPT 页面</h3><p>25 种版式 × 40 个主题。保存的是可以继续编辑的一页演示文件。</p>
+ <h3>480 种海报和 480 种动态背景</h3><p>12 种海报用途 × 40 套主题。40 个动态场景 × 12 种构图。</p>
+ <h3>还有 7 类网站和 3 个应用</h3><p>它们单独提供，不重复计入。图鉴保留原作署名和 MIT 许可。</p><div class="row">${btn('查看许可','license','lineBtn')}${btn('回到图鉴','close','primary')}</div>`)
+}
+function showPrompt(fallback=false){
+ const o=picked,custom=notes.get(o.ref)||'',v=plans.get(o.ref);
+ if(v?.extra||v?.mode==='talk'){restorePlan(o,fallback);return}
+ const method=fallback?sending:v?.target||'link';
+ messageDialog(fallback?'手动复制完整提示词':'把「'+label(o)+'」改成你的',`<label class="inputs">补充要求（选填）<textarea id="brief" rows="2" maxlength="360" placeholder="${o.type==='ppt'?'例如，用我们班的真实数据做成一页':'例如，标题改为「蓝调时刻」，使用我的文案'}">${esc(custom)}</textarea></label>${search?btn('用搜索框里的话','fillSearch','fillSearch'):''}<p class="small">只改变发给 AI 的指令。换风格会保留需求，关闭图鉴后清空。</p>${destinations(method)}<label class="inputs" style="display:block;margin-top:18px">完整提示词<textarea id="promptTxt" readonly rows="6">${esc(promptFor(o,custom))}</textarea></label>
+ <p class="small" id="copyhelp">${fallback?'浏览器未允许自动复制，请全选完整内容并使用系统复制。':'保留下载链接，整段复制给能读文件、运行脚本的 AI 工具。'}</p>
+ <div class="row">${btn('恢复原文','original','lineBtn')}${btn(icon('copy')+'复制完整提示词','copyNow','primary')}</div>`);
+ bindTarget(method,()=>$('promptTxt').value=targetPrompt(promptFor(o,$('brief').value)));
+ $('brief').oninput=()=>{const text=$('brief').value;setNote(o,text);$('promptTxt').value=targetPrompt(promptFor(o,text));refreshPlan(o)};
+ if(fallback){$('promptTxt').focus();$('promptTxt').select()}
+}
+async function copyPrompt(){
+ const o=picked,manual=$('modal').open&&$('promptTxt');
+ if(manual)retain(o,{target:sending});
+ else sending=plans.get(o.ref)?.target||'link';
+ const txt=manual?manual.value:mainText(o);let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch{
+   let field=document.createElement('textarea');field.value=txt;field.style.cssText='position:fixed;left:-9999px;top:0';($('modal').open?$('inside'):document.body).append(field);
+   try{field.focus();field.select();ok=document.execCommand('copy')}catch{}field.remove()
+ }
+ if(ok){if($('modal').open)closeDialog();toast(sending==='zip'?'已复制提示词，发送时请附上 Skill ZIP。':'已复制完整提示词。请粘贴到你使用的 AI 工具中。')}
+ else showPrompt(true)
+}
+async function directDownload(){
+ const o=picked;$('download').disabled=true;
+ try{
+   const data=await sourceOf(o,true),slide=o.type==='ppt';
+   const raw=slide?data:new Blob([data],{type:'text/html;charset=utf-8'});
+   const filename=[label(o),nameOf(o)].filter(Boolean).join('-').replace(/[\\/:*?"<>|]/g,'')+(slide?'.pptx':'.html');
+   saveBlob(raw,filename);
+   toast(slide?'已请求下载单页 PPTX，请核对下载记录。':'已请求下载原版示例。预览中改过的内容请用示例内的保存功能。')
+ }catch{toast('无法保存此示例，请用新版浏览器打开或复制提示词。')}finally{$('download').disabled=false}
+}
+function enlarge(){
+ clearTimeout(toastTimer);$('toast').hidden=true;
+ const active=document.body.classList.toggle('large');document.querySelector('.quickStart').inert=active;
+ for(const el of [document.querySelector('header'),$('browse'),document.querySelector('footer'),document.querySelector('.context')])el.inert=active;
+ $('expand').innerHTML=icon(active?'compress':'expand')+'<span>'+(active?'还原':'放大')+'</span>';
+ $('expand').title=active?'还原预览':'放大预览';$('expand').setAttribute('aria-label',$('expand').title);sizeFrame();requestAnimationFrame(sizeFrame)
+}
+function handle(el){
+ const todo=el.dataset.go,key=el.dataset.key;
+ if(todo?.startsWith('list-')){listCommand(todo,key);return}
+ if(todo?.startsWith('pick-')){walkAction(todo.slice(5),key,el);return}
+ if(todo==='browseType'){closeDialog();browseType(key);return}
+ if(todo==='goAsk'){if(!search&&!helpDraft)helpDraft='我还没想好做什么';chooseHelp();return}
+ if(todo==='chooseItem'){closeDialog();if(routeItem(key,true)&&el.classList.contains('matchLine')){$('returnList').hidden=false;topOfDetail(true)}return}
+ switch(todo){
+  case 'catalog':catalog();break;
+  case 'walk':walkStart();break;
+  case 'guideCopy':transferGuide();break;
+  case 'localFind':{
+   const value=$('idea').value.trim();
+   if(!value){$('idea').focus();toast('先写一句你想做什么。');break}
+   helpDraft=value;enteredFrom=value;closeDialog();doSearch(value);
+   if(shown.length){
+     if(directory(value)){$('browse').scrollIntoView({block:'start'});break}
+     if(picked.ref!=='app:player'||!/^(落日邮局|音乐播放器|播放器)$/.test(value))setNote(picked,value);
+     topOfDetail();toast('已在本地找到示例。点「改需求」查看指令。')
+   }else $('browse').scrollIntoView({block:'start'});
+   break
+  }
+  case 'fillSearch':$('brief').value=search.slice(0,360);$('brief').dispatchEvent(new Event('input'));$('brief').focus();break;
+  case 'assist':chooseHelp();break;
+  case 'recipe':openRecipe();break;
+  case 'peek':closeDialog();openTab(item(key).type,item(key));topOfDetail();break;
+  case 'tab':if(key==='home'){openTab('home');resetRoute();window.scrollTo({top:0,behavior:'instant'})}else browseType(key);break;
+  case 'select':restoreGrid();showPiece(item(key),true);break;
+  case 'related':{const v=item(key);openTab(v.type,v);topOfDetail();break}
+  case 'bookmark':toggleFav(item(key));break;
+  case 'variants':modalThemes();break;
+  case 'nextTone':{const t=Object.keys(variants(picked));changeTone(t[(t.indexOf(picked.style)+1)%t.length]);break}
+  case 'tone':closeDialog();changeTone(key);break;
+  case 'search':doSearch(key);if(directory(key)||shown.length>1&&simpleCategory(key))listFirst();break;
+  case 'original':notes.delete(picked.ref);plans.delete(picked.ref);showPrompt();params(picked);break;
+  case 'copyNow':copyPrompt();break;
+  case 'filter':{const browsing=document.body.classList.contains('listing');openTab(tab,null,key,browsing);if(browsing)listFirst();}$('filters').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});break;
+  case 'shuffle':if(shown.length>1){restoreGrid();const others=shown.filter(t=>t.id!==picked.id);showPiece(others[Math.floor(Math.random()*others.length)],true)}break;
+  case 'again':showPiece(picked);break;
+  case 'license':messageDialog('MIT 许可',`<div style="white-space:pre-wrap">${esc(D.license)}</div>`);break;
+  case 'close':closeDialog();break
+ }
+}
+$('suggestions').innerHTML=Q.map(s=>btn(s,'search','',`data-key="${s}"`)).join('');
+document.addEventListener('click',e=>{
+ const target=e.target.closest('button[data-go]');if(!$('suggest').contains(e.target)&&!e.target.closest('.query'))closeSuggest();
+ if(target)handle(target)
+});
+$('assistTop').onclick=()=>{clearTimeout(queryTimer);search=$('find').value.trim();closeSuggest();chooseHelp()};
+$('browseNow').onclick=()=>$('browse').scrollIntoView({block:'start',behavior:noMotion.matches?'instant':'smooth'});
+$('brand').onclick=()=>{openTab('home');resetRoute();window.scrollTo(0,0)};
+$('saved').onclick=()=>{openTab(tab==='stars'?'home':'stars');if(tab==='stars')listFirst()};
+$('fav').onclick=()=>toggleFav(picked);
+$('back').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('help').onclick=$('how').onclick=instructions;$('count').onclick=accounting;
+$('expand').onclick=enlarge;
+$('resetFrame').onclick=()=>showPiece(picked);
+$('view').onclick=()=>showPrompt();
+$('resetPlan').onclick=()=>{plans.delete(picked.ref);notes.delete(picked.ref);refreshPlan(picked);toast('已恢复这款的默认提示词。')};
+$('copy').onclick=copyPrompt;$('download').onclick=directDownload;
+$('closeDialog').onclick=closeDialog;
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog()}});
+$('modal').addEventListener('close',()=>{if(!$('modal').open){document.body.append($('toast'));$('inside').replaceChildren();$('modal').classList.remove('chooser','overview','briefing')}});
+$('toTop').onclick=()=>window.scrollTo({top:0,behavior:noMotion.matches?'instant':'smooth'});
+$('find').onfocus=$('find').onclick=()=>{if(!$('find').value)$('suggest').hidden=false};
+$('find').addEventListener('input',e=>{if(e.isComposing)return;clearTimeout(queryTimer);closeSuggest();$('resetFind').hidden=!e.target.value;queryTimer=setTimeout(()=>doSearch($('find').value),235)});
+$('find').addEventListener('compositionend',()=>{clearTimeout(queryTimer);queryTimer=setTimeout(()=>doSearch($('find').value),235)});
+$('find').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();doSearch($('find').value);if(directory(search)||simpleCategory(search))listFirst();$('find').blur()}else if(e.key==='Escape'){e.preventDefault();openTab('home');$('find').blur()}};
+$('resetFind').onclick=()=>{openTab('home');$('find').focus()};
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||$('modal').open||e.target.matches('textarea,input,select'))return;
+ if(e.key==='Escape'){closeSuggest();if(document.body.classList.contains('large'))enlarge()}
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!document.body.classList.contains('large')){e.preventDefault();$('find').focus();$('find').select()}
+});
+new ResizeObserver(sizeFrame).observe($('stage'));
+window.addEventListener('pagehide',dropSource);
+startRoute();
+</script></body></html>
