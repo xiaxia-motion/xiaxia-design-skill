@@ -1,8 +1,8 @@
 # 夏夏设计工坊 · Xiaxia Design Skill
 
-**来复现视频里的「落日邮局」？** 往下复制三行原提示词。想做自己的网站，试试 [一句话建站](#一句话建站)。
+**来复现视频里的「落日邮局」？** 复制下面三行即可。想做自己的网站，试试 [一句话建站](#一句话建站)。
 
-[下载完整 Skill v3.0.0](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip)　·　[下载视频同款 v2.0.1](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design.zip)　·　[直接下载可编辑网页](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-sites.html)
+[下载最新版 Skill](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xiaxia-design.zip)　·　[直接下载可编辑网页](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-sites.html)
 
 ## 视频同款 · 落日邮局
 
@@ -23,16 +23,16 @@ https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xi
 
 </details>
 
-这三行按次读取视频版，不需要在技能市场搜索或预先安装。两条播放器指令都曾在豆包电脑版「工作 → 云电脑」用 DeepSeek V4.1 Flash 验证，返回的播放器与本地同名文件逐字节一致。当时的账号已有旧技能，测试中未手动选择。其他账号的权限、云端网络和工作额度可能不同。
+**视频里那三行照发就行。** 链接中保留了 v2.0.1 字样，现在下载的是 v3.0.0 完整版。视频里的播放器和新加的建站功能都能用，无需改链接、预装技能或手动上传压缩包。已经保存到自己电脑上的旧文件会保持原样。
 
 ## 一句话建站
 
-**第一次使用**，在豆包电脑版「工作 → 云电脑」把下面三行一起发出。建站用 v3.0.0，复现视频继续用上面的原指令。无需安装或手动上传压缩包。
+**第一次使用**，在豆包电脑版「工作 → 云电脑」把下面三行一起发出。如果刚用上面的指令做完播放器，豆包已经在这次对话中读过新版 Skill，直接说「我想做一个网站」即可。
 
 ```text
 我想做一个网站，其他全部由你决定。
 请下载解压，按 SKILL.md 生成，只给我可编辑的离线 HTML。不安装，不发布，不付费。
-https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip
+https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xiaxia-design.zip
 ```
 
 **没想好用途**，第一行只写「我想做一个网站」也行。豆包可能先问一次用途，也可能直接交付能修改的作品集。**已经有想法**，就把第一行换成自己的需求，比如「做个音乐网站，叫潮声电台，用深色极光风」。下面两行保留。
@@ -43,14 +43,14 @@ https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xi
 ```text
 我想做一个网站。先列出这份 Skill 的用途选项，我回编号后再做。
 请下载解压，按 SKILL.md 先给选项，选好后给我可编辑的离线 HTML。不安装，不发布，不付费。
-https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip
+https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xiaxia-design.zip
 ```
 
 等它给出选项，回对应编号即可。我们实测时，回「6」选音乐小站，回「7」选咖啡菜单。以你看到的选项为准。
 
 </details>
 
-在**已经读过新版 Skill 的同一对话**里，可以直接说「我想做一个网站」，也可以说「先给我用途选项，我回编号后再做」。开新任务时再带上链接和解压说明。只把压缩包下载到自己电脑上，云电脑还看不到它。
+想先选用途，同一对话里直接说「先给我用途选项，我回编号后再做」。开新任务时记得带上链接和解压说明。只把压缩包下载到自己电脑上，云电脑还看不到它。
 
 收到 HTML 后下载，用浏览器打开。底部点「换用途」可切换作品集、企业官网、产品展示、小店、博客、音乐小站或咖啡菜单。点「换风格」先看三种推荐，也可以展开全部 40 种。**想保留上一版，先下载并改名**，同一对话里的新文件可能沿用原文件名。
 
@@ -81,13 +81,13 @@ https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xi
 
 ### 下载不顺时
 
-云端可能访问不到 GitHub。可以把对应版本的 **xiaxia-design.zip** 下载后作为附件，删掉链接，将「请下载解压」换成「请解压我上传的附件」。[新版备用下载](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/main/xiaxia-design.zip) · [视频版备用下载](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/9264483abb865c518a0ff4cf0a95f8c54f1c8f76/xiaxia-design.zip)
+如果云电脑打不开 GitHub，先把指令最后一行换成[备用下载链接](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/main/xiaxia-design.zip)。仍然下载失败时，再把 [xiaxia-design.zip](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xiaxia-design.zip) 下载到电脑并作为附件发送。删掉第三行，将第二行里的「请下载解压」改成「请解压我上传的附件」。
 
 只想先试网页编辑器，可以[直接下载 xiaxia-sites.html](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-sites.html)，在电脑浏览器打开。和 Skill 生成的作品集是同一份网页，不需要启动服务器。
 
 ## 还有哪些能玩
 
-保留新版指令中的下载地址，把第一行换成任意一条。要演示文稿时，将「只给我可编辑的离线 HTML」换成「只给我可编辑的 PPTX」。
+保留建站指令中的下载地址，把第一行换成任意一条。要演示文稿时，将「只给我可编辑的离线 HTML」换成「只给我可编辑的 PPTX」。
 
 | 想做什么 | 可以直接说 |
 | --- | --- |
@@ -146,7 +146,7 @@ https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xi
 
 ## 在本地使用
 
-下载并解压 [xiaxia-design.zip](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip)，进入包含 SKILL.md 的 xiaxia-design 文件夹。只用 Python 3 标准库，脚本不会覆盖同名文件。每个脚本都支持 `--list`。
+下载并解压 [xiaxia-design.zip](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xiaxia-design.zip)，进入包含 SKILL.md 的 xiaxia-design 文件夹。只用 Python 3 标准库，脚本不会覆盖同名文件。每个脚本都支持 `--list`。
 
 ```sh
 python3 scripts/webpage.py "我想做一个网站，其他全部由你决定" --out site.html
@@ -159,7 +159,16 @@ python3 scripts/poster.py --theme bauhaus --template album --title 沿海公路 
 python3 scripts/backdrop.py --scene lotus --layout full --out lotus.html
 ```
 
-在支持导入 Skill 的其他工具中可选用发行包。包内只有一个 xiaxia-design 目录，入口为 SKILL.md。GitHub 的 Code → Download ZIP 包含仓库预览和文档，请优先使用发行附件。[完整性校验值](SHA256SUMS)
+在支持导入 Skill 的其他工具中可选用发行包。包内只有一个 xiaxia-design 目录，入口为 SKILL.md。GitHub 的 Code → Download ZIP 包含仓库预览和文档，请优先使用发行附件。[最新版校验值](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/SHA256SUMS)
+
+<details>
+<summary>想复现某个固定版本，或核对视频里的下载地址？</summary>
+
+视频原地址当前提供 v3.0.0，建站的两条指令使用 GitHub 的最新正式版地址。2026 年 12 月用豆包电脑版「工作 → 云电脑」的 DeepSeek V4.1 Flash 分别测试过 v2.0.1 和 v3.0.0 的发布包，两次生成的「落日邮局」文件完全一致。测试账号已装有较早版本，未手动选用。账号权限、网络和免费额度可能不同。
+
+[固定下载 v3.0.0](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip) · [视频入口校验与说明](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/tag/v2.0.1) · [保留的 v2.0.1 原包](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design-v2.0.1.zip)
+
+</details>
 
 ## 来源与许可
 
