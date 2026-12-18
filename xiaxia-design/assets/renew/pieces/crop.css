@@ -1,0 +1,2 @@
+.crop .cropbox{display:grid;place-items:center;padding:14px;border-radius:var(--xx-small);background:var(--xx-soft);min-width:0;grid-template-columns:minmax(0,1fr)}
+.crop .imagecrop{width:min(430px,100%);height:auto;display:block;background:#f8fbff;outline:1px dashed #6a829b}.crop .imagecrop:focus-visible{outline:3px solid var(--xx-ring)}

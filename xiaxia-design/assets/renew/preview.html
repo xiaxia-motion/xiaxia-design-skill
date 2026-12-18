@@ -1,0 +1,104 @@
+<!doctype html><!-- xx-local-preview --><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>先选一个方向 · 夏夏设计工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1d252a;background:#f6f6f3;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4362cf;outline-offset:3px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em}h2{font-size:18px}
+header,.split,.tabs,.row,.brand,.pill{display:flex;align-items:center;gap:10px}header,.split{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid #dfe1df}.wrap{width:min(1220px,92%);margin:auto}.brand{font-weight:650}.mark{display:grid;grid-template-columns:repeat(2,10px);gap:2px;transform:rotate(12deg)}.mark i{height:10px;border-radius:2px;background:#242c2d}.mark i:nth-child(2){background:#fa5d35;border-radius:50%}
+.dim,.intro p,.sub{font-size:13px;color:#60686b}.pill{background:#e7efea;color:#226145;border-radius:20px;padding:6px 12px;font-size:12px}.pill:before{content:"";width:6px;height:6px;background:#468455;border-radius:100%}
+.intro{margin:32px 0 22px;gap:20px;flex-wrap:wrap}.intro p{font-size:14px;margin-top:6px}.tabs{gap:2px;border-radius:12px;padding:4px;background:#e8e9e6}
+.tabs button{padding:8px 16px;border-radius:9px;font-size:14px}.tabs [aria-pressed=true]{background:white;box-shadow:0 1px 4px #21242415}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 332px}.grid>*{min-width:0}
+aside,.scope{background:white;padding:23px;border-radius:22px;border:1px solid #e0e3df}
+aside{display:flex;flex-direction:column;gap:17px}.option{border:1px solid #dddeda;border-radius:15px;display:flex;gap:13px;width:100%;padding:13px;align-items:center;text-align:left}
+.option b{font-size:15px;display:block}.option small{font-size:12px;display:block;color:#626765;margin-top:3px}
+.option+.option{margin-top:10px}.option[aria-pressed=true]{outline:1px solid #232d32;border-color:#232d32;background:#f8f9f8}
+.sample{flex:none;width:53px;height:53px;display:grid;align-items:center;justify-items:center;background:var(--xx-page);border-radius:11px}
+.sample i{width:35px;height:35px;border-radius:var(--xx-small);background:var(--xx-paper);box-shadow:var(--xx-shadow);border:var(--xx-edge);display:grid;place-items:center}
+.sample i:before{content:"";display:block;background:var(--xx-accent);width:16px;height:16px;border-radius:var(--xx-small)}
+#copy{margin-top:auto;border-radius:11px;padding:12px;background:#1b2626;color:white;font-weight:600}#copy:hover{background:#28423e}
+.note{padding-top:15px;border-top:1px solid #e2e3e0}.note p{overflow-wrap:anywhere;margin:5px 0}.mini{font-size:12px;color:#606c6f}
+#demo{background:var(--xx-page);background:var(--xx-pattern),var(--xx-page);color:var(--xx-ink);border-radius:22px;padding:clamp(18px,3.1vw,46px);font:var(--xx-size)/1.5 var(--xx-type);display:flex;flex-direction:column;justify-content:center;gap:17px;min-width:0}
+#demo button{border-radius:var(--xx-small);padding:9px 14px;min-height:40px;font-size:14px}
+#demo button:focus-visible{outline:2px solid var(--xx-ring)}
+#demo .panel{background:var(--xx-paper);background:var(--xx-surface);border:var(--xx-edge);border-radius:var(--xx-radius);padding:clamp(16px,2vw,28px);box-shadow:var(--xx-shadow)}
+#demo .split{flex-wrap:wrap}#demo .label{color:var(--xx-muted);font-size:13px}
+#demo .number{font:600 clamp(28px,3vw,43px)/1.35 var(--xx-heading);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#demo h2{font:650 clamp(18px,2vw,25px)/1.4 var(--xx-heading)}
+#demo .prime,#demo .seg [aria-pressed=true]{color:var(--xx-on);background:var(--xx-accent)}
+.seg{display:inline-flex;background:var(--xx-paper);border:1px solid var(--xx-line);border-radius:var(--xx-small);padding:3px;gap:2px}
+#demo .seg button{padding:6px 11px;font-size:13px;min-height:34px}#demo .entry{display:flex;gap:12px;align-items:center;border-top:1px solid var(--xx-line);padding:13px 0;flex-wrap:wrap}
+#demo .entry:first-of-type{margin-top:12px}#demo .entry:last-child{padding-bottom:0}
+#demo .entry span:first-child{flex:1}.entry span{font-variant-numeric:tabular-nums}
+#demo .entry button{font-size:13px;padding:7px 11px;background:var(--xx-soft);color:var(--xx-link);min-height:35px}
+#demo .entry button[aria-pressed=true]{background:var(--xx-paper);color:var(--xx-success);outline:1px solid var(--xx-line)}
+#demo svg{width:100%;height:130px;display:block;margin:12px 0 0;overflow:visible}
+#demo .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--xx-muted)}#demo .meta{font-size:12px;font-weight:600}
+#caption{padding:14px 1px 30px}.scope{margin-bottom:32px}.scope .row{gap:9px;flex-wrap:wrap;margin:13px 0}.chip{padding:4px 10px;border-radius:6px;background:#f2f4f2;overflow-wrap:anywhere}
+#detail{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}.level{border:1px solid #e3e5e3;border-radius:12px;padding:18px;min-width:0}
+details{margin-top:12px;overflow-wrap:anywhere}summary{cursor:pointer}#detail .level p,.scope .dim{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+#fallback{width:100%;min-height:100px;border-radius:8px;padding:10px;font-size:13px;resize:vertical}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option+.option{margin-top:0}.option{display:block}.sample{margin-bottom:8px}}
+@media(max-width:580px){.intro{margin-top:22px;gap:14px}.tabs{width:100%}.tabs button{flex:1}aside,.scope{padding:17px}#options,#detail{grid-template-columns:1fr}.sample{margin:0}#demo{padding:15px;gap:11px}#demo .panel{padding:15px}#demo .entry{gap:7px;font-size:13px}#demo .entry button{padding:7px}.option{display:flex}#demo .scale{font-size:11px}#demo svg{height:92px}.brand{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){#demo button,.option{transition:background-color var(--xx-time,180ms) var(--xx-ease,ease),transform 140ms ease}#demo button:active,.option:active{transform:scale(.97)}}
+[hidden]{display:none!important}
+#demo .panel{-webkit-backdrop-filter:var(--xx-blur);backdrop-filter:var(--xx-blur)}
+#demo[data-material=glass] .panel{background-image:linear-gradient(125deg,#ffffff42,transparent 40%,#ffffff06 70%,#ffffff22)}
+@media(prefers-reduced-transparency:reduce){#demo .panel,#demo[data-material=glass] .panel{background:var(--xx-paper);-webkit-backdrop-filter:none;backdrop-filter:none}}
+#brief{margin:0 0 18px;border-left:3px solid #147965;background:#e9f5ef;color:#173e32;padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;overflow-wrap:anywhere}
+#brief p{white-space:pre-wrap;margin:3px 0}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>夏夏设计工坊</div><span class="pill">本机分析 · 源码未改</span></header>
+<div class="intro split"><div><h1>先选一个设计方向</h1><p id="summary"></p></div><div class="tabs"><button id="see" aria-pressed="true">试用风格</button><button id="audit" aria-pressed="false">改造清单</button></div></div>
+<div id="brief" hidden><b>本次需求</b><p id="original"></p><p id="pending"></p></div>
+<div class="grid" id="stage"><div id="demo">
+<div class="split"><span class="meta">交互示意 · 虚构数据</span><span class="meta" id="themeName"></span></div>
+<section class="panel"><div class="split"><div><span class="label">工作室收入</span><div class="number" id="amount"></div></div><div class="seg"><button aria-pressed="true" id="week">本周</button><button aria-pressed="false" id="month">本月</button></div></div>
+<svg viewBox="0 0 600 145" role="img" aria-label="收入示例折线图" preserveAspectRatio="none"><defs><linearGradient x1="0" y1="0" x2="0" y2="1" id="fade"><stop stop-color="var(--xx-accent)" stop-opacity=".36"/><stop offset="100%" stop-color="var(--xx-accent)" stop-opacity=".015"/></linearGradient></defs><path d="M0 10H600 M0 70H600 M0 133H600" stroke="var(--xx-line)" stroke-dasharray="5 5"/><path id="shade" fill="url(#fade)"/><path id="trend" fill="none" stroke="var(--xx-link)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="scale" id="scale"></div></section>
+<section class="panel"><div class="split"><h2>交付进度</h2><button class="prime" id="filter" aria-pressed="false">只看待办</button></div><div id="rows"></div></section>
+</div>
+<aside><div><h2>选一个试试</h2><p class="dim">切换风格，刚才的操作会保留。</p></div><div id="options"></div>
+<div class="note"><b>下一步</b><p id="next"></p><div class="mini">复制回原对话，沿用你已说明的范围和确认方式。仅选款不会修改项目。</div></div>
+<button id="copy">复制改造指令</button><div class="dim" role="status" id="status"></div><textarea readonly hidden id="fallback" aria-label="试改指令"></textarea></aside></div>
+<div class="sub" id="caption">此处用同一份示例比较材质、对比度与交互状态。请在原项目中验收实际页面。</div>
+<section id="scope" class="scope" hidden><h2>哪些地方需要改</h2><div id="stack" class="row"></div>
+<p class="dim">依据源码出现的控件类别归纳，可能重复或遗漏。操作权限、订单处理和数据连接需要沿用产品已有实现。</p>
+<div id="detail"></div><h2>页面与样式入口</h2><div id="paths"></div><div class="dim" id="skipped"></div></section></div>
+<script type="application/json" id="data">@@PLAN@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),txt=(n,s)=>n.textContent=s;
+const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent.append(n);return n};
+const press=(n,b)=>n.setAttribute('aria-pressed',String(b));
+let selected=0,only=false;
+const tasks=[['展陈手册','05.08',false],['产品样本','05.12',false],['交互原型','05.15',true]];
+function list(){const b=$('rows');b.replaceChildren();tasks.forEach((r,i)=>{if(r[2]&&only)return;const row=add(b,'div',null,'entry');add(row,'span',r[0]);add(row,'span',r[1],'label');const btn=add(row,'button',r[2]?'✓ 已完成':'标为完成');press(btn,r[2]);btn.setAttribute('aria-label',r[0]+' '+btn.textContent);btn.onclick=()=>{r[2]=!r[2];list();const next=b.querySelectorAll('button');(next[Math.min(i,next.length-1)]||$('filter')).focus({preventScroll:true})}});if(!b.children.length)add(b,'p','待办已经全部完成','label')}
+function plot(m){press($('week'),!m);press($('month'),m);txt($('amount'),m?'¥ 87,600':'¥ 24,860');const line=m?'M0 115 C45 120 58 45 104 77 S178 126 220 64 S307 12 367 54 S458 120 501 51 S569 49 600 18':'M0 112 C45 117 52 76 100 79 S149 130 200 83 S253 19 300 47 S365 102 400 73 S452 5 500 40 S567 70 600 12';
+$('trend').setAttribute('d',line);$('shade').setAttribute('d',line+' L600 142 H0 Z');$('scale').replaceChildren();(m?['1日','5日','10日','15日','20日','25日','30日']:['周一','周二','周三','周四','周五','周六','周日']).forEach(v=>add($('scale'),'span',v))}
+$('week').onclick=()=>plot(false);$('month').onclick=()=>plot(true);$('filter').onclick=()=>{only=!only;press($('filter'),only);txt($('filter'),only?'显示全部':'只看待办');list()};
+function tokens(el,t){for(const [k,v]of Object.entries(t.tokens))el.style.setProperty('--xx-'+k,v)}
+function select(i){selected=i;const t=D.themes[i];tokens($('demo'),t);$('demo').dataset.material=t.material;txt($('themeName'),t.name);Array.from($('options').children).forEach((n,j)=>press(n,i===j));$('fallback').hidden=true;txt($('status'),'');txt($('next'),'选用「'+t.name+'」。按原需求核实范围，'+(D.candidate?'建议先查看 '+D.candidate:'先找最有代表性的一页')+'。')}
+D.themes.forEach((t,i)=>{const b=add($('options'),'button',null,'option');const s=add(b,'span',null,'sample');add(s,'i');tokens(s,t);const label=add(b,'span');add(label,'b',t.name);add(label,'small',t.gesture.split('，')[0]);b.onclick=()=>select(i)});
+const request=D.brief.text||(D.brief.withheld?'为保护隐私或保留完整上下文，原文未载入。请回原对话逐条核对。':'');
+if(request||D.review){$('brief').hidden=false;txt($('original'),request);txt($('pending'),D.review)}
+txt($('summary'),'已查看 '+D.files+' 个源文件，识别 '+D.pages.length+' 条页面线索、'+Object.keys(D.areas).length+' 类界面与业务能力。');
+(D.stacks.length?D.stacks:['待确认技术框架']).forEach(v=>add($('stack'),'span',v,'chip'));
+function paths(b,title,values){const a=add(b,'details');add(a,'summary',title+' · '+values.length);if(values.length)add(a,'p',values.join('\n'),'dim');else add(a,'p','未识别到，先在项目中确认。','dim')}
+for(const [k,v] of Object.entries(D.levels)){const box=add($('detail'),'div',null,'level');const list=Object.values(D.areas).filter(a=>a.level===k);add(box,'b',v+' · '+list.length+' 类');for(const a of list){if(a.files.length)paths(box,a.name,a.files);else add(box,'p',a.name+' · 先确认项目是否已有实现','dim')}if(!list.length)add(box,'p',k==='custom'?'未匹配到预置类别，请按原需求逐项核实。':'暂未发现','dim')}
+paths($('paths'),'页面线索',D.pages);paths($('paths'),'HTML 入口',D.targets.html);paths($('paths'),'全局样式候选',D.targets.css);
+if(D.uncovered.length)paths($('paths'),'未能覆盖的页面',D.uncovered);
+txt($('skipped'),Object.entries(D.skipped).map(([k,n])=>k+' · '+n).join(' / ')+'\n仅盘点源码。不接收密钥、真实交易或个人数据库。');
+function view(a){$('stage').hidden=$('caption').hidden=a;$('scope').hidden=!a;press($('see'),!a);press($('audit'),a)}
+$('see').onclick=()=>view(false);$('audit').onclick=()=>view(true);
+$('copy').onclick=async()=>{const t=D.themes[selected];
+const source=D.brief.text?'我的原需求如下\n'+D.brief.text+'\n':'请沿用当前对话中已经给出的完整需求，逐项核实。缺少原文时先向我确认。\n';
+const preview=/只(?:看|做|需|要|给|出)?(?:效果|预览|方案|效果图|示意)|仅(?:做|出)?(?:方案|预览)|(?:先|暂时)?(?:不|别|不要)(?:改|动|修改|写入)(?:动)?(?:源?代码|源码|项目|文件|原项目)/.test(D.brief.text);
+const finish=preview?'只在隔离副本展示和验证，不写入原项目。':'按原项目实际验证，给我前后对比、测试结果和撤销办法。';
+const s=source+'本次选用夏夏设计工坊的「'+t.name+'」（'+t.id+'）。按原需求的改动范围与确认方式执行，不增加权限。保留原功能、数据、接口和权限，逐项补齐要求的交互与限制。'+finish;
+try{await navigator.clipboard.writeText(s);txt($('status'),'已复制，发给正在处理此项目的 AI。')}catch(e){$('fallback').hidden=false;$('fallback').value=s;$('fallback').select();txt($('status'),'已选中文字，可手动复制。')}};
+list();plot(false);select(0);
+</script></body></html>

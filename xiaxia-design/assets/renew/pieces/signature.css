@@ -1,0 +1,2 @@
+.signature .pad{display:block;touch-action:none;width:100%;height:auto;cursor:crosshair;background-color:white;background-image:radial-gradient(circle,#d6dce3 1px,transparent 1.5px);background-size:18px 18px;border:1px solid var(--xx-line);border-radius:var(--xx-small)}
+.signature input[type=range]{width:130px}

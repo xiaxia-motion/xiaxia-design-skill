@@ -302,6 +302,10 @@ body.large #returnList{display:none}
  #matchPages{font-size:12px}
  .catalogTools select{padding:5px 3px;font-size:12px}
 }
+.extraShelf{display:flex;flex-wrap:wrap;align-items:center;column-gap:20px;row-gap:8px;color:var(--muted);font-size:14px;line-height:1.6;padding:18px 0}
+.extraShelf[hidden]{display:none}.extraShelf a{color:var(--blue);font-weight:550;text-decoration:none}.extraShelf a:hover{text-decoration:underline}
+#extraExamples:not([hidden]){margin:14px 0 3px;border-radius:13px;background:var(--soft);padding:12px 18px}
+@media(max-width:500px){.extraShelf{font-size:13px;column-gap:12px}.extraShelf span{display:none}}
 </style></head>
 <body>
 <header class="bar"><div class="wrap top">
@@ -315,7 +319,7 @@ body.large #returnList{display:none}
 <noscript>请开启 JavaScript 后查看互动效果。也可以直接到 <a href="https://github.com/xiaxia-motion/xiaxia-design-skill">GitHub 首页</a>复制完整提示词。</noscript>
 <div class="quickStart">
 <div class="onboard"><button id="walk" data-go="walk"><i data-icon="spark"></i>跟着选</button><span>先试效果，满意后下载，或复制给 AI。</span><button id="fullIndex" data-go="catalog"><span class="catalogWide">看全部 </span>4,020 种组合<i data-icon="chevron"></i></button></div>
-<button id="browseNow"></button></div><section id="feature" aria-label="当前选择">
+<button id="browseNow"></button></div><div id="extraExamples" class="extraShelf" aria-live="polite" hidden></div><section id="feature" aria-label="当前选择">
 <div class="live" id="live">
 <button id="returnList" data-go="list-resume" hidden><i data-icon="left"></i>返回筛选结果</button><div id="stage" aria-label="互动预览"></div>
 <div class="foot"><div class="tip"><i data-icon="hand"></i><span id="try"></span></div><div class="liveTools"><button id="linkItem" aria-label="复制此款链接" title="复制此款链接"><i data-icon="link"></i><span>分享</span></button><button id="resetFrame" aria-label="重新载入预览" title="重新载入预览"><i data-icon="reset"></i></button><button id="expand" aria-label="放大预览" title="放大预览"><i data-icon="expand"></i><span>放大</span></button></div></div></div>
@@ -332,7 +336,8 @@ body.large #returnList{display:none}
 <div class="collection"><div><h2 id="result">按用途挑选</h2><p id="explain"></p></div><div id="tune"></div></div>
 <div id="filters"></div><div id="grid"></div>
 </section>
-<footer><div>夏夏设计工坊　<span>Skill v3.0.0</span></div><button data-go="walk">跟着选</button><button id="count">4,020 种组合怎么算的？</button><button id="toTop">回到顶部<i data-icon="up"></i></button></footer>
+<div class="extraShelf"><span>更多用法</span><a href="examples/renew.html">已有产品换 UI →</a><a href="examples/plus.html">补齐组件 →</a></div>
+<footer><div>夏夏设计工坊　<span>Skill v4.0.0</span></div><button data-go="walk">跟着选</button><button id="count">4,020 种组合怎么算的？</button><button id="toTop">回到顶部<i data-icon="up"></i></button></footer>
 </main>
 <dialog id="modal" aria-labelledby="dlgTitle"><div class="dlgHead"><h2 id="dlgTitle"></h2><button id="closeDialog" aria-label="关闭"><i data-icon="close"></i></button></div><div id="inside"></div></dialog>
 <div role="status" id="toast" hidden></div>
@@ -962,6 +967,41 @@ function drawNav(){
  $('nav').innerHTML=Object.entries(tabs).map(([id,[name,n,g]])=>btn(icon(g)+name+(n?`<span class="count">${n}</span>`:''),'tab','',`data-key="${id}" aria-pressed="${tab===id}"`)).join('');
  countFav()
 }
+// 新增示例按使用场景独立检索，不改变旧图鉴的组合数、分享链接和原有口令。
+function additionalExamples(){
+ const area=$('extraExamples');
+ const q=tab==='search'?search.trim():'';
+ const matches=[
+  ['renew','改造现有产品',/改造|现有产品|全套|全站|换肤|换皮|已有产品|改版|更换界面|重做界面|重做UI|换一套|换UI|换界面|reskin|redesign/i],
+  ['sync','甘特图与看板联动',/排期联动|甘特.*看板|看板.*甘特|联动/],
+  ['roster','排班日历',/排班|排课|班次|轮班|值班|roster/i],
+  ['orders','订单工作台',/订单|退款|冻结首列|行内编辑|批量导出|order.?table/i],
+  ['gantt','甘特图',/甘特|任务依赖|排期|gantt/i],
+  ['flow','流程编排',/流程图|工作流|流程编排|连线|节点编辑|flowchart/i],
+  ['tree','库存树表',/树表|树形|库存|层级表|tree.?grid/i],
+  ['signature','签名板',/电子签名|签名板|签字|手写|压感|signature/i],
+  ['board','任务看板',/看板|kanban|跨列/i],
+  ['range','日期范围',/日期范围|区间选择|双月|跨月|起止日期|date.?range/i],
+  ['files','文件预览',/文件上传|图片上传|上传文件|上传图片|本地预览|文件预览|文件选择|dropzone/i],
+  ['crop','头像裁剪',/裁剪|裁切|cropper/i],
+  ['control','开关与音量联动',/音量联动|开关.*滑[杆块]|滑[杆块].*开关|联动/],
+  ['','补齐组件',/补齐|缺组件|组件不够|补组件|扩展组件|新增组件|自定义组件|库里没有/]
+ ].filter(x=>q&&x[2].test(q));
+ area.hidden=!matches.length;
+ area.replaceChildren();
+ if(!matches.length)return;
+ const label=document.createElement('b');label.textContent='v4 试玩';area.append(label);
+ matches.forEach(([key,title])=>{
+  const link=document.createElement('a');link.textContent=title+' →';
+  link.href=key==='renew'?'examples/renew.html':'examples/plus.html'+(key?'#'+key:'');
+  area.append(link)
+ });
+ if(!shown.length){
+  $('result').textContent='还可以继续挑选';
+  $('explain').textContent='上面是匹配的扩展示例。原图鉴里还可以按风格、用途或操作搜索。'
+ }
+}
+
 function drawGrid(){
  $('browseNow').hidden=!shown.length;
  $('browseNow').innerHTML=(tab==='search'?'看结果':tab==='home'?'看精选':tab==='stars'?'看收藏':'看'+tabs[tab][0])+'（'+shown.length+'）'+icon('chevron');
@@ -977,6 +1017,7 @@ function drawGrid(){
  if(included.includes(tab))$('tune').insertAdjacentHTML('afterbegin',btn(icon('search')+'查全部 '+pretty(countsOf(tab))+' 种','list-start','chooseAll','data-key="'+tab+'"'));
  $('filters').innerHTML=groups[tab]?['全部',...Object.keys(groups[tab])].map(v=>btn(v,'filter','',`data-key="${v==='全部'?'':v}" aria-pressed="${v===(filter||'全部')}"`)).join(''):'';
  if(tab==='search'&&found&&directory(search)==='')$('explain').textContent='找到 '+found+' 个相关示例。换风格后，以上方的实际预览为准。';
+ additionalExamples();
  if(!found){
     $('grid').innerHTML=`<div class="empty">${tab==='stars'?'喜欢哪个版本，点旁边的爱心就能留在这里。':'你可以直接搜“拉链”“咖啡菜单”“答辩 PPT”，也可以先选一种用途。'}<br>${['home','site','ui','ppt'].map(t=>btn(tabs[t][0],'tab','',`data-key="${t}"`)).join('')}</div>`;return
  }
@@ -1506,6 +1547,8 @@ async function drawTicket(o){
 
 function instructions(){
  messageDialog('怎么用夏夏设计工坊？',`<h3>想直接用</h3><p>在图鉴选一个样例，试玩后点「下载示例」。HTML 用浏览器打开，PPTX 用演示软件打开。海报可在页面内改图改字、导出 PNG。原版示例不含你在预览里改过的内容，请在作品内部另存修改。</p>
+ <h3>已经有自己的产品</h3><p>打开<a href="examples/renew.html">整套换 UI</a>，看同一个订单系统改造前后的差别。选好外观，复制完整指令，交给能读写项目的 AI，先看一页再决定。</p>
+ <h3>要的组件没找到</h3><p>去<a href="examples/plus.html">补齐组件</a>试玩排班、订单和联动看板。复制后把第一行改成自己的要求。讲清操作和限制，AI 会按原有风格补做。</p>
  <h3>想让 AI 做自己的版本</h3><p>选款后点「改需求」，补充主题、文字或资料，复制完整提示词发给能下载、解压和运行 Python 3 脚本的 AI 工具。网络受限时，选择「附上 ZIP」并上传压缩包。图鉴本身不会自动向 AI 发送内容。</p>
  <h3>还没想好</h3><p>点「跟着选」，从用途挑到实际效果，最后可选「先让 AI 问我」。或点「写提示词」，复制引导提示词给自己的工具。每次只需要决定一件事。</p>
  <h3>想长期使用</h3><p>在支持自定义 Skill 的工具中导入 <a href="${url}">xiaxia-design.zip</a> 或其中的 xiaxia-design 文件夹，选中技能。回到这里点「改需求」，选「已导入 Skill」复制提示词。</p>
@@ -1513,7 +1556,7 @@ function instructions(){
  <div class="row">${btn('跟着选','walk','primary')}<a href="https://github.com/xiaxia-motion/xiaxia-design-skill/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">完整使用指南</a></div>`)
 }
 function accounting(){
- messageDialog('4,020 种组合是怎么算的？',`<p>按当前 v3.0.0 发行包实际支持的搭配计算。每个缩略图代表一种功能、独立动效、版式、用途或场景，选中后可以继续换外观。</p>
+ messageDialog('4,020 种组合是怎么算的？',`<p>按图鉴中可选的搭配计算。<a href="examples/renew.html">产品改造</a>与<a href="examples/plus.html">补充组件</a>单列。每个缩略图代表一种功能、独立动效、版式、用途或场景，选中后可以继续换外观。</p>
  <h3>2,060 个交互示例</h3><p>50 种控件 × 40 套风格，再加 60 个单独设计的动效特写。</p>
  <h3>1,000 种 PPT 页面</h3><p>25 种版式 × 40 个主题。保存的是可以继续编辑的一页演示文件。</p>
  <h3>480 种海报和 480 种动态背景</h3><p>12 种海报用途 × 40 套主题。40 个动态场景 × 12 种构图。</p>

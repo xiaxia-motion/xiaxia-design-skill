@@ -1,0 +1,4 @@
+.xx-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px}
+.xx-board .panel{padding:15px}.xx-board h2{font-size:17px}.xx-board .taskcard{padding:14px;border-radius:var(--xx-small);background:var(--xx-paper);border:1px solid var(--xx-line)}
+.xx-board .drag{margin:-6px -6px 10px;padding:6px;background:var(--xx-paper);border-radius:var(--xx-small)}.xx-board h3{overflow-wrap:anywhere;margin-top:9px}
+@media(max-width:690px){.xx-board{grid-template-columns:1fr}.xx-board .taskcard{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}.xx-board .drag{margin:0;padding:0}}

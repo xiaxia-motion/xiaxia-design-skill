@@ -1,0 +1,9 @@
+.xx-shifts{display:grid;grid-template-columns:76px repeat(7,minmax(118px,1fr));min-width:912px;padding:3px;gap:5px;align-items:stretch}
+.xx-shifts .who,.xx-shifts .day,.xx-shifts .slot{display:grid;place-content:center;font-size:13px;text-align:center}
+.xx-shifts .slot{min-height:66px;background:var(--xx-paper);border:1px solid var(--xx-line);border-radius:var(--xx-small);place-content:stretch;gap:4px}
+.xx-shifts .who{position:sticky;left:0;background:var(--xx-paper);z-index:2;border-radius:var(--xx-small)}
+.xx-shifts .day{padding:9px 0}.xx-shifts .today{color:var(--xx-link);font-weight:700}
+.xx-shifts .shift{font-size:13px;padding:9px 4px;border:0;line-height:1.35}.xx-shifts .shift[aria-pressed=false]{background:var(--xx-soft);color:var(--xx-link)}
+.xx-shifts .tail{border:1px dashed var(--xx-link)}.xx-shifts .add{opacity:.5;padding:3px}
+.roster form{align-items:end}.roster label{gap:5px;min-width:110px;flex:auto}
+@media(max-width:520px){.roster label{min-width:100px;max-width:100%;flex-basis:44%}.roster form input{min-width:0;width:100%;padding:7px;max-width:100%}}

@@ -1,0 +1,3 @@
+.files .droparea{height:180px;border:2px dashed var(--xx-link);color:var(--xx-link);font-weight:600;background:var(--xx-paper)}
+.files .over{background:var(--xx-soft)}.files .fileline{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0}
+.files .thumb{width:60px;height:60px;object-fit:cover;border-radius:var(--xx-small)}.files .meta{display:grid;overflow-wrap:anywhere}

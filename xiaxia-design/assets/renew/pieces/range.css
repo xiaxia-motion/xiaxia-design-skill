@@ -1,0 +1,6 @@
+.xx-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.xx-range .calendar{background:var(--xx-paper);padding:18px;border-radius:var(--xx-small)}.xx-range .dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;align-items:center;margin-top:18px}
+.xx-range button{padding:4px 1px;background:transparent;border:1px solid transparent}.xx-range button[aria-current]{border:1px dashed var(--xx-link)}
+.xx-range .inside{background:var(--xx-soft);color:var(--xx-link)}
+@media(max-width:730px){.xx-range{grid-template-columns:1fr}.xx-range .calendar{padding:10px}.xx-range .dates{gap:1px}}
+.range h2{overflow-wrap:anywhere}

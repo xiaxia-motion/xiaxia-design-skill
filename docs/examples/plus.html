@@ -1,0 +1,814 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>补齐交互组件</title><style>:root{--xx-page:#deedfe;--xx-base:#bbd8fd;--xx-paper:#f1f8ff;--xx-ink:#102c56;--xx-muted:#5a6e8b;--xx-line:#d2dbe7;--xx-accent:#1457cf;--xx-on:#ffffff;--xx-link:#1457cf;--xx-soft:#dfebfb;--xx-ring:#1457cf;--xx-danger:#c14339;--xx-success:#147255;--xx-surface:#f1f8ffdc;--xx-pattern:radial-gradient(ellipse at 92% 18%,#cbb1ff80,transparent 58%),radial-gradient(ellipse at 14% 95%,#63cdd960,transparent 49%),linear-gradient(150deg,#a8c7fe64,transparent 57%);--xx-edge:1px solid #ffffffca;--xx-shadow:inset 0 1px 0 #ffffff55,0 18px 46px -26px #102c5664;--xx-press:none;--xx-blur:saturate(135%) blur(18px);--xx-radius:20px;--xx-small:11px;--xx-type:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--xx-heading:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--xx-unit:8px;--xx-size:15px;--xx-height:44px;--xx-time:240ms;--xx-ease:cubic-bezier(.2,.86,.24,1);--xx-mode:light;}*{box-sizing:border-box}
+html{min-height:100%;color-scheme:var(--xx-mode);background:var(--xx-page);background:var(--xx-pattern),var(--xx-page);background-attachment:scroll;color:var(--xx-ink)}
+body{margin:0;font:var(--xx-size)/1.56 var(--xx-type);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}input,button,select,textarea{font:inherit;max-width:100%;min-width:0;accent-color:var(--xx-accent)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--xx-heading);line-height:1.32}h1{font-size:clamp(27px,3vw,40px);letter-spacing:-.045em}h2{font-size:19px}h3{font-size:16px}
+:where(button,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea){
+ border:1px solid var(--xx-line);background:var(--xx-paper);color:var(--xx-ink);border-radius:var(--xx-small);min-height:var(--xx-height);padding:8px 14px}
+select{padding-right:6px}input[type=checkbox]{width:17px;height:17px;vertical-align:-3px}
+input[type=number]{width:6em}input[type=search]{width:210px}input::placeholder{color:var(--xx-muted);opacity:1}
+button{cursor:pointer;font-weight:540;letter-spacing:.005em}
+button:enabled:hover{box-shadow:0 0 0 2px var(--xx-line)}
+button:enabled:active{box-shadow:var(--xx-press);translate:0 1px}
+button:disabled,input:disabled{cursor:not-allowed;opacity:.57}
+button.primary,button[aria-pressed=true],.selected,button[data-active=true]{background:var(--xx-accent);border-color:var(--xx-accent);color:var(--xx-on)}
+button.ghost{background:transparent;border-color:transparent;color:var(--xx-link)}
+button.danger{border-color:var(--xx-danger);color:var(--xx-danger)}
+:focus-visible{outline:3px solid var(--xx-ring);outline-offset:3px}
+[data-material=hard] button{border:2px solid var(--xx-ink);box-shadow:2px 2px var(--xx-ink)}
+[data-material=soft] button{box-shadow:var(--xx-shadow)}
+[data-material=soft] button:active{box-shadow:var(--xx-press)}
+[data-material=glass] .panel,[data-material=glass] .tile{backdrop-filter:var(--xx-blur);-webkit-backdrop-filter:var(--xx-blur)}
+[data-theme=glass]{background:radial-gradient(ellipse at 22% 112%,#75c6d86b,transparent 51%),radial-gradient(ellipse at 91% 32%,#e8c5fc92,transparent 58%),radial-gradient(ellipse at 16% 8%,#9dbdf7,transparent 48%),linear-gradient(158deg,#deebff 36%,#e5ebfd 54%,#a7c6ef);background-attachment:scroll}
+[data-theme=bauhaus] .brandmark i:first-child{background:#cf392a;border-radius:0 100% 0 0}
+[data-theme=bauhaus] .brandmark i:nth-child(2){background:#1660a9}
+[data-theme=bauhaus] .brandmark i:nth-child(3){background:#edbc29}
+[data-theme=bauhaus] .brandmark i:last-child{background:#202322}
+#workspace{width:min(1120px,92vw);margin:clamp(24px,7.6vh,105px) auto 26px}
+.headline{margin-bottom:25px}.identity{justify-content:flex-start;flex:1;min-width:min(300px,100%);flex-wrap:nowrap!important}
+.brandmark{display:grid;flex:none;grid-template-columns:repeat(2,18px);grid-template-rows:repeat(2,18px);gap:3px;transform:rotate(-9deg);margin:4px 8px}
+.brandmark i{border-radius:30%;background:var(--xx-accent)}.brandmark i:nth-child(2){border-radius:60%;background:var(--xx-ink)}.brandmark i:nth-child(3){opacity:.65}.brandmark i:nth-child(4){border-radius:25% 25% 84% 25%}
+.theme{display:flex;gap:9px;align-items:center;font-size:14px}.theme select{font-weight:550;background-color:var(--xx-surface);padding-inline:12px}
+#hint{font-size:14px;margin-top:5px;color:var(--xx-ink);opacity:.86}
+nav{margin-bottom:17px}
+.panel,.tile,.sheet,dialog{border:var(--xx-edge);background:var(--xx-paper);background:var(--xx-surface);color:var(--xx-ink);min-width:0;border-radius:var(--xx-radius);box-shadow:var(--xx-shadow)}
+.panel,dialog{padding:clamp(16px,2.2vw,30px)}
+.tile{padding:19px 21px}
+.piece{display:grid;gap:calc(2 * var(--xx-unit));min-width:0;grid-template-columns:minmax(0,1fr)}
+.line,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.line{justify-content:space-between;gap:14px}
+.column{min-width:0;display:flex;flex-direction:column;gap:13px}
+.line>.line{gap:8px}
+.spread{flex:1}
+.quiet,.label,small,.hint{font-size:13px;color:var(--xx-muted);overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;border-radius:var(--xx-small);padding:3px 9px;background:var(--xx-soft);color:var(--xx-link)}
+.success{color:var(--xx-success)}.warn,[data-kind=error]{color:var(--xx-danger)}
+.wide{overflow:auto;max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin}
+.wide:focus-visible{outline-offset:-2px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.value{font:600 clamp(20px,2.7vw,34px)/1.45 var(--xx-heading);letter-spacing:-.035em;overflow-wrap:anywhere}
+table{border-collapse:separate;border-spacing:0;font-size:14px;width:100%;text-align:left}
+th,td{border-bottom:1px solid var(--xx-line);padding:13px 11px;white-space:nowrap}
+th{background:var(--xx-soft);font-size:13px;font-weight:550}
+td button,th button,button.sm{min-height:34px;font-size:13px;padding:6px 11px}
+tr:last-child td{border-bottom:0}tr[aria-selected=true] td{background:var(--xx-soft)}
+.pin{position:sticky;left:0;background:var(--xx-paper);z-index:1;box-shadow:1px 0 var(--xx-line)}
+.empty{padding:30px 14px;text-align:center;color:var(--xx-muted);font-size:14px}
+dialog{width:min(450px,92vw);max-width:95vw;background:var(--xx-paper)}dialog::backdrop{background:#08152f64;backdrop-filter:blur(4px)}
+dialog .bar{justify-content:flex-end;margin-top:16px}dialog p{padding:12px 0}
+footer{font-size:13px;padding:18px 3px 0;color:var(--xx-ink)}
+#message{min-height:20px;max-width:100%;overflow-wrap:anywhere;font-weight:560}#message:not(:empty){background:var(--xx-paper);padding:6px 12px;border-radius:var(--xx-small)}
+.drag{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.moving{position:relative;z-index:4!important;cursor:grabbing;box-shadow:var(--xx-shadow);opacity:.88}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color var(--xx-time) var(--xx-ease),box-shadow var(--xx-time) var(--xx-ease),translate var(--xx-time) var(--xx-ease)}
+.piece{animation:show var(--xx-time) var(--xx-ease)}@keyframes show{from{opacity:.5;translate:0 5px}to{opacity:1;translate:0 0}}}
+@media(prefers-reduced-transparency:reduce){.panel,.tile,.sheet,dialog{background:var(--xx-paper)}}
+@media(max-width:680px){.brandmark{grid-template-columns:repeat(2,13px);grid-template-rows:repeat(2,13px);margin:0 3px}
+#workspace{width:94vw;margin-top:22px}.headline{gap:14px;margin-bottom:18px}#hint{font-size:13px}.theme select{min-height:36px;padding:5px 9px}.theme{margin-left:auto}
+.panel{padding:14px}.tile{padding:12px}.metrics{gap:7px}.value{font-size:19px}.line,.bar{gap:8px}.label{font-size:12px}button,select{padding:8px 11px}
+#message{min-height:0}footer{font-size:12px}footer span{margin-left:auto}td button,th button,button.sm{min-height:36px}
+}
+@media(max-width:380px){.metrics{grid-template-columns:1fr 1fr}.metrics>.tile:last-child{grid-column:1/-1}.value{font-size:18px}}
+
+.headline .identity{justify-content:flex-start}.headline .identity>div:last-child{min-width:0;overflow-wrap:anywhere}
+@media(max-width:680px){.headline .identity{flex-basis:100%}.headline{gap:9px}.theme{margin-left:0}.theme select{max-width:70vw}#workspace{width:92vw}}
+
+.xx-shifts{display:grid;grid-template-columns:76px repeat(7,minmax(118px,1fr));min-width:912px;padding:3px;gap:5px;align-items:stretch}
+.xx-shifts .who,.xx-shifts .day,.xx-shifts .slot{display:grid;place-content:center;font-size:13px;text-align:center}
+.xx-shifts .slot{min-height:66px;background:var(--xx-paper);border:1px solid var(--xx-line);border-radius:var(--xx-small);place-content:stretch;gap:4px}
+.xx-shifts .who{position:sticky;left:0;background:var(--xx-paper);z-index:2;border-radius:var(--xx-small)}
+.xx-shifts .day{padding:9px 0}.xx-shifts .today{color:var(--xx-link);font-weight:700}
+.xx-shifts .shift{font-size:13px;padding:9px 4px;border:0;line-height:1.35}.xx-shifts .shift[aria-pressed=false]{background:var(--xx-soft);color:var(--xx-link)}
+.xx-shifts .tail{border:1px dashed var(--xx-link)}.xx-shifts .add{opacity:.5;padding:3px}
+.roster form{align-items:end}.roster label{gap:5px;min-width:110px;flex:auto}
+@media(max-width:520px){.roster label{min-width:100px;max-width:100%;flex-basis:44%}.roster form input{min-width:0;width:100%;padding:7px;max-width:100%}}
+
+
+.xx-gantt{padding:4px}.xx-gantt .timeline{display:grid;grid-template-columns:154px 1fr;align-items:center;border-bottom:1px solid var(--xx-line)}
+.xx-gantt .caption{position:sticky;left:0;z-index:2;background:var(--xx-paper);padding:9px 9px 9px 12px;font-size:14px;display:flex;flex-direction:column;overflow:hidden}
+.xx-gantt .caption>*{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.xx-gantt .caption small{font-size:11px}
+.xx-gantt .cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));text-align:center;align-items:center;height:100%;font-size:12px}
+.xx-gantt .band{background:linear-gradient(90deg,var(--xx-line) 1px,transparent 1px) 0 0 / calc(100% / var(--n)) 100%}
+.xx-gantt .muted{color:var(--xx-muted)}.xx-gantt .xx-task{padding:6px 1px;font-size:13px;min-height:35px}
+.xx-gantt .xx-task[aria-pressed=false]{background:var(--xx-soft);color:var(--xx-link);border-color:var(--xx-link)}
+.gantt form{align-items:flex-end}.gantt label{gap:4px;max-width:100%}.gantt label:first-child,.gantt label:nth-child(4){flex:1;min-width:min(170px,100%)}
+.gantt label input[type=number]{width:95px}
+
+.xx-plan .xx-lanes{display:flex;gap:10px;overflow:auto;max-width:100%;padding:5px 5px 12px}
+.xx-plan .xx-lane{background:var(--xx-soft);border:1px solid var(--xx-line);border-radius:var(--xx-small);flex:0 0 150px;padding:12px;min-height:148px}
+.xx-plan .xx-board-card{display:flex;flex-direction:column;gap:4px;width:100%;margin:10px 0 0;align-items:flex-start;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.xx-plan .xx-board-card small{font-variant-numeric:tabular-nums;font-weight:400}
+
+.xx-flow{position:relative;width:100%;max-width:100%;height:408px;background:radial-gradient(circle,var(--xx-line) 1.3px,transparent 1.4px) 0 0/18px 18px;border-radius:var(--xx-radius)}
+.xx-flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.xx-flow .wire{fill:none;stroke:var(--xx-link);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xx-flow .node{position:absolute;width:146px;height:62px;box-shadow:var(--xx-shadow);border:1px solid var(--xx-link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow .sm{overflow-wrap:anywhere}
+
+.xx-flow .node{width:min(146px,26%);text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;padding:6px;line-height:1.3}
+@media(max-width:610px){.xx-flow .node{font-size:12px;padding:3px}.xx-flow .wire{stroke-width:1.5px}}
+
+
+.signature .pad{display:block;touch-action:none;width:100%;height:auto;cursor:crosshair;background-color:white;background-image:radial-gradient(circle,#d6dce3 1px,transparent 1.5px);background-size:18px 18px;border:1px solid var(--xx-line);border-radius:var(--xx-small)}
+.signature input[type=range]{width:130px}
+
+.xx-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px}
+.xx-board .panel{padding:15px}.xx-board h2{font-size:17px}.xx-board .taskcard{padding:14px;border-radius:var(--xx-small);background:var(--xx-paper);border:1px solid var(--xx-line)}
+.xx-board .drag{margin:-6px -6px 10px;padding:6px;background:var(--xx-paper);border-radius:var(--xx-small)}.xx-board h3{overflow-wrap:anywhere;margin-top:9px}
+@media(max-width:690px){.xx-board{grid-template-columns:1fr}.xx-board .taskcard{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}.xx-board .drag{margin:0;padding:0}}
+
+.xx-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.xx-range .calendar{background:var(--xx-paper);padding:18px;border-radius:var(--xx-small)}.xx-range .dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;align-items:center;margin-top:18px}
+.xx-range button{padding:4px 1px;background:transparent;border:1px solid transparent}.xx-range button[aria-current]{border:1px dashed var(--xx-link)}
+.xx-range .inside{background:var(--xx-soft);color:var(--xx-link)}
+@media(max-width:730px){.xx-range{grid-template-columns:1fr}.xx-range .calendar{padding:10px}.xx-range .dates{gap:1px}}
+.range h2{overflow-wrap:anywhere}
+
+.files .droparea{height:180px;border:2px dashed var(--xx-link);color:var(--xx-link);font-weight:600;background:var(--xx-paper)}
+.files .over{background:var(--xx-soft)}.files .fileline{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0}
+.files .thumb{width:60px;height:60px;object-fit:cover;border-radius:var(--xx-small)}.files .meta{display:grid;overflow-wrap:anywhere}
+
+.crop .cropbox{display:grid;place-items:center;padding:14px;border-radius:var(--xx-small);background:var(--xx-soft);min-width:0;grid-template-columns:minmax(0,1fr)}
+.crop .imagecrop{width:min(430px,100%);height:auto;display:block;background:#f8fbff;outline:1px dashed #6a829b}.crop .imagecrop:focus-visible{outline:3px solid var(--xx-ring)}
+
+.xx-sound{width:min(100%,490px);margin:6vh auto;gap:18px;padding:clamp(18px,4vw,34px)}
+.xx-sound output{font:600 clamp(32px,7vw,52px)/1.2 var(--xx-heading);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.xx-sound .xx-power{display:flex;align-items:center;width:64px;min-height:36px;height:36px;border:1px solid var(--xx-muted);border-radius:22px;padding:4px;background:var(--xx-paper)}
+.xx-sound .xx-power:before{content:"";background:var(--xx-muted);border-radius:100%;width:26px;height:26px;box-shadow:0 2px 4px #0002}
+.xx-sound .xx-power[aria-checked=true]{background:var(--xx-accent);border-color:var(--xx-accent)}
+.xx-sound .xx-power[aria-checked=true]:before{transform:translateX(28px);background:var(--xx-on)}
+.xx-sound .xx-meter{display:flex;gap:1%;align-items:center;height:112px}
+.xx-sound .xx-meter i{flex:1;border-radius:10px;background:var(--xx-line)}
+.xx-sound .xx-meter .lit{background:var(--xx-accent)}
+.xx-sound input[type=range]{padding:0;width:100%;min-width:0;accent-color:var(--xx-accent);cursor:pointer}
+.xx-sound input:disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:no-preference){.xx-sound .xx-power:before,.xx-sound .xx-meter i{transition:transform var(--xx-time) var(--xx-ease),background-color var(--xx-time) ease}}
+.xx-demo-top,.xx-demo-top *{box-sizing:border-box}
+.xx-demo-top{background:#fff;color:#152137;border-bottom:1px solid #e5e9f1;font:15px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
+.xx-demo-top div{display:flex;gap:24px;align-items:center;margin:auto;width:min(1120px,92%);min-height:66px}
+.xx-demo-top a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#54627a;align-self:stretch;white-space:nowrap;position:relative}
+.xx-demo-top a:first-child{font-weight:670;color:#14233d;margin-right:auto;font-size:17px}
+.xx-demo-top a[aria-current],.xx-demo-top a:hover{color:#174ee8}
+.xx-demo-top a[aria-current]:before{content:"";position:absolute;bottom:0;height:3px;left:0;right:0;background:currentColor;border-radius:5px 5px 0 0}
+.xx-demo-top svg{width:31px;height:31px;flex-shrink:0}
+.xx-demo-top a:focus-visible{outline:3px solid #1954e9;outline-offset:2px}
+.xx-demo-copy{font:580 14px/1.4 -apple-system,"PingFang SC",sans-serif!important;display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;padding:10px 15px;min-height:42px;white-space:nowrap}
+.xx-demo-copy svg{width:18px;height:18px;flex:none}
+.xx-demo-copy:disabled{opacity:.52;cursor:default}
+.xx-demo-paste{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;text-align:left;margin:10px 0;line-height:1.7;font-size:14px;color:inherit}
+@media(max-width:640px){.xx-demo-top div{min-height:56px;gap:16px}.xx-demo-top a{font-size:14px}.xx-demo-top a:first-child span{display:none}.xx-demo-top svg{width:28px;height:28px}}
+@media(max-width:360px){.xx-demo-top div{gap:11px}.xx-demo-top a{font-size:13px}}
+
+#workspace{margin-top:30px}#workspace .headline{margin-bottom:15px}
+#workspace .identity{flex:1;min-width:min(270px,100%)}
+#workspace .brandmark{display:none}#workspace #hint{margin-top:5px;max-width:620px}
+#workspace .theme{display:flex;gap:6px;align-items:center;margin:0}
+#workspace .theme select{min-width:0}
+#workspace .theme>span{font-size:14px;white-space:nowrap}
+#workspace .xx-demo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#workspace .xx-demo-actions button{border-radius:var(--xx-small)}
+#workspace .xx-demo-paste{padding:13px 16px;background:var(--xx-paper);border-radius:var(--xx-small);border:1px solid var(--xx-line)}
+#views{display:grid;grid-template-columns:repeat(6,1fr);align-items:stretch;gap:8px}
+#views button{font-size:15px;padding:9px 5px;line-height:1.38}
+@media(max-width:930px){#views{grid-template-columns:repeat(4,1fr)}#workspace .headline{align-items:flex-start}#workspace .identity{flex-basis:100%}}
+@media(max-width:620px){#views{grid-template-columns:repeat(3,1fr);gap:5px}#workspace{margin-top:20px}#views button{font-size:14px;min-height:42px}#workspace .theme select{font-size:14px;width:114px}#workspace .xx-demo-actions{width:100%;justify-content:space-between}#workspace .xx-demo-copy{padding-inline:11px}}
+@media(max-width:400px){#views button{font-size:13px}#workspace .theme>span{display:none}#workspace .xx-demo-copy{padding-inline:9px}}
+</style></head><body><nav class="xx-demo-top" aria-label="夏夏设计工坊"><div><a href="../index.html" aria-label="夏夏设计工坊，打开图鉴"><svg viewBox="0 0 42 42" width="40" height="40" fill="none" aria-hidden="true"><g fill="#174ee8"><path id="wing" d="M18 1C23 1 26 5 25 11L22 20C21 24 16 23 13 19L7 10Q5 6 9 4Z"/><use href="#wing" transform="rotate(90 21 21)"/><use href="#wing" transform="rotate(180 21 21)"/><use href="#wing" transform="rotate(270 21 21)"/></g><path d="m21 11 2.1 7.9L31 21l-7.9 2.1L21 31l-2.1-7.9L11 21l7.9-2.1Z" fill="#f9fbff"/></svg><span>夏夏设计工坊</span></a><a href="./renew.html">改造产品</a><a href="./plus.html" aria-current="page">补齐组件</a><a href="../index.html#all">全部图鉴</a></div></nav>
+<main id="workspace">
+<header class="line headline"><div class="line identity"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>补齐交互组件</h1><div class="quiet" id="hint"></div></div></div>
+<div class="xx-demo-actions"><label class="theme"><span>风格</span><select id="looks" aria-label="切换设计风格"></select></label><button id="copyButton" type="button" class="xx-demo-copy primary" aria-live="polite"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span>复制完整指令</span></button></div></header><div class="xx-demo-paste" id="paste" tabindex="0" hidden></div>
+<nav id="views" class="bar" hidden aria-label="选择组件"></nav>
+<div id="stage"></div>
+<footer class="line"><div id="message" role="status" aria-live="polite"></div><span>离线示例 · 数据仅在本页</span></footer>
+</main>
+<script>
+'use strict';
+const settings={"options":{"noPast":false,"noFuture":false,"days":0},"style":"glass","themes":{"glass":{"name":"液态玻璃","tokens":{"page":"#deedfe","base":"#bbd8fd","paper":"#f1f8ff","ink":"#102c56","muted":"#5a6e8b","line":"#d2dbe7","accent":"#1457cf","on":"#ffffff","link":"#1457cf","soft":"#dfebfb","ring":"#1457cf","danger":"#c14339","success":"#147255","surface":"#f1f8ffdc","pattern":"radial-gradient(ellipse at 92% 18%,#cbb1ff80,transparent 58%),radial-gradient(ellipse at 14% 95%,#63cdd960,transparent 49%),linear-gradient(150deg,#a8c7fe64,transparent 57%)","edge":"1px solid #ffffffca","shadow":"inset 0 1px 0 #ffffff55,0 18px 46px -26px #102c5664","press":"none","blur":"saturate(135%) blur(18px)","radius":"20px","small":"11px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"44px","time":"240ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"glass"},"minimal":{"name":"黑白极简","tokens":{"page":"#fcfcfb","base":"#f5f5f3","paper":"#ffffff","ink":"#1c1c1c","muted":"#696969","line":"#dfdfdf","accent":"#161616","on":"#ffffff","link":"#161616","soft":"#ececec","ring":"#161616","danger":"#c14339","success":"#147255","surface":"#ffffff","pattern":"none","edge":"1px solid #dfdfdf","shadow":"none","press":"none","blur":"none","radius":"5px","small":"3px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"42px","time":"140ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"flat"},"brut":{"name":"新粗野主义","tokens":{"page":"#fff4c0","base":"#ffe05f","paper":"#fffef5","ink":"#171314","muted":"#666360","line":"#dfddd6","accent":"#f9538c","on":"#000000","link":"#c74270","soft":"#fff0ed","ring":"#f9538c","danger":"#c14339","success":"#147255","surface":"#fffef5","pattern":"none","edge":"2px solid #171314","shadow":"4px 4px 0 #171314","press":"0 1px 0 #171314","blur":"none","radius":"3px","small":"2px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"16px","height":"46px","time":"100ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"hard"},"analog":{"name":"复古拟物","tokens":{"page":"#bcad98","base":"#675343","paper":"#e9ddc5","ink":"#392d22","muted":"#665c4e","line":"#d0c4ae","accent":"#9c4416","on":"#ffffff","link":"#9c4416","soft":"#e3d1b7","ring":"#9c4416","danger":"#a93b32","success":"#136c51","surface":"#e9ddc5","pattern":"none","edge":"1px solid #d0c4ae","shadow":"inset 0 1px 0 #ffffff, inset 0 -2px 0 #392d2222,0 3px 9px #392d2222","press":"none","blur":"none","radius":"14px","small":"8px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"44px","time":"170ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"machined"},"soft":{"name":"新拟物","tokens":{"page":"#dce4ee","base":"#dce4ee","paper":"#dce4ee","ink":"#374662","muted":"#566071","line":"#c5ceda","accent":"#395bb1","on":"#ffffff","link":"#395bb1","soft":"#cfd9e9","ring":"#395bb1","danger":"#ae3c33","success":"#146f53","surface":"#dce4ee","pattern":"none","edge":"1px solid #ffffff35","shadow":"-6px -6px 14px #ffffffba,8px 8px 18px #55658138","press":"inset 3px 3px 7px #63738e55,inset -3px -3px 8px #ffffff99","blur":"none","radius":"20px","small":"11px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"10px","size":"15px","height":"46px","time":"190ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"soft"},"jelly":{"name":"果冻软糖","tokens":{"page":"#fff2ee","base":"#ffe8e2","paper":"#fff8f4","ink":"#592625","muted":"#866563","line":"#e8dbd7","accent":"#c33e38","on":"#ffffff","link":"#c33e38","soft":"#fae9e5","ring":"#c33e38","danger":"#c14339","success":"#147255","surface":"#fff8f4","pattern":"none","edge":"1px solid #e8dbd7","shadow":"inset 0 -5px 0 #59262514,inset 0 3px 1px #ffffffc9,0 9px 16px -8px #59262540","press":"none","blur":"none","radius":"26px","small":"14px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"10px","size":"16px","height":"48px","time":"320ms","ease":"cubic-bezier(.24,1.45,.36,1)","mode":"light"},"material":"candy"},"swiss":{"name":"瑞士网格","tokens":{"page":"#f5f4ee","base":"#efeee7","paper":"#f8f7f2","ink":"#161716","muted":"#636361","line":"#d8d8d3","accent":"#ce2d16","on":"#ffffff","link":"#ce2d16","soft":"#f5e7e0","ring":"#ce2d16","danger":"#c14339","success":"#147255","surface":"#f8f7f2","pattern":"none","edge":"1px solid #757572","shadow":"none","press":"none","blur":"none","radius":"0px","small":"0px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"40px","time":"140ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"rule"},"bauhaus":{"name":"包豪斯构成","tokens":{"page":"#fbf2de","base":"#f3e8ca","paper":"#fff7e8","ink":"#231e19","muted":"#6e685f","line":"#e0d9cb","accent":"#145195","on":"#ffffff","link":"#145195","soft":"#eceae1","ring":"#145195","danger":"#c14339","success":"#147255","surface":"#fff7e8","pattern":"none","edge":"1px solid #e0d9cb","shadow":"4px 4px 0 #c5bca3","press":"0 1px 0 #231e19","blur":"none","radius":"2px","small":"1px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"16px","height":"44px","time":"180ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"print"},"ink":{"name":"留白水墨","tokens":{"page":"#f3f2e8","base":"#e9e8dc","paper":"#f8f7ee","ink":"#262d2c","muted":"#686c68","line":"#dbdbd3","accent":"#9f3026","on":"#ffffff","link":"#9f3026","soft":"#f1e7de","ring":"#9f3026","danger":"#c14339","success":"#147255","surface":"#f8f7ee","pattern":"none","edge":"1px solid #dbdbd3","shadow":"none","press":"none","blur":"none","radius":"6px","small":"3px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif","unit":"10px","size":"16px","height":"46px","time":"300ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"ink"},"pixel":{"name":"像素街机","tokens":{"page":"#252950","base":"#212447","paper":"#2e3363","ink":"#fff4d7","muted":"#b8b2b0","line":"#545678","accent":"#ffc955","on":"#000000","link":"#ffc955","soft":"#494661","ring":"#ffc955","danger":"#da8e88","success":"#78ae9d","surface":"#2e3363","pattern":"none","edge":"2px solid #fff4d7","shadow":"4px 4px 0 #fff4d7","press":"0 1px 0 #fff4d7","blur":"none","radius":"0px","small":"0px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"44px","time":"100ms","ease":"steps(3,end)","mode":"dark"},"material":"hard"},"metal":{"name":"精密金属","tokens":{"page":"#ccd0d5","base":"#a4acb6","paper":"#e1e4e6","ink":"#252c37","muted":"#5b6067","line":"#c7cacd","accent":"#315c89","on":"#ffffff","link":"#315c89","soft":"#d3d9df","ring":"#315c89","danger":"#ae3c33","success":"#147255","surface":"#e1e4e6","pattern":"none","edge":"1px solid #c7cacd","shadow":"inset 0 1px 0 #ffffff, inset 0 -2px 0 #252c3722,0 3px 9px #252c3722","press":"none","blur":"none","radius":"12px","small":"7px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"6px","size":"14px","height":"40px","time":"160ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"machined"},"print":{"name":"双色孔版","tokens":{"page":"#fbebd3","base":"#f3e1c7","paper":"#fff0d9","ink":"#213662","muted":"#61697c","line":"#e0d6c8","accent":"#1b4298","on":"#ffffff","link":"#1b4298","soft":"#ede2d4","ring":"#1b4298","danger":"#bc4138","success":"#147255","surface":"#fff0d9","pattern":"none","edge":"1px solid #e0d6c8","shadow":"4px 4px 0 #c5bbb1","press":"0 1px 0 #213662","blur":"none","radius":"2px","small":"1px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"16px","height":"44px","time":"170ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"print"},"terminal":{"name":"磷光终端","tokens":{"page":"#071b13","base":"#061710","paper":"#0a2219","ink":"#b1f4c0","muted":"#78ad87","line":"#284837","accent":"#59ef94","on":"#000000","link":"#59ef94","soft":"#143d29","ring":"#59ef94","danger":"#cd6961","success":"#4f9580","surface":"#0a2219","pattern":"none","edge":"1px solid #6b9c7a","shadow":"none","press":"none","blur":"none","radius":"1px","small":"1px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"6px","size":"14px","height":"40px","time":"80ms","ease":"steps(3,end)","mode":"dark"},"material":"line"},"paper":{"name":"手工剪纸","tokens":{"page":"#fce0ca","base":"#f7b891","paper":"#fff6e8","ink":"#542d30","muted":"#806664","line":"#e7dace","accent":"#a23d29","on":"#ffffff","link":"#a23d29","soft":"#f8e7d9","ring":"#a23d29","danger":"#c14339","success":"#147255","surface":"#fff6e8","pattern":"none","edge":"1px solid #e7dace","shadow":"4px 4px 0 #d3997c","press":"0 1px 0 #542d30","blur":"none","radius":"14px","small":"8px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"16px","height":"44px","time":"200ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"cut"},"aurora":{"name":"极光弥散","tokens":{"page":"#141833","base":"#10132d","paper":"#1b2340","ink":"#f1faff","muted":"#a8b1be","line":"#424a62","accent":"#7df1dc","on":"#000000","link":"#7df1dc","soft":"#283e54","ring":"#7df1dc","danger":"#d0726a","success":"#559984","surface":"#1b2340ed","pattern":"radial-gradient(ellipse at 5% 0%,#7df1dc22,transparent 46%),radial-gradient(ellipse at 96% 14%,#10132db3,transparent 53%)","edge":"1px solid #ffffff38","shadow":"inset 0 1px 0 #ffffff55,0 18px 46px -26px #000000b0","press":"none","blur":"saturate(135%) blur(18px)","radius":"22px","small":"12px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"44px","time":"280ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"glass"},"news":{"name":"报刊社论","tokens":{"page":"#efece2","base":"#e1ded2","paper":"#f6f3ea","ink":"#27221c","muted":"#6d6962","line":"#d9d6cd","accent":"#853729","on":"#ffffff","link":"#853729","soft":"#ede4db","ring":"#853729","danger":"#bc4138","success":"#147255","surface":"#f6f3ea","pattern":"none","edge":"3px double #6f6b64","shadow":"none","press":"none","blur":"none","radius":"0px","small":"0px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif","unit":"8px","size":"16px","height":"40px","time":"150ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"double"},"memphis":{"name":"孟菲斯","tokens":{"page":"#fcebed","base":"#f6cde2","paper":"#fffbf3","ink":"#262149","muted":"#706b83","line":"#e1dcdb","accent":"#5739c7","on":"#ffffff","link":"#5739c7","soft":"#f2ebef","ring":"#5739c7","danger":"#c14339","success":"#147255","surface":"#fffbf3","pattern":"none","edge":"2px solid #262149","shadow":"4px 4px 0 #262149","press":"0 1px 0 #262149","blur":"none","radius":"18px","small":"10px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"16px","height":"46px","time":"240ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"hard"},"clay":{"name":"黏土浮雕","tokens":{"page":"#e6dcfd","base":"#c3b3fa","paper":"#f9f2ff","ink":"#412753","muted":"#766482","line":"#dfd6e7","accent":"#773dc1","on":"#ffffff","link":"#773dc1","soft":"#efe4fa","ring":"#773dc1","danger":"#c14339","success":"#147255","surface":"#f9f2ff","pattern":"none","edge":"1px solid #dfd6e7","shadow":"inset 0 -5px 0 #41275314,inset 0 3px 1px #ffffffc9,0 9px 16px -8px #41275340","press":"none","blur":"none","radius":"25px","small":"14px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"10px","size":"16px","height":"48px","time":"300ms","ease":"cubic-bezier(.24,1.45,.36,1)","mode":"light"},"material":"candy"},"blueprint":{"name":"工程蓝图","tokens":{"page":"#184082","base":"#193d7e","paper":"#17458c","ink":"#eaf5ff","muted":"#a9bedb","line":"#3d65a1","accent":"#bce8ff","on":"#000000","link":"#bce8ff","soft":"#2c5a9b","ring":"#bce8ff","danger":"#e3aaa6","success":"#95c0b2","surface":"#17458c","pattern":"linear-gradient(#bce8ff0d 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#bce8ff0d 1px,transparent 1px) 0 0/24px 24px","edge":"1px solid #bce8ff55","shadow":"none","press":"none","blur":"none","radius":"4px","small":"2px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"6px","size":"14px","height":"40px","time":"140ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"grid"},"eink":{"name":"电子墨水","tokens":{"page":"#e8e8e2","base":"#dfdfd8","paper":"#edede7","ink":"#18191a","muted":"#606160","line":"#cfcfca","accent":"#202223","on":"#ffffff","link":"#202223","soft":"#ddddd7","ring":"#202223","danger":"#b74036","success":"#147255","surface":"#edede7","pattern":"none","edge":"1px solid #717270","shadow":"none","press":"none","blur":"none","radius":"5px","small":"3px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"16px","height":"44px","time":"100ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"line"},"y2k":{"name":"千禧镭射","tokens":{"page":"#e3def9","base":"#c4beed","paper":"#f4f0ff","ink":"#402457","muted":"#746185","line":"#dbd3e7","accent":"#6d20be","on":"#ffffff","link":"#6d20be","soft":"#e9dffa","ring":"#6d20be","danger":"#bc4138","success":"#147255","surface":"#f4f0ffdc","pattern":"radial-gradient(ellipse at 5% 0%,#6d20be22,transparent 46%),radial-gradient(ellipse at 96% 14%,#c4beedb3,transparent 53%)","edge":"1px solid #ffffffca","shadow":"inset 0 1px 0 #ffffff55,0 18px 46px -26px #40245764","press":"none","blur":"saturate(135%) blur(18px)","radius":"24px","small":"13px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"46px","time":"250ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"glass"},"deco":{"name":"装饰艺术","tokens":{"page":"#172b2f","base":"#16282b","paper":"#183236","ink":"#f8e9c3","muted":"#acab93","line":"#40534f","accent":"#efcb85","on":"#000000","link":"#efcb85","soft":"#344640","ring":"#efcb85","danger":"#d58079","success":"#66a390","surface":"#183236","pattern":"none","edge":"3px double #aaa992","shadow":"none","press":"none","blur":"none","radius":"3px","small":"2px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif","unit":"10px","size":"16px","height":"44px","time":"230ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"double"},"cork":{"name":"软木手账","tokens":{"page":"#ead3a4","base":"#c49360","paper":"#fff6c9","ink":"#4d3219","muted":"#79664a","line":"#e6dbb0","accent":"#864122","on":"#ffffff","link":"#864122","soft":"#f5e8bc","ring":"#864122","danger":"#c14339","success":"#147255","surface":"#fff6c9","pattern":"none","edge":"1px solid #e6dbb0","shadow":"4px 4px 0 #aa7e50","press":"0 1px 0 #4d3219","blur":"none","radius":"9px","small":"5px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif","unit":"8px","size":"16px","height":"44px","time":"170ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"cut"},"neon":{"name":"霓虹灯管","tokens":{"page":"#1a1029","base":"#170e27","paper":"#20152e","ink":"#fceaff","muted":"#b1a2b8","line":"#483b54","accent":"#ff91dc","on":"#000000","link":"#ff91dc","soft":"#3d2545","ring":"#ff91dc","danger":"#cd6961","success":"#49927b","surface":"#20152e","pattern":"none","edge":"1px solid #483b54","shadow":"inset 0 0 0 1px #ff91dc36,0 0 22px #ff91dc16","press":"none","blur":"none","radius":"16px","small":"9px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"44px","time":"200ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"light"},"ocean":{"name":"深海声呐","tokens":{"page":"#052d35","base":"#042730","paper":"#073941","ink":"#e1ffff","muted":"#97bcbe","line":"#2e5d63","accent":"#51ecd8","on":"#000000","link":"#51ecd8","soft":"#115055","ring":"#51ecd8","danger":"#d88a83","success":"#72aa99","surface":"#073941ed","pattern":"radial-gradient(ellipse at 5% 0%,#51ecd822,transparent 46%),radial-gradient(ellipse at 96% 14%,#042730b3,transparent 53%)","edge":"1px solid #ffffff38","shadow":"inset 0 1px 0 #ffffff55,0 18px 46px -26px #000000b0","press":"none","blur":"saturate(135%) blur(18px)","radius":"18px","small":"10px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"44px","time":"260ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"glass"},"linen":{"name":"亚麻刺绣","tokens":{"page":"#e6e7d4","base":"#c4ccac","paper":"#f8f5e9","ink":"#2c3f31","muted":"#636d62","line":"#dbdccf","accent":"#356e4f","on":"#ffffff","link":"#356e4f","soft":"#e8eadd","ring":"#356e4f","danger":"#c14339","success":"#147255","surface":"#f8f5e9","pattern":"none","edge":"1px dashed #929a8d","shadow":"0 10px 30px -16px #2c3f3135","press":"none","blur":"none","radius":"12px","small":"7px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif","unit":"10px","size":"16px","height":"44px","time":"240ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"thread"},"hud":{"name":"赛车仪表","tokens":{"page":"#181b1f","base":"#14161a","paper":"#22252b","ink":"#f7f7ed","muted":"#afb0ab","line":"#484b4e","accent":"#ddff31","on":"#000000","link":"#ddff31","soft":"#3a412c","ring":"#ddff31","danger":"#d0726a","success":"#5a9c88","surface":"#22252b","pattern":"none","edge":"1px solid #9e9f9c","shadow":"none","press":"none","blur":"none","radius":"4px","small":"2px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"6px","size":"14px","height":"40px","time":"100ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"line"},"pop":{"name":"波普漫画","tokens":{"page":"#cae7e2","base":"#67c8f7","paper":"#fff8d7","ink":"#251933","muted":"#6f656b","line":"#e0d9c0","accent":"#c12a4f","on":"#ffffff","link":"#c12a4f","soft":"#fae8cc","ring":"#c12a4f","danger":"#c14339","success":"#147255","surface":"#fff8d7","pattern":"none","edge":"2px solid #251933","shadow":"4px 4px 0 #251933","press":"0 1px 0 #251933","blur":"none","radius":"20px","small":"11px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"16px","height":"48px","time":"190ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"hard"},"wood":{"name":"木刻年轮","tokens":{"page":"#f6dcb5","base":"#e5bc86","paper":"#ffedce","ink":"#4a2b19","muted":"#7a624e","line":"#e6d2b5","accent":"#824426","on":"#ffffff","link":"#824426","soft":"#f5dfc1","ring":"#824426","danger":"#bc4138","success":"#147255","surface":"#ffedce","pattern":"none","edge":"1px solid #e6d2b5","shadow":"none","press":"none","blur":"none","radius":"10px","small":"6px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif","unit":"8px","size":"16px","height":"44px","time":"190ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"ink"},"orbit":{"name":"宇宙轨道","tokens":{"page":"#0d1328","base":"#090f22","paper":"#141d34","ink":"#f0f3ff","muted":"#a5aaba","line":"#3c4459","accent":"#aabfff","on":"#000000","link":"#aabfff","soft":"#28324e","ring":"#aabfff","danger":"#cd6961","success":"#4f9580","surface":"#141d34ed","pattern":"radial-gradient(ellipse at 5% 0%,#aabfff22,transparent 46%),radial-gradient(ellipse at 96% 14%,#090f22b3,transparent 53%)","edge":"1px solid #ffffff38","shadow":"inset 0 1px 0 #ffffff55,0 18px 46px -26px #000000b0","press":"none","blur":"saturate(135%) blur(18px)","radius":"24px","small":"13px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"10px","size":"15px","height":"44px","time":"310ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"glass"},"ticket":{"name":"票据档案","tokens":{"page":"#fbe7b9","base":"#f4c054","paper":"#fffcef","ink":"#372919","muted":"#786e60","line":"#e3ded1","accent":"#ae3c24","on":"#ffffff","link":"#ae3c24","soft":"#f9eddf","ring":"#ae3c24","danger":"#c14339","success":"#147255","surface":"#fffcef","pattern":"none","edge":"1px dashed #9b9284","shadow":"0 10px 30px -16px #37291935","press":"none","blur":"none","radius":"10px","small":"6px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"6px","size":"15px","height":"40px","time":"150ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"thread"},"minimaljp":{"name":"侘寂庭院","tokens":{"page":"#eae6db","base":"#d8d2c4","paper":"#f3f0e8","ink":"#423c33","muted":"#6b6760","line":"#dad7cf","accent":"#655d39","on":"#ffffff","link":"#655d39","soft":"#e8e4da","ring":"#655d39","danger":"#bc4138","success":"#147255","surface":"#f3f0e8","pattern":"none","edge":"1px solid #dad7cf","shadow":"none","press":"none","blur":"none","radius":"9px","small":"5px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif","unit":"12px","size":"16px","height":"46px","time":"320ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"ink"},"cyber":{"name":"赛博切角","tokens":{"page":"#16162b","base":"#121225","paper":"#202039","ink":"#eceeff","muted":"#a7a8bc","line":"#45455d","accent":"#7bf5ff","on":"#000000","link":"#7bf5ff","soft":"#2c3c53","ring":"#7bf5ff","danger":"#d0726a","success":"#559984","surface":"#202039","pattern":"none","edge":"1px solid #45455d","shadow":"inset 0 0 0 1px #7bf5ff36,0 0 22px #7bf5ff16","press":"none","blur":"none","radius":"2px","small":"1px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"6px","size":"14px","height":"40px","time":"120ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"light"},"pastel":{"name":"粉彩粉笔","tokens":{"page":"#f0f1f5","base":"#d5dfec","paper":"#fffafa","ink":"#48374c","muted":"#756a76","line":"#e5dfe2","accent":"#98436c","on":"#ffffff","link":"#98436c","soft":"#f7ebef","ring":"#98436c","danger":"#c14339","success":"#147255","surface":"#fffafa","pattern":"none","edge":"1px solid #e5dfe2","shadow":"4px 4px 0 #b6bac9","press":"0 1px 0 #48374c","blur":"none","radius":"20px","small":"11px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"10px","size":"16px","height":"46px","time":"240ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"cut"},"synth":{"name":"合成波","tokens":{"page":"#22163d","base":"#20143a","paper":"#251944","ink":"#ffefff","muted":"#b5a6bf","line":"#4c4066","accent":"#ffabac","on":"#000000","link":"#ffabac","soft":"#412c52","ring":"#ffabac","danger":"#cf6d66","success":"#559984","surface":"#251944","pattern":"none","edge":"1px solid #4c4066","shadow":"inset 0 0 0 1px #ffabac36,0 0 22px #ffabac16","press":"none","blur":"none","radius":"14px","small":"8px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"42px","time":"210ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"light"},"bento":{"name":"分格便当","tokens":{"page":"#f7f8fa","base":"#e7ebf1","paper":"#ffffff","ink":"#17243b","muted":"#666e7e","line":"#dfe0e4","accent":"#354fbe","on":"#ffffff","link":"#354fbe","soft":"#eff1fa","ring":"#354fbe","danger":"#c14339","success":"#147255","surface":"#ffffff","pattern":"none","edge":"1px solid #dfe0e4","shadow":"0 10px 30px -16px #17243b35","press":"none","blur":"none","radius":"18px","small":"10px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"42px","time":"170ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"tile"},"circuit":{"name":"透明电路","tokens":{"page":"#15453c","base":"#133e37","paper":"#195348","ink":"#e5fff4","muted":"#a5c8bd","line":"#3e7267","accent":"#d1f287","on":"#000000","link":"#d1f287","soft":"#316850","ring":"#d1f287","danger":"#e5afab","success":"#a1c7bb","surface":"#195348","pattern":"linear-gradient(#d1f2870d 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#d1f2870d 1px,transparent 1px) 0 0/24px 24px","edge":"1px solid #d1f28755","shadow":"none","press":"none","blur":"none","radius":"6px","small":"3px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"ui-monospace,\"SFMono-Regular\",Consolas,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"6px","size":"14px","height":"40px","time":"120ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"grid"},"botanic":{"name":"植物图谱","tokens":{"page":"#eef3e2","base":"#dce7cf","paper":"#f8f9ec","ink":"#213d2a","muted":"#5f7061","line":"#dadfd1","accent":"#32633e","on":"#ffffff","link":"#32633e","soft":"#e8edde","ring":"#32633e","danger":"#c14339","success":"#147255","surface":"#f8f9ec","pattern":"none","edge":"1px solid #dadfd1","shadow":"none","press":"none","blur":"none","radius":"15px","small":"8px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"Georgia,\"Songti SC\",\"Noto Serif CJK SC\",serif","unit":"10px","size":"16px","height":"46px","time":"240ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"ink"},"film":{"name":"电影胶片","tokens":{"page":"#292725","base":"#252322","paper":"#312f2b","ink":"#fff3d9","muted":"#b9b09e","line":"#56524a","accent":"#f9bb72","on":"#000000","link":"#f9bb72","soft":"#4b4134","ring":"#f9bb72","danger":"#d7857e","success":"#6ca795","surface":"#312f2b","pattern":"none","edge":"1px dashed #989182","shadow":"0 10px 30px -16px #fff3d935","press":"none","blur":"none","radius":"6px","small":"3px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"44px","time":"200ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"dark"},"material":"thread"},"fold":{"name":"折纸几何","tokens":{"page":"#dcf1f3","base":"#b2d8dc","paper":"#f2ffff","ink":"#1d3c4d","muted":"#5b717c","line":"#d4e4e6","accent":"#226785","on":"#ffffff","link":"#226785","soft":"#e1f3f5","ring":"#226785","danger":"#c14339","success":"#147255","surface":"#f2ffff","pattern":"none","edge":"1px solid #d4e4e6","shadow":"4px 4px 0 #91b6bd","press":"0 1px 0 #1d3c4d","blur":"none","radius":"4px","small":"2px","type":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","heading":"-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif","unit":"8px","size":"15px","height":"44px","time":"180ms","ease":"cubic-bezier(.2,.86,.24,1)","mode":"light"},"material":"cut"}},"parts":[{"name":"排班日历","tip":"选择成员，创建或跨日移动班次，同一人时间重叠时阻止并提示","key":"roster"},{"name":"订单工作台","tip":"订单筛选、首列固定、行内编辑、导出与批量退款确认演示","key":"orders"},{"name":"甘特图","tip":"移动起始日、调整工期、校验依赖并顺延后序任务","key":"gantt"},{"name":"流程编排器","tip":"新增、移动和连接节点，阻止循环并撤销操作","key":"flow"},{"name":"树形数据表","tip":"展开层级、筛选、批改库存和只读项保护","key":"tree"},{"name":"电子签名板","tip":"压感书写、撤销与透明 PNG 下载","key":"signature"},{"name":"任务看板","tip":"新增、筛选、跨列拖动、键盘移转与撤销","key":"board"},{"name":"日期范围","tip":"双月切换、起止选择、快捷范围与清空","key":"range"},{"name":"文件选择与预览","tip":"本地拖放、多选、检查格式、预览和移除，不联网传输","key":"files"},{"name":"图片裁切","tip":"本地选择图片，移动缩放并导出裁切结果","key":"crop"},{"name":"开关与滑杆联动","tip":"开关控制滑杆是否可用，关闭时保留上次位置","key":"control"}]}, renderers=[function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+// 以本地日历日期和墙上时间排班，不用毫秒跨越夏令时计算时长。
+const people=['乔一','陈夏','林禾','周晴'];
+const days=['周一','周二','周三','周四','周五','周六','周日'];
+const stamp=(t)=>Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000;
+const today=stamp(new Date()),monday=today-(new Date().getDay()+6)%7;
+const iso=d=>new Date(d*86400000).toISOString().slice(0,10);
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const clock=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+const end=a=>a.day*1440+a.b+(a.b<a.a?1440:0),start=a=>a.day*1440+a.a;
+let uid=30,week=monday,chosen=1,shifts=[
+ [0,0,9,13],[1,0,14,18],[0,1,9,16],[2,1,10,18],[2,2,22,6],[3,2,12,17],
+ [1,3,12,18],[3,4,9,18],[0,5,10,15],[1,6,9,13],[2,4,11,16],[3,0,19,23]
+].map(([person,d,a,b],i)=>({id:i+1,person,day:monday+d,a:a*60,b:b*60}));
+const stack=undoable(()=>[shifts,week,chosen],s=>{[shifts,week,chosen]=s;paint();load()});
+const panel=row(root,'panel column'),top=row(panel,'line'),head=el('h2','',null,top),nav=row(top);
+button(nav,'‹',()=>moveWeek(-7),'sm','上一周');button(nav,'本周',()=>moveWeek(monday-week),'sm');button(nav,'›',()=>moveWeek(7),'sm','下一周');
+button(nav,'新增班次',()=>{chosen=null;load();paint();person.focus()},'primary');
+const holder=row(panel,'wide');holder.tabIndex=0;holder.setAttribute('aria-label','可左右滚动的周排班');
+const grid=row(holder,'xx-shifts');
+const meta=row(panel,'line');const info=el('span','quiet','',meta);
+el('span','quiet','点班次可编辑，也可拖到其他日期或成员。',meta);
+const editor=row(root,'panel column'),caption=row(editor,'line'),editing=el('h2','',null,caption);
+button(caption,'撤销',()=>stack.undo(),'sm');
+const form=el('form','bar',null,editor);
+function control(label){const box=el('label','column',null,form);el('span','label',label,box);return box}
+const person=sel(control('成员'),'成员',people.map((n,i)=>[i,n])),date=field(control('日期'),'日期','date'),
+a=field(control('开始'),'开始','time'),b=field(control('结束'),'结束','time');
+for(const i of [date,a,b])i.required=true;
+const save=el('button','primary','保存班次',form);save.type='submit';
+const remove=button(form,'删除',()=>{if(!chosen)return;stack.push();shifts=shifts.filter(x=>x.id!==chosen);chosen=null;load();paint();announce('已删除，可撤销。')},'danger');
+el('div','quiet','结束早于开始表示次日下班。冲突检查同时覆盖前一天和后一天。',editor);
+function load(){
+ const s=shifts.find(x=>x.id===chosen);person.value=String(s?.person??0);date.value=iso(s?.day??week);
+ a.value=fmt(s?.a??540);b.value=fmt(s?.b??1020);editing.textContent=s?'编辑班次':'新增班次';remove.disabled=!s
+}
+function moveWeek(n){week+=n;chosen=null;load();paint()}
+function update(s){
+ if(!Number.isInteger(s.day)||s.day<0-719162||s.day>2932896||!Number.isFinite(s.a+s.b)||s.a===s.b)return announce('请设置不同的上下班时间。',true);
+ const hit=shifts.find(x=>x.person===s.person&&s.id!==x.id&&start(x)<end(s)&&end(x)>start(s));
+ if(hit)return announce(people[s.person]+' 有排班冲突，原班次未动。请避开 '+iso(hit.day)+' '+fmt(hit.a)+' – '+fmt(hit.b)+'。',true);
+ stack.push();
+ if(s.id==null){s.id=uid++;shifts.push(s)}else shifts=shifts.map(x=>x.id===s.id?s:x);
+ chosen=s.id;week=s.day-((s.day-monday)%7+7)%7;paint();load();announce('已保存 '+people[s.person]+' 的班次。')
+}
+form.onsubmit=e=>{e.preventDefault();update({id:chosen,person:+person.value,day:Date.parse(date.value+'T00:00:00Z')/86400000,a:clock(a.value),b:clock(b.value)})};
+function paint(){
+ head.textContent=iso(week).slice(5).replace('-',' / ')+' — '+iso(week+6).slice(5).replace('-',' / ');
+ grid.replaceChildren();el('div','who','成员',grid);
+ for(let d=0;d<7;d++)el('div','day'+(today===week+d?' today':''),days[d]+' '+iso(week+d).slice(-2),grid);
+ let mins=0;
+ people.forEach((name,p)=>{
+  const who=el('div','who',name,grid);
+  for(let d=week;d<week+7;d++){
+   const cell=row(grid,'slot');cell.dataset.person=p;cell.dataset.day=d;
+   const slots=shifts.filter(x=>x.person===p&&x.day<=d&&end(x)>d*1440).sort((x,y)=>start(x)-start(y));
+   for(const x of slots){
+    const cross=x.a>x.b,tail=x.day<d;
+    const range=tail?'续至 '+fmt(x.b):fmt(x.a)+' – '+(cross?'次日':'')+fmt(x.b);
+    const tile=button(cell,range,()=>{chosen=x.id;load();paint();grid.querySelector('[data-id="'+x.id+'"]')?.focus({preventScroll:true})},'shift drag '+(tail?'tail':''),name+' '+iso(d)+' '+range);
+    tile.setAttribute('aria-pressed',String(chosen===x.id));tile.dataset.id=x.id;
+    drawDrag(tile,(_,__,over)=>{const dst=over?.closest('.slot');if(!dst||!grid.contains(dst))return;update({...x,day:Number(dst.dataset.day)-(tail?1:0),person:Number(dst.dataset.person)})});
+    mins+=Math.min((d+1)*1440,end(x))-Math.max(d*1440,start(x))
+   }
+   if(!slots.length||slots.every(s=>s.day<d))button(cell,'＋',()=>{chosen=null;load();date.value=iso(d);person.value=String(p);paint();a.focus()},'ghost add',name+' '+iso(d)+' 新增班次')
+  }
+ });
+ info.textContent=people.length+' 位成员 · 本周 '+Number((mins/60).toFixed(2))+' 小时';
+}
+load();paint();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+let data=[['S-1086','橡木书立',12900,'已付款','周五发货'],['S-1085','月光壁灯',32650,'已付款',''],['S-1084','玻璃花器',6900,'待付款',''],['S-1083','帆布收纳篮',8800,'已退款','原路退回'],['S-1082','植物挂画',12990,'已付款',''],['S-1081','棉麻地垫',17900,'已付款','自提']].map(([id,sku,cents,state,memo])=>({id,sku,cents,state,memo}));
+const checked=new Set();
+const money=v=>'¥'+(v/100).toFixed(2);
+let up=0,editing=null;
+const metrics=row(root,'metrics'),totals=['当前结果','已选择','待确认退款'].map(n=>{const t=row(metrics,'tile');el('div','label',n,t);return el('div','value',null,t)});
+const panel=row(root,'panel column'),tools=row(panel,'line'),left=row(tools),find=field(left,'商品或订单号','search'),state=sel(left,'付款状态',['全部状态','已付款','待付款','已退款']);
+const controls=row(tools);
+button(controls,'导出 CSV',exportCsv);
+const refund=button(controls,'批量退款（演示）',()=>{if(!checked.size)return;detail.textContent='仅在本页模拟退款，已选 '+checked.size+' 笔，金额 '+money(sum())+'。不会向任何支付平台发起请求。';modal.showModal()},'primary');
+const wrap=row(panel,'wide');wrap.tabIndex=0;wrap.setAttribute('aria-label','订单表，可横向滚动');const table=el('table','',null,wrap),thead=el('thead','',null,table),theadrow=el('tr','',null,thead);
+const th=el('th','pin','',theadrow),all=field(th,'全选当前可退款订单','checkbox');th.append(' 订单号');
+el('th','','商品',theadrow);const sorting=button(el('th','','',theadrow),'金额 ↕',()=>{up=up===1?-1:1;paint()},'ghost sm');
+for(const n of ['状态','备注','操作'])el('th','',n,theadrow);
+const body=el('tbody','',null,table);el('div','quiet','金额按分计算。筛选时清空选择，仅已付款可操作。可在表格内横向滚动。',panel);
+const modal=el('dialog','',null,root);modal.setAttribute('aria-label','本地退款确认');el('h2','','确认本地演示',modal);const detail=el('p','',null,modal),foot=row(modal);
+button(foot,'取消',()=>modal.close());button(foot,'确认模拟退款',()=>{
+ const amount=sum(),count=checked.size;
+ if(!count||data.some(x=>checked.has(x.id)&&x.state!=='已付款')){modal.close();return announce('订单状态已变更，请重新选择。',true)}
+ data.forEach(x=>{if(checked.has(x.id))x.state='已退款'});checked.clear();modal.close();paint();announce('本地演示已完成，'+count+' 笔，共 '+money(amount)+'，没有实际扣款。')
+},'primary');
+function query(){return data.filter(x=>(x.id+x.sku).toLowerCase().includes(find.value.trim().toLowerCase())&&(state.value==='全部状态'||x.state===state.value)).sort((x,y)=>(x.cents-y.cents)*up)}
+function sum(){return data.reduce((s,x)=>s+(checked.has(x.id)?x.cents:0),0)}
+function filtered(){checked.clear();editing=null;paint()}
+find.oninput=filtered;state.onchange=filtered;
+all.onchange=()=>{checked.clear();if(all.checked)query().filter(x=>x.state==='已付款').forEach(x=>checked.add(x.id));paint()};
+function paint(){
+ body.replaceChildren();const list=query(),n=list.filter(x=>x.state==='已付款').length;
+ totals[0].textContent=list.length+' 笔';totals[1].textContent=checked.size+' 笔';totals[2].textContent=money(sum());
+ sorting.textContent='金额 '+(up===1?'↑':up===-1?'↓':'↕');all.disabled=!n;all.checked=!!n&&n===checked.size;all.indeterminate=checked.size>0&&n>checked.size;refund.disabled=!checked.size;
+ for(const item of list){
+  const tr=el('tr','',null,body);tr.setAttribute('aria-selected',String(checked.has(item.id)));
+  const num=el('td','pin',null,tr);const tick=field(num,'选择 '+item.id,'checkbox');num.append(' '+item.id);tick.disabled=item.state!=='已付款';tick.checked=checked.has(item.id);
+  tick.onchange=()=>{tick.checked?checked.add(item.id):checked.delete(item.id);paint();body.querySelector('[aria-label="选择 '+item.id+'"]').focus({preventScroll:true})};
+  el('td','',item.sku,tr);el('td','',money(item.cents),tr);el('span',item.state==='已付款'?'tag success':'tag',item.state,el('td','',null,tr));
+  const note=el('td','',null,tr),op=el('td','',null,tr);
+  if(editing===item.id){
+    const i=field(note,'订单备注','text',item.memo);i.maxLength=42;i.style.width='155px';
+    const save=()=>{item.memo=i.value.trim();editing=null;paint();announce('备注已在本页更新。')};
+    button(op,'保存',save,'primary');button(op,'取消',()=>{editing=null;paint()},'ghost');
+    i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)save();else if(e.key==='Escape'){editing=null;paint()}};
+    i.focus()
+  }else{note.textContent=item.memo||'—';button(op,'编辑备注',()=>{editing=item.id;paint()},'sm')}
+ }
+ if(!list.length){const cell=el('td','empty','没有匹配订单',el('tr','',null,body));cell.colSpan=6}
+}
+function exportCsv(){
+ const rows=[['订单号','商品','金额','状态','备注'],...query().map(x=>[x.id,x.sku,(x.cents/100).toFixed(2),x.state,x.memo])];
+ const quote=t=>'"'+(/^[\s]*[=+\-@\t\r]/.test(t)?"'":'')+String(t).replaceAll('"','""')+'"';
+ const text=rows.map(row=>row.map(quote).join(',')).join('\r\n');
+ download(new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'}),'本地订单.csv');announce('已导出当前筛选的 '+(rows.length-1)+' 笔订单。')
+}
+paint();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+let tasks=[['资料整理',0,3,-1],['结构设计',3,3,0],['视觉规范',3,5,0],['界面实现',8,4,2],['可用性测试',12,3,3],['交付',15,1,4]].map(([name,day,len,pre],id)=>({id,name,day,len,pre}));
+let current=2;
+const initial=new Date();initial.setHours(12,0,0,0);initial.setDate(initial.getDate()-(initial.getDay()+6)%7);
+const when=d=>{const a=new Date(initial);a.setDate(initial.getDate()+d);return (a.getMonth()+1)+'/'+a.getDate()};
+const undo=undoable(()=>[tasks,current],a=>{[tasks,current]=a;paint()});
+const p=row(root,'panel column'),top=row(p,'line'),title=el('h2','',null,top),bar=row(top);
+button(bar,'撤销',()=>undo.undo(),'sm');
+button(bar,'新任务',()=>{if(tasks.length>=80)return announce('最多 80 项任务。',true);undo.push();current=tasks.length;tasks.push({id:current,name:'新任务 '+(current+1),day:0,len:1,pre:-1});paint();name.focus();name.select()},'primary');
+const wrap=row(p,'wide');wrap.tabIndex=0;wrap.setAttribute('aria-label','任务时间轴，可横向滚动');
+const chart=row(wrap,'xx-gantt'),hint=el('div','quiet','按住色块左右拖动，或选中后按左右方向键。后序任务会自动顺延。',p);
+// 看板和时间轴共用同一份任务数据、依赖校验与撤销记录。
+let lanes=null;
+if(api.options.sync){
+ const section=row(root,'panel column xx-plan');
+ const head=row(section,'line');el('h2','','任务看板',head);
+ const pager=row(head);
+ function shift(sign){lanes.scrollBy({left:sign*160})}
+ button(pager,'←',()=>shift(-1),'sm','前一天');button(pager,'→',()=>shift(1),'sm','后一天');
+ el('div','quiet','将卡片拖到另一天，或用左右方向键调整。点选后可编辑名称和工期。',section);
+ lanes=row(section,'xx-lanes');lanes.tabIndex=0;lanes.setAttribute('aria-label','按开始日期分组的任务');
+}
+function drawBoard(days){
+ const left=lanes.scrollLeft;
+ lanes.replaceChildren();
+ for(let day=0;day<Math.min(366,Math.max(days+6,18));day++){
+  const col=row(lanes,'xx-lane');col.dataset.schedDay=day;
+  const items=tasks.filter(t=>t.day===day);
+  const heading=row(col,'line');el('strong','',when(day),heading);el('span','label',items.length,heading);
+  for(const t of items){
+   const card=button(col,'',()=>{current=t.id;paint();selectCard(t.id)},'xx-board-card drag',t.name+'，开始于 '+when(day));
+   card.dataset.task=t.id;card.setAttribute('aria-pressed',String(t.id===current));
+   el('b','',t.name,card);el('small','',t.len+' 天 · 至 '+when(t.day+t.len-1),card);
+   function jump(date){
+    if(date===t.day)return;
+    update({...t,day:date});selectCard(t.id)
+   }
+   card.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();jump(t.day+(e.key==='ArrowRight'?1:-1))}};
+   drawDrag(card,(x,y,over)=>{
+    const dst=over?.closest('[data-sched-day]');
+    if(dst&&lanes.contains(dst))jump(Number(dst.dataset.schedDay));
+   });
+  }
+ }
+ lanes.scrollLeft=left;
+}
+function selectCard(id){
+ const active=lanes.querySelector('[data-task="'+id+'"]');
+ if(active){active.focus({preventScroll:true});const col=active.parentElement;const x=col.getBoundingClientRect().left-lanes.getBoundingClientRect().left;
+ if(x<0||x+col.offsetWidth>lanes.clientWidth)lanes.scrollLeft+=x}
+}
+const f=el('form','panel bar',null,root);
+function entry(l){const box=el('label','column',null,f);el('span','label',l,box);return box}
+const name=field(entry('任务名称'),'任务名称'),start=field(entry('第几天开始'),'开始日','number'),len=field(entry('工期 / 天'),'工期','number'),before=sel(entry('前置任务'),'前置任务',[]);
+for(const n of [start,len]){n.min=1;n.max=366;n.step=1;n.required=true}
+name.required=true;name.maxLength=42;
+const save=el('button','primary','应用调整',f);save.type='submit';
+f.onsubmit=e=>{e.preventDefault();update({...tasks[current],name:name.value.trim(),day:+start.value-1,len:+len.value,pre:+before.value})};
+function update(t,focus=false){
+ if(!t.name||t.day<0||t.len<1||t.day>365||t.len>366||!Number.isInteger(t.len)||!Number.isInteger(t.day))return announce('请核对任务与日期。',true);
+ const copy=tasks.map(x=>x.id===t.id?{...t}:{...x});
+ const active=new Set(),seen=new Set();
+ function order(i){
+  if(active.has(i))return false;if(seen.has(i))return true;active.add(i);
+  const a=copy[i];if(a.pre>=0){if(!order(a.pre))return false;const pre=copy[a.pre];a.day=Math.max(a.day,pre.day+pre.len)}
+  active.delete(i);seen.add(i);return true
+ }
+ if(!copy.every(x=>order(x.id)))return announce('依赖形成循环，已保留原计划。',true);
+ if(copy.some(x=>x.day+x.len>366))return announce('示例时间轴最多一年。',true);
+ const adjusted=copy[t.id].day!==t.day,shifted=copy.filter((x,i)=>i!==t.id&&tasks[i].day!==x.day).length;
+ undo.push();current=t.id;tasks=copy;paint();
+ if(focus)chart.querySelector('[data-id="'+current+'"]').focus({preventScroll:true});
+ announce((adjusted?'起始日已按前置任务校正。':'已更新。')+(shifted?'顺延 '+shifted+' 个关联任务。':''))
+}
+function paint(){
+ const days=Math.max(...tasks.map(x=>x.day+x.len)),size=Math.max(18,days+1);
+ if(lanes)drawBoard(days);
+ title.textContent='交付排期 · '+days+' 天';
+ chart.replaceChildren();chart.style.minWidth=(160+size*43)+'px';chart.style.setProperty('--n',size);
+ const head=row(chart,'timeline');el('b','caption','任务 / 起点',head);
+ const dates=row(head,'cells');
+ for(let d=0;d<size;d++)el('span',d%7>=5?'muted':'',when(d),dates);
+ for(const t of tasks){
+  const line=row(chart,'timeline'),a=el('div','caption',null,line);el('b','',t.name,a);el('small','',t.pre<0?'无前置':'接 '+tasks[t.pre].name,a);
+  const area=row(line,'cells band');
+  const item=button(area,t.len+' 天',()=>{current=t.id;paint();chart.querySelector('[data-id="'+t.id+'"]').focus({preventScroll:true})},'drag xx-task',t.name+' '+when(t.day)+'，工期 '+t.len+' 天');
+  item.dataset.id=t.id;item.style.gridColumn=(t.day+1)+' / span '+t.len;item.setAttribute('aria-pressed',String(current===t.id));
+  function move(delta){update({...t,day:t.day+delta},true)}
+  drawDrag(item,x=>move(Math.round(x/(area.getBoundingClientRect().width/size))));
+  item.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}}
+ }
+ const t=tasks[current];name.value=t.name;start.value=t.day+1;len.value=t.len;
+ before.replaceChildren(new Option('无前置','-1'));tasks.filter(x=>x.id!==current).forEach(x=>before.add(new Option(x.name,String(x.id))));before.value=String(t.pre)
+}
+paint();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+let nodes=[{id:1,x:7,y:41,name:'收到需求'},{id:2,x:40,y:13,name:'整理素材'},{id:3,x:40,y:67,name:'编写文案'},{id:4,x:73,y:41,name:'提交审阅'}],edges=[[1,2],[1,3],[2,4]],chosen=3,link=null,uid=5;
+const undo=undoable(()=>[nodes,edges,chosen],v=>{[nodes,edges,chosen]=v;link=null;paint()});
+const p=row(root,'panel column'),bar=row(p,'line'),stats=el('h2','',null,bar),tools=row(bar);
+button(tools,'撤销',()=>undo.undo(),'sm');button(tools,'添加节点',()=>{if(nodes.length>=30)return announce('最多 30 个节点。',true);undo.push();const name='步骤 '+uid;chosen=uid++;nodes.push({id:chosen,x:(17*uid)%65+4,y:(23*uid)%64+10,name});link=null;paint();editor.select()},'primary');
+const wrap=row(p,'wide'),canvas=row(wrap,'xx-flow');
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 900 408');svg.setAttribute('aria-hidden','true');canvas.append(svg);
+const toolbar=row(root,'panel column'),actions=row(toolbar,'line'),form=el('form','bar',null,actions),editor=field(form,'节点名称');editor.maxLength=32;editor.required=true;
+const apply=el('button','','改名',form);apply.type='submit';
+const ops=row(actions);const connect=button(ops,'开始连线',()=>{link=link?null:chosen;paint();announce(link?'选择另一个节点作为终点。':'已取消连线。')},'primary');
+const remove=button(ops,'移除节点',()=>{if(nodes.length===1)return;undo.push();nodes=nodes.filter(n=>n.id!==chosen);edges=edges.filter(e=>!e.includes(chosen));chosen=nodes[0].id;link=null;paint()},'danger');
+const list=row(toolbar);
+const lookup=k=>nodes.find(n=>n.id===k);
+form.onsubmit=e=>{e.preventDefault();const n=editor.value.trim();if(!n)return;undo.push();lookup(chosen).name=n;paint()};
+function wire(a,b){
+ if(a===b||edges.some(e=>e[0]===a&&e[1]===b))return announce('不能重复连接或连接自身。',true);
+ function reaches(k,seen){if(k===a)return true;if(seen.has(k))return false;seen.add(k);return edges.some(e=>e[0]===k&&reaches(e[1],seen))}
+ if(reaches(b,new Set()))return announce('此连接会形成循环，原图未改变。',true);
+ undo.push();edges.push([a,b]);chosen=b;link=null;paint();announce('已连接。')
+}
+function scales(){
+ const width=canvas.clientWidth||900;
+ const nodeWidth=canvas.querySelector('.node')?.offsetWidth||146;
+ return {width,nodeWidth,sx:(width-nodeWidth-6)/83}
+}
+function paths(){
+ const {width,nodeWidth,sx}=scales();svg.setAttribute('viewBox','0 0 '+width+' 408');svg.replaceChildren();
+ for(const [a,b]of edges){
+  const s=lookup(a),t=lookup(b),sign=s.x<=t.x?1:-1,x=3+s.x*sx+(sign>0?nodeWidth:0),y=s.y*4.08+31,u=3+t.x*sx+(sign>0?0:nodeWidth),v=t.y*4.08+31;
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d','M '+x+' '+y+' C '+(x+Math.min(width*.055,60)*sign)+' '+y+' '+(u-Math.min(width*.055,60)*sign)+' '+v+' '+u+' '+v+' m '+(-9*sign)+' -5 l '+(9*sign)+' 5 l '+(-9*sign)+' 5');
+  path.setAttribute('class','wire');svg.append(path)
+ }
+}
+function paint(){
+ stats.textContent=nodes.length+' 个节点 · '+edges.length+' 条连接';editor.value=lookup(chosen).name;connect.textContent=link?'取消连线':'开始连线';remove.disabled=nodes.length===1;
+ canvas.querySelectorAll('button').forEach(e=>e.remove());
+ nodes.forEach(n=>{
+  const b=button(canvas,n.name,()=>{if(link)return wire(link,n.id);chosen=n.id;paint();canvas.querySelector('[data-id="'+n.id+'"]').focus({preventScroll:true})},'node drag');
+  b.title=n.name;b.dataset.id=n.id;b.setAttribute('aria-pressed',String(n.id===chosen));b.style.left=(3+n.x*scales().sx)+'px';b.style.top=n.y+'%';
+  function move(dx,dy,commit){const x=Math.min(83,Math.max(.5,n.x+dx/scales().sx)),y=Math.min(84,Math.max(1,n.y+dy/4.08));if(commit){undo.push();n.x=x;n.y=y;chosen=n.id;paint();canvas.querySelector('[data-id="'+n.id+'"]').focus({preventScroll:true})}else{b.style.left=(3+x*scales().sx)+'px';b.style.top=y+'%';const cur=[n.x,n.y];n.x=x;n.y=y;paths();[n.x,n.y]=cur}}
+  drawDrag(b,(x,y)=>move(x,y,true),(x,y)=>move(x,y,false));
+  b.onkeydown=e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();move(e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0,e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0,true)}
+ });
+ paths();list.replaceChildren();
+ edges.forEach(([s,t],i)=>button(list,lookup(s).name+' → '+lookup(t).name+' ×',()=>{undo.push();edges.splice(i,1);paint();announce('已断开连接。')},'sm','移除连接 '+lookup(s).name+' 到 '+lookup(t).name))
+}
+paint();el('span','quiet','拖动节点或用方向键移动。选中起点，点「开始连线」再点终点。点下方连接可移除。',p);
+
+new ResizeObserver(()=>{const {sx}=scales();for(const el of canvas.querySelectorAll('.node'))el.style.left=(3+lookup(+el.dataset.id).x*sx)+'px';paths()}).observe(canvas);
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+const groups=[{key:'客厅',rows:[['L-011','橡木茶几',20,true],['L-012','藤编沙发',4,false],['L-013','落地台灯',26,true]]},{key:'餐厅',rows:[['D-003','云纹餐盘',90,true],['D-004','胡桃餐椅',33,true],['D-005','格纹桌布',18,false]]},{key:'书房',rows:[['S-007','月光壁灯',32,true],['S-008','轻木书架',9,true]]}];
+const selected=new Set(),collapsed=new Set(),all=groups.flatMap(g=>g.rows),past=undoable(()=>all.map(v=>v[2]),values=>{all.forEach((x,i)=>x[2]=values[i]);paint()});
+const panel=row(root,'panel column'),top=row(panel,'line'),heading=el('h2','','库存目录',top),find=field(top,'搜索品类、商品或编号','search');
+const toolbar=row(panel,'bar'),approve=el('span','tag','',toolbar),mode=sel(toolbar,'批改方式',['设置为','增加','减少']),amount=field(toolbar,'库存数量','number',5);
+amount.min=0;amount.max=99999;amount.step=1;
+const go=button(toolbar,'批量修改',apply,'primary');button(toolbar,'撤销',()=>past.undo());
+const table=el('table','',null,row(panel,'wide')),tr=el('tr','',null,el('thead','',null,table)),head=el('th','pin',null,tr);
+const check=field(head,'全选可编辑商品','checkbox');head.append(' 名称');
+for(const name of ['编号','库存','权限'])el('th','',name,tr);
+const body=el('tbody','',null,table);
+el('span','quiet','示例中只允许改动可编辑项。折叠或筛选后清除隐藏的选择。正式应用仍按服务端权限校验。',panel);
+function filtered(g){const q=find.value.trim().toLowerCase();return g.rows.filter(x=>(x[0]+x[1]+g.key).toLowerCase().includes(q))}
+function visible(){return groups.filter(g=>!collapsed.has(g.key)).flatMap(filtered).filter(x=>x[3])}
+check.onchange=()=>{selected.clear();if(check.checked)visible().forEach(x=>selected.add(x[0]));paint()};
+find.oninput=()=>{selected.clear();collapsed.clear();paint()};
+function apply(){
+ const targets=visible().filter(x=>selected.has(x[0])&&x[3]);const num=Number(amount.value);
+ if(!amount.value||!Number.isInteger(num)||num<0||num>99999||!targets.length)return announce('请选择可编辑项并输入 0 到 99999 的整数。',true);
+ const delta=x=>mode.value==='设置为'?num:x[2]+(mode.value==='增加'?num:-num);
+ if(targets.some(x=>delta(x)<0||delta(x)>99999))return announce('库存越界，没有执行这批修改。',true);
+ past.push();targets.forEach(x=>x[2]=delta(x));selected.clear();paint();announce('已更新 '+targets.length+' 项库存。')
+}
+function paint(){
+ body.replaceChildren();const count=visible().length;check.disabled=!count;check.checked=count>0&&count===selected.size;check.indeterminate=selected.size>0&&selected.size<count;
+ go.disabled=!selected.size;approve.textContent='已选 '+selected.size+' 项';heading.textContent='库存目录 · '+all.reduce((s,x)=>s+x[2],0)+' 件';
+ for(const g of groups){
+  const items=filtered(g);if(!items.length)continue;
+  const parent=el('tr','',null,body),cell=el('td','pin',null,parent);
+  const btn=button(cell,(collapsed.has(g.key)?'▸ ':'▾ ')+g.key+' · '+items.length,()=>{if(collapsed.has(g.key))collapsed.delete(g.key);else{collapsed.add(g.key);items.forEach(x=>selected.delete(x[0]))}paint()},'ghost');btn.setAttribute('aria-expanded',String(!collapsed.has(g.key)));
+  el('td','quiet','小计',parent);el('td','',items.reduce((s,x)=>s+x[2],0),parent);el('td','','',parent);
+  if(collapsed.has(g.key))continue;
+  for(const x of items){
+   const r=el('tr','',null,body);r.dataset.stock=x[0];r.setAttribute('aria-selected',String(selected.has(x[0])));
+   const box=el('td','pin',null,r);box.style.paddingLeft='24px';const tick=field(box,'选择 '+x[1],'checkbox');tick.checked=selected.has(x[0]);tick.disabled=!x[3];box.append(' '+x[1]);tick.onchange=()=>{if(!x[3])return;tick.checked?selected.add(x[0]):selected.delete(x[0]);paint();body.querySelector('[data-stock="'+x[0]+'"] input').focus({preventScroll:true})};
+   el('td','quiet',x[0],r);el('td','stock',x[2],r);el('td',x[3]?'success':'quiet',x[3]?'可编辑':'只读',r)
+  }
+ }
+ if(!body.children.length)el('td','empty','暂无匹配商品',el('tr','',null,body)).colSpan=4
+}
+paint();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+const panel=row(root,'panel column'),top=row(panel,'line'),tools=row(top);
+const pen=field(tools,'笔迹颜色','color','#183464');pen.style.height='38px';pen.style.width='55px';
+const w=field(tools,'笔触粗细','range',5);w.min=1;w.max=14;w.step=1;
+const size=el('output','tag','5 px',tools);w.oninput=()=>size.textContent=w.value+' px';
+const ops=row(top);
+const canvas=el('canvas','pad',null,panel);canvas.width=1800;canvas.height=750;canvas.setAttribute('aria-label','签名区，支持鼠标、手指和压感笔');canvas.setAttribute('role','img');
+const g=canvas.getContext('2d');
+let strokes=[],current=null;
+const undo=button(ops,'撤销',()=>{if(current)return;strokes.pop();redraw()});
+const clear=button(ops,'清空',()=>{strokes=[];current=null;redraw()},'ghost');
+const save=button(ops,'导出透明 PNG',()=>canvas.toBlob(blob=>{download(blob,'手写签名.png');announce('已导出透明底 PNG，未上传。')},'image/png'),'primary');
+const info=row(panel,'line');
+el('div','quiet','在白色区域书写。支持笔压的设备可改变线宽，网格不会导出。',info);
+const report=el('span','tag','',info);
+function stroke(last,p,ink,thick){
+ g.lineCap='round';g.lineJoin='round';g.strokeStyle=ink;g.fillStyle=ink;g.lineWidth=thick*2*(.25+p[2]*1.5);
+ g.beginPath();if(!last){g.arc(p[0],p[1],g.lineWidth/2,0,Math.PI*2);g.fill()}else{g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke()}
+}
+function buttons(){undo.disabled=clear.disabled=save.disabled=!strokes.length;report.textContent=strokes.length+' 笔'}
+function redraw(){g.clearRect(0,0,canvas.width,canvas.height);strokes.forEach(s=>s.pts.forEach((p,i)=>stroke(s.pts[i-1],p,s.ink,s.w)));buttons()}
+function sample(e){
+ const b=canvas.getBoundingClientRect(),p=[(e.clientX-b.left)*canvas.width/b.width,(e.clientY-b.top)*canvas.height/b.height,e.pointerType==='pen'&&e.pressure>0?Math.min(1,e.pressure):.5];
+ const pts=current.pts;stroke(pts[pts.length-1],p,current.ink,current.w);pts.push(p)
+}
+canvas.onpointerdown=e=>{if(current||e.button!==0)return;canvas.setPointerCapture(e.pointerId);current={ptr:e.pointerId,ink:pen.value,w:+w.value,pts:[]};strokes.push(current);sample(e);buttons();announce('')};
+canvas.onpointermove=e=>{if(!current||current.ptr!==e.pointerId)return;const list=e.getCoalescedEvents?.()||[];(list.length?list:[e]).forEach(sample)};
+canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>{if(current?.ptr===e.pointerId)current=null};buttons();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+const lanes=['待开始','进行中','已完成'];
+let cards=[['画一版动效分镜','创意',1],['调整首屏层级','设计',0],['补交互状态','开发',1],['整理素材授权','内容',2],['测试窄屏和键盘','测试',0],['确认发布档期','内容',2]].map(([text,tag,state],id)=>({id,text,tag,state}));
+let uid=10;
+const past=undoable(()=>cards,x=>{cards=x;paint()});
+const tools=row(root,'tile line'),add=el('form','bar',null,tools),name=field(add,'新任务');name.required=true;name.maxLength=64;
+const go=el('button','primary','添加任务',add);go.type='submit';const bar=row(tools),find=field(bar,'搜索任务','search');
+button(bar,'撤销',()=>past.undo());const grid=row(root,'xx-board');
+find.oninput=paint;
+add.onsubmit=e=>{e.preventDefault();if(!name.value.trim())return;past.push();cards.push({id:uid++,text:name.value.trim(),tag:'新任务',state:0});name.value='';find.value='';paint();announce('已添加到待开始。')};
+function move(t,d){if(d<0||d>=lanes.length||d===t.state)return;past.push();t.state=d;paint();grid.querySelector('[data-card="'+t.id+'"] button:not(:disabled)')?.focus({preventScroll:true});announce('已移至'+lanes[d]+'。')}
+function paint(){
+ grid.replaceChildren();
+ lanes.forEach((s,i)=>{
+  const col=row(grid,'panel column');col.dataset.lane=i;
+  const stack=cards.filter(c=>c.state===i&&(c.text+c.tag).toLowerCase().includes(find.value.trim().toLowerCase()));
+  const head=row(col,'line');el('h2','',s,head);el('span','tag',stack.length,head);
+  stack.forEach(c=>{
+   const card=row(col,'taskcard');card.dataset.card=c.id;
+   const grip=el('div','drag',null,card);el('span','label','⠿　'+c.tag,grip);el('h3','',c.text,grip);
+   const actions=row(card,'line');
+   const prev=button(actions,'←',()=>move(c,i-1),'sm',c.text+' 移向左列'),next=button(actions,'→',()=>move(c,i+1),'sm',c.text+' 移向右列');
+   prev.disabled=i===0;next.disabled=i===2;
+   drawDrag(grip,(x,y,over)=>{const target=over?.closest('[data-lane]');if(target&&grid.contains(target))move(c,+target.dataset.lane)})
+  });
+  if(!stack.length)empty(col,'可拖入任务')
+ })
+}
+paint();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+const today=new Date();today.setHours(12,0,0,0);
+let first=new Date(today.getFullYear(),today.getMonth(),1,12),a=null,b=null;
+const key=d=>[d.getFullYear(),('0'+(d.getMonth()+1)).slice(-2),('0'+d.getDate()).slice(-2)].join('-');
+const dayId=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+const {days=0,noPast=false,noFuture=false}=api.options;
+const allowed=d=>(!noPast||+d>=+today)&&(!noFuture||+d<=+today);
+const valid=d=>allowed(d)&&(!a||b||!days||Math.abs(dayId(d)-dayId(a))<days);
+const panel=row(root,'panel column'),bar=row(panel,'line'),title=el('h2','',null,bar),actions=row(bar);
+button(actions,'上个月',()=>move(-1),'sm');button(actions,'下个月',()=>move(1),'sm');
+if(noPast||noFuture||days)el('div','quiet',[noPast?'不可选过去的日期':'',noFuture?'不可选未来日期':'',days?'最多 '+days+' 天（含首尾）':''].filter(Boolean).join(' · '),panel);
+const picker=row(panel,'xx-range');
+const foot=row(panel,'line'),quick=row(foot);
+for(const len of [7,14,30]){
+ if((days&&days<len)||(noPast&&noFuture))continue;
+ button(quick,(noPast?'从今天起 ':'近 ')+len+' 天',()=>{b=new Date(today);a=new Date(today);if(noPast)b.setDate(today.getDate()+len-1);else a.setDate(today.getDate()-len+1);first=new Date(a.getFullYear(),a.getMonth(),1,12);paint()},'sm')
+}
+button(foot,'清空',()=>{a=b=null;paint()},'ghost');
+function move(n){first=new Date(first.getFullYear(),first.getMonth()+n,1,12);paint()}
+function pick(d){
+ if(!valid(d))return announce("此日期超出可选范围。",true);
+ if(!a||b){a=d;b=null}
+ else if(d<a){b=a;a=d}else b=d;
+ paint();picker.querySelector('[data-date="'+key(d)+'"]')?.focus({preventScroll:true})
+}
+function paint(){
+ title.textContent=a?key(a)+' — '+(b?key(b):'选择结束日期'):'选择起止日期';
+ announce(b?'共 '+(dayId(b)-dayId(a)+1)+' 天，包含起止两日。':'');
+ picker.replaceChildren();
+ for(const jump of [0,1]){
+  const month=new Date(first.getFullYear(),first.getMonth()+jump,1,12);
+  const pane=row(picker,'calendar');el('h3','',month.getFullYear()+' 年 '+(month.getMonth()+1)+' 月',pane);
+  const cell=row(pane,'dates');[...'一二三四五六日'].forEach(s=>el('span','label',s,cell));
+  const blanks=(month.getDay()+6)%7;
+  for(let i=0;i<blanks;i++)el('span','',null,cell);
+  for(let n=1;n<=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();n++){
+   const d=new Date(month.getFullYear(),month.getMonth(),n,12);
+   const on=a&&key(a)===key(d)||b&&key(b)===key(d),inside=a&&b&&a<d&&b>d;
+   const btn=button(cell,n,()=>pick(d),inside?'inside':'',key(d));
+   btn.disabled=!valid(d);btn.dataset.date=key(d);btn.setAttribute('aria-pressed',String(Boolean(on)));if(key(today)===key(d))btn.setAttribute('aria-current','date');
+   btn.onkeydown=e=>{const n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!n)return;e.preventDefault();const next=new Date(d);next.setDate(d.getDate()+n);if(!picker.querySelector('[data-date="'+key(next)+'"]'))move(Math.sign(n));picker.querySelector('[data-date="'+key(next)+'"]')?.focus()}
+  }
+ }
+}
+paint();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+let items=[],uid=1;
+const panel=row(root,'panel column'),top=row(panel,'line'),heading=el('h2','',null,top);
+button(top,'清空',()=>{items.forEach(x=>URL.revokeObjectURL(x.url));items=[];paint();announce('文件已从本页移除。')},'ghost');
+const zone=button(panel,'＋　选择图片、PDF 或文本文件',()=>pick.click(),'droparea');
+const pick=field(panel,'选择本机文件','file');pick.multiple=true;pick.accept='image/png,image/jpeg,image/webp,application/pdf,text/plain';pick.hidden=true;
+el('div','quiet','也可将文件拖到虚线内。上限 12 项，每项最多 10 MB。仅本地预览，未连接上传服务。',panel);
+const list=row(panel,'column');
+function take(files){
+ const failures=[];
+ for(const f of files){
+  if(items.length>=12){failures.push('超过 12 项');break}
+  if(!['image/png','image/jpeg','image/webp','application/pdf','text/plain'].includes(f.type)){failures.push('格式不支持');continue}
+  if(!f.size||f.size>10*1024*1024){failures.push('文件为空或过大');continue}
+  if(items.some(x=>x.file.name===f.name&&x.file.size===f.size&&x.file.lastModified===f.lastModified)){failures.push('已跳过重复文件');continue}
+  items.push({id:uid++,file:f,url:URL.createObjectURL(f)})
+ }
+ pick.value='';paint();announce([...new Set(failures)].join('、')||'文件仅保存在本次页面内。',!!failures.length)
+}
+pick.onchange=()=>take(pick.files);
+zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')};zone.ondragleave=()=>zone.classList.remove('over');
+zone.ondrop=e=>{e.preventDefault();zone.classList.remove('over');take(e.dataTransfer.files)};
+function paint(){
+ list.replaceChildren();heading.textContent='本地文件 · '+items.length+' / 12';
+ for(const x of items){
+  const box=row(list,'fileline'),s=x.file;
+  if(s.type.startsWith('image/')){const img=el('img','thumb',null,box);img.src=x.url;img.alt='本地缩略图';img.onerror=()=>{img.replaceWith(document.createTextNode('无法预览'))}}
+  else el('span','tag',s.type==='text/plain'?'TXT':'PDF',box);
+  const meta=row(box,'meta');el('b','',s.name,meta);el('small','',(s.size/1024).toFixed(1)+' KB',meta);
+  if(s.type==='text/plain')s.slice(0,300).text().then(s=>el('p','quiet',s.slice(0,64),meta));
+  button(box,'移除',()=>{URL.revokeObjectURL(x.url);items=items.filter(y=>y!==x);paint();announce('已从本页移除。')},'sm')
+ }
+ if(!items.length)empty(list,'等待选择文件')
+}
+paint();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+const p=row(root,'panel column'),bar=row(p,'line'),choose=field(bar,'选择图片','file');choose.accept='image/png,image/jpeg,image/webp';
+const save=button(bar,'下载裁切结果',()=>canvas.toBlob(blob=>download(blob,'裁切结果.png'),'image/png'),'primary');
+const board=row(p,'cropbox'),canvas=el('canvas','imagecrop drag',null,board),g=canvas.getContext('2d');
+canvas.width=canvas.height=960;canvas.tabIndex=0;canvas.setAttribute('aria-label','裁切预览，可用方向键移动');
+const ops=row(p,'line'),zbox=row(ops);el('span','label','缩放',zbox);const zoom=field(zbox,'缩放','range',100);zoom.min=100;zoom.max=360;
+const factor=el('span','tag','100%',zbox);
+button(ops,'复位',()=>{x=y=0;zoom.value=100;draw()});
+el('div','quiet','选取本机图片，拖动确定位置。导出 960 × 960 像素的正方形 PNG。',p);
+let image=null,x=0,y=0,next=0;
+function draw(dx=0,dy=0,commit=true){
+ factor.textContent=zoom.value+'%';save.disabled=!image;zoom.disabled=!image;g.clearRect(0,0,960,960);
+ if(!image){g.fillStyle='#315c88';g.font='40px sans-serif';g.textAlign='center';g.fillText('请先选择图片',480,480);return}
+ const ratio=Math.max(960/image.width,960/image.height)*Number(zoom.value)/100,w=image.width*ratio,h=image.height*ratio;
+ const bound=(c,m)=>Math.min(m,Math.max(-m,c));
+ const xx=bound(x+dx,(w-960)/2),yy=bound(y+dy,(h-960)/2);
+ if(commit){x=xx;y=yy}g.drawImage(image,(960-w)/2+xx,(960-h)/2+yy,w,h)
+}
+choose.onchange=()=>{
+ const id=++next,f=choose.files[0];if(!f)return;
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>20*1024*1024){choose.value='';return announce('请选不超过 20 MB 的 PNG、JPEG 或 WebP。',true)}
+ const im=new Image(),url=URL.createObjectURL(f);
+ im.onload=()=>{URL.revokeObjectURL(url);if(id!==next)return;image=im;x=y=0;zoom.value=100;draw();announce('本地图片已加载。')};
+ im.onerror=()=>{URL.revokeObjectURL(url);if(id===next)announce('无法读取这张图片。',true)};im.src=url
+};
+zoom.oninput=()=>draw();const scale=()=>960/canvas.getBoundingClientRect().width;
+drawDrag(canvas,(dx,dy)=>draw(dx*scale(),dy*scale()),(dx,dy)=>draw(dx*scale(),dy*scale(),false));
+canvas.onkeydown=e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();draw(e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0,e.key==='ArrowUp'?-12:e.key==='ArrowDown'?12:0)};
+draw();
+
+},
+function(root,api){
+"use strict";
+const {el,button,field,sel,announce,download,row,empty,undoable,drawDrag}=api;
+const panel=row(root,'panel column xx-sound');
+const top=row(panel,'line'),heading=row(top,'column');
+el('div','label','声音设置',heading);
+const level=el('output','',null,heading);level.id='xx-volume-value';
+const power=button(top,'',()=>{slider.disabled=!slider.disabled;update();announce(slider.disabled?'已关闭。再次打开将恢复原音量。':'已恢复 '+slider.value+'%。')},'xx-power','启用音量调节');
+power.setAttribute('role','switch');power.setAttribute('aria-controls','xx-volume');
+const scale=row(panel,'xx-meter');
+scale.setAttribute('aria-hidden','true');
+for(let i=0;i<36;i++){
+ const stick=el('i','',null,scale);
+ stick.style.height=22+Math.round(64*Math.abs(Math.sin(i*.36)*Math.cos(i*.085)) + 10*Math.sin(i*1.4))+'%';
+}
+const slider=field(panel,'音量','range','65');slider.id='xx-volume';slider.min=0;slider.max=100;slider.step=1;
+const foot=row(panel,'line');el('span','label','0',foot);const hint=el('span','quiet','',foot);el('span','label','100',foot);
+function update(){
+ const on=!slider.disabled;
+ power.setAttribute('aria-checked',String(on));
+ slider.setAttribute('aria-valuetext',slider.value+'%');
+ level.textContent=on?slider.value+'%':'已关闭';
+ hint.textContent=on?'拖动滑杆或使用方向键':'已保留 '+slider.value+'%';
+ Array.from(scale.children).forEach((s,i)=>s.classList.toggle('lit',on&&i<Math.round(36*slider.value/100)));
+}
+slider.oninput=update;update();
+
+}];
+const ui=document.getElementById('workspace'),shown=[],looks=document.getElementById('looks');
+function el(tag,cls,text,parent){const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;if(parent)parent.append(node);return node}
+function button(host,text,fn,cls='',label=''){const b=el('button',cls,text,host);b.type='button';if(label)b.setAttribute('aria-label',label);b.onclick=fn;return b}
+function field(host,s,type='text',value=''){const i=el('input','',null,host);i.type=type;i.setAttribute('aria-label',s);if(type!=='file')i.value=value;if(['text','search'].includes(type))i.placeholder=s;return i}
+function sel(host,name,values,value){const input=el('select','',null,host);input.setAttribute('aria-label',name);for(const x of values){const [k,v]=Array.isArray(x)?x:[x,x];input.add(new Option(v,k))}if(value!=null)input.value=value;return input}
+function row(host,cls='bar'){return el('div',cls,null,host)}
+function announce(text,bad=false){const area=document.getElementById('message');area.setAttribute('data-kind',bad?'error':'ok');area.textContent=text}
+function empty(host,s='暂无数据'){return el('div','empty',s,host)}
+function download(data,name){if(!data)return announce('导出没有完成，请重试。',true);const u=URL.createObjectURL(data);const a=el('a','',null,document.body);a.href=u;a.download=name;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function undoable(current,replace){const states=[];return {push(){if(states.length>39)states.shift();states.push(JSON.stringify(current()))},undo(){if(!states.length)return announce('已回到最初的状态。');replace(JSON.parse(states.pop()));announce('已撤销上一步。')}}}
+function drawDrag(target,action,track=null){
+ let start=null,moved=false;
+ target.addEventListener('pointerdown',e=>{if(e.button!==0||start)return;start=[e.clientX,e.clientY,e.pointerId];moved=false;target.setPointerCapture(e.pointerId)});
+ target.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start[2])return;const x=e.clientX-start[0],y=e.clientY-start[1];if(Math.abs(x)+Math.abs(y)<6&&!moved)return;
+ moved=true;target.classList.add('moving');if(track)track(x,y,e);else target.style.transform='translate('+x+'px,'+y+'px)'});
+ const finish=e=>{if(!start||e.pointerId!==start[2])return;const old=start;start=null;target.classList.remove('moving');target.style.transform='';if(!moved)return;
+ if(e.type!=='pointerup'){if(track)track(0,0,e);moved=false;return}
+ const was=target.style.pointerEvents;target.style.pointerEvents='none';const over=document.elementFromPoint(e.clientX,e.clientY);target.style.pointerEvents=was;
+ action(e.clientX-old[0],e.clientY-old[1],over,e);setTimeout(()=>{moved=false},0)};
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])target.addEventListener(type,finish);
+ target.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation()}},true)
+}
+const api={options:settings.options,el,button,field,sel,announce,download,row,empty,undoable,drawDrag};
+function change(id){const m=settings.themes[id];for(const [k,v] of Object.entries(m.tokens))document.documentElement.style.setProperty('--xx-'+k,v);document.documentElement.dataset.material=m.material;document.documentElement.dataset.theme=id;looks.value=id}
+for(const [k,v] of Object.entries(settings.themes))looks.add(new Option(v.name,k));
+looks.onchange=()=>change(looks.value);change(settings.style);
+const nav=document.getElementById('views'),stage=document.getElementById('stage');
+function openView(i){const item=settings.parts[i];Array.from(nav.children).forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));
+ shown.forEach(p=>{if(p)p.hidden=true});document.getElementById('hint').textContent=item.tip;announce('');
+ if(!shown[i]){const s=el('section','piece '+item.key,null,stage);s.dataset.feature=item.key;shown[i]=s;renderers[i](s,api)}else shown[i].hidden=false}
+// 在原组件集合外增加联动排期页。使用同一套实现，保持原始甘特图和看板可单独体验。
+const sourceIndex=settings.parts.findIndex(p=>p.key==='gantt');
+const labels=['排班日历','订单列表','甘特图','流程编排','库存树表','签名板','任务看板','日期范围','文件预览','头像裁剪','音量联动','排期联动'];
+settings.parts.push({name:'时间轴与看板',key:'gantt',tip:'在下方任务看板里拖动卡片，甘特图会同步更新。前置任务推迟时，后面也会顺延。'});
+renderers.push((root,tools)=>renderers[sourceIndex](root,{...tools,options:{sync:true}}));
+const questions=["做一个能跨日移班并自动提醒时间冲突的排班日历","做个订单工作台，能搜索、固定首列、编辑备注、批量模拟退款和导出 CSV","做一个甘特图，拖动日期时后序任务顺延","做一个能连线、拖动节点并能阻止循环的流程编排器","做一个树形库存表，支持展开、批量修改和只读保护","做一个能手写、撤销并导出透明 PNG 的签名板","做一个能新增、筛选和跨列拖拽的任务看板","做一个双月日期范围选择器，能跨月选择和清空","做一个能选择本地图片、预览和移除的文件上传组件，只在本地演示","做一个能移动、缩放和导出 PNG 的头像裁剪器","做个开关和音量滑杆，开关关上后滑杆也要禁用","做个甘特图和任务看板，拖动卡片改时间后两边一起更新"];
+let currentDemo=0;
+const itemIds=settings.parts.map((p,i)=>i===settings.parts.length-1?'sync':p.key);
+const titles=settings.parts.map((p,i)=>labels[i]);
+const originalOpen=openView;
+function pickDemo(i,update=true){
+ currentDemo=i;
+ document.getElementById('paste').hidden=true;
+ originalOpen(i);
+ if(update)try{history.replaceState(null,'','#'+itemIds[i])}catch{}
+}
+function promptText(){
+ const style=settings.themes[looks.value].name;
+ return '请用「'+style+'」风格，'+questions[currentDemo]+'。给我一个能离线打开的 HTML，使用虚构数据。完成后请实际操作，检查窄屏和失败提示。';
+}
+nav.hidden=false;
+nav.replaceChildren();
+titles.forEach((t,i)=>button(nav,t,()=>pickDemo(i)));
+function readHash(){pickDemo(Math.max(0,itemIds.indexOf(location.hash.slice(1))),false)}
+looks.addEventListener('change',()=>{document.getElementById('paste').hidden=true});
+window.addEventListener('hashchange',readHash);readHash();
+
+const copyButton=document.getElementById('copyButton');
+let resetText;
+copyButton.addEventListener('click',async()=>{
+ const paste=document.getElementById('paste');
+ const text=promptText()+'\n请下载解压，按 SKILL.md 执行。不安装，不发布，不付费。\nhttps://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xiaxia-design.zip';
+ const label=copyButton.querySelector('span');
+ clearTimeout(resetText);
+ try{await navigator.clipboard.writeText(text);label.textContent='指令已复制';paste.hidden=true}
+ catch(e){
+  paste.textContent=text;paste.hidden=false;label.textContent='请手动复制';paste.focus();
+  const range=document.createRange();range.selectNodeContents(paste);
+  const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)
+ }
+ resetText=setTimeout(()=>label.textContent='复制完整指令',2300)
+});
+</script></body></html>
+<!--
+MIT License
+
+Copyright (c) 2026 夏夏的AI灵感
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+-->

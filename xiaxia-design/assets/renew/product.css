@@ -1,0 +1,85 @@
+/* 只接管显示属性。保留原布局、显隐、焦点次序、事件、状态色和控件尺寸。
+   可用 data-xx="panel|primary|field|title|nav|tag|card" 映射产品自己的组件。
+   对图表、品牌区和第三方组件使用 data-xx-keep。 */
+:root{@@VARS@@}
+html body:not([data-xx-keep]){
+  color:var(--xx-ink);background:var(--xx-page);background:var(--xx-pattern),var(--xx-page);
+  min-height:100vh;font-family:var(--xx-type);font-size:var(--xx-size);accent-color:var(--xx-accent)
+}
+body :is(#app,#root,main,.app,.layout,.app-shell,.dashboard,.page,[data-xx="page"]):not(:where([data-xx-keep],[data-xx-keep] *)){
+  color:var(--xx-ink);background-color:transparent
+}
+body :is(.card,.panel,.widget,.box,.surface,.tile,.stat,.summary,.sidebar,.toolbar,.modal-content,.popover,
+  .ant-card,.el-card,.MuiPaper-root,.v-card,fieldset,dialog,[role=dialog],[data-xx=panel],[data-xx=card]):not(:where([data-xx-keep],[data-xx-keep] *)){
+  background:var(--xx-paper);background:var(--xx-surface);color:var(--xx-ink);border:var(--xx-edge);
+  border-radius:var(--xx-radius);box-shadow:var(--xx-shadow)
+}
+body :is(nav,.tabs,.navbar,.topbar,.side-nav,.el-menu,.ant-menu,[role=tablist],[data-xx=nav]):not(:where([data-xx-keep],[data-xx-keep] *)){
+  background-color:var(--xx-paper);background-color:var(--xx-surface);border-color:var(--xx-line);
+  color:var(--xx-ink);border-radius:var(--xx-small)
+}
+body :is(h1,h2,h3,.title,.heading,[data-xx=title]):not(:where([data-xx-keep],[data-xx-keep] *)){
+  color:var(--xx-ink);font-family:var(--xx-heading);letter-spacing:-.02em
+}
+body :is(.subtitle,.muted,.description,.help-text,.caption):not(:where([data-xx-keep],[data-xx-keep] *)){color:var(--xx-muted)}
+body :is(nav,.sidebar,.panel,.card,main,[data-xx=nav]) a:where(:not(.btn,.button,[role=button],[data-xx-keep],[data-xx-keep] *)){
+  color:var(--xx-link);text-underline-offset:.18em
+}
+body :is(button,[type=submit],[type=reset],[type=button],.btn,.button,.ant-btn,.el-button,[data-xx=button]):not(:where(
+  [data-xx-keep],[data-xx-keep] *,@@STATUS@@,.danger,.destructive,.warn,.error,.success,.warning,.link,.delete,.close,.icon-only,.icon-btn,
+  [data-danger],[aria-invalid=true],[role=switch],[role=checkbox],[role=radio],[role=slider])){
+  background-color:var(--xx-paper);color:var(--xx-link);border-color:var(--xx-line);
+  border-radius:var(--xx-small);font-family:var(--xx-type)
+}
+body :is(button.primary,.btn-primary,.button-primary,.ant-btn-primary,.el-button--primary,.MuiButton-containedPrimary,
+  input[type=submit],button[type=submit],[data-xx=primary],[role=tab][aria-selected=true],button[aria-pressed=true],
+  nav .active,nav [aria-current=page],.tabs .active,.tabs [aria-selected=true]):not(:where([data-xx-keep],[data-xx-keep] *,@@STATUS@@,.danger,.destructive,.delete,.warn,.error,.success,.warning,[data-danger],:disabled,[aria-disabled=true])){
+  color:var(--xx-on);background:var(--xx-accent);border-color:var(--xx-accent);border-radius:var(--xx-small)
+}
+body :is(input:not([type]),input[type=text],input[type=number],input[type=search],input[type=email],input[type=tel],
+  input[type=url],input[type=date],input[type=time],input[type=password],textarea,select,.ant-input,.el-input__wrapper,[data-xx=field]):not(:where([data-xx-keep],[data-xx-keep] *,@@STATUS@@,[aria-invalid=true],.error,.invalid)){
+  color:var(--xx-ink);background-color:var(--xx-paper);border-color:var(--xx-muted);
+  border-radius:var(--xx-small);font-family:var(--xx-type);caret-color:var(--xx-link)
+}
+body :is(input,textarea):not(:where([data-xx-keep],[data-xx-keep] *))::placeholder{color:var(--xx-muted);opacity:1}
+body :is(table,.table,[role=grid],[role=table]):not(:where([data-xx-keep],[data-xx-keep] *)){
+  background-color:var(--xx-paper);color:var(--xx-ink);border-color:var(--xx-line);font-variant-numeric:tabular-nums
+}
+body :is(th,[role=columnheader]):not(:where([data-xx-keep],[data-xx-keep] *)){background:var(--xx-soft);color:var(--xx-ink)}
+body :is(th,td,tr,hr,.divider):not(:where([data-xx-keep],[data-xx-keep] *)){border-color:var(--xx-line)}
+body :is(tr[aria-selected=true],.chip,[data-xx=tag]):not(:where([data-xx-keep],[data-xx-keep] *,@@STATUS@@,.danger,.error,.warning,.success)){
+  background-color:var(--xx-soft);color:var(--xx-link)
+}
+body :is(button,input,textarea,select,a,[tabindex]):focus-visible:not(:where([data-xx-keep],[data-xx-keep] *)){
+  outline:2px solid var(--xx-ring);outline-offset:3px
+}
+body :is(button,input,select,textarea):disabled:not(:where([data-xx-keep],[data-xx-keep] *)){opacity:.62}
+body :is(button,.btn,.button):active:enabled:not(:where(@@STATUS@@,[data-xx-keep],[data-xx-keep] *)){box-shadow:var(--xx-press)}
+@media (prefers-reduced-motion:no-preference){
+  body :is(.btn,.primary,[data-xx=primary],[data-xx=button],[data-xx=card]):not(:where([data-xx-keep],[data-xx-keep] *)){
+    transition:background-color var(--xx-time) var(--xx-ease),color var(--xx-time) var(--xx-ease),box-shadow var(--xx-time) var(--xx-ease)
+  }
+}
+@media (hover:hover){
+  body :is(button.primary,.btn-primary,[data-xx=primary]):enabled:hover:not(:where(@@STATUS@@,[data-xx-keep],[data-xx-keep] *)){
+    box-shadow:0 0 0 3px var(--xx-soft)
+  }
+}
+/* 仅在不含子元素的控件和明确标注的外壳上增加折射与高光，避免改变固定浮层的定位。 */
+@@FROST@@
+
+/* 窄屏数据表的独立滚动区可显式固定操作列。只对明确标注的列与专门的表格容器生效。 */
+@media(max-width:580px){
+  body :is(.wide,.table-scroll,.table-responsive,[data-xx=table-scroll]):not(:where([data-xx-keep],[data-xx-keep] *)){
+    max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain
+  }
+  body :is(.wide,.table-scroll,.table-responsive,[data-xx=table-scroll]) table:not(:where([data-xx-keep],[data-xx-keep] *)) :is(th,td):not(:where([data-xx-keep],[data-xx-keep] *)){
+    padding-inline:4px
+  }
+  body :is(.wide,.table-scroll,.table-responsive,[data-xx=table-scroll]) table :is(td>.chip,td>button:only-child):not(:where([data-xx-keep],[data-xx-keep] *)){
+    padding-inline:6px
+  }
+  body :is(.wide,.table-scroll,.table-responsive,[data-xx=table-scroll]) table :is(td[data-xx=actions],th[data-xx=actions]):not(:where([data-xx-keep],[data-xx-keep] *)){
+    position:sticky;right:0;background:var(--xx-paper);box-shadow:-1px 0 var(--xx-line)
+  }
+}

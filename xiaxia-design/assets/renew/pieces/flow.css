@@ -1,0 +1,7 @@
+.xx-flow{position:relative;width:100%;max-width:100%;height:408px;background:radial-gradient(circle,var(--xx-line) 1.3px,transparent 1.4px) 0 0/18px 18px;border-radius:var(--xx-radius)}
+.xx-flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.xx-flow .wire{fill:none;stroke:var(--xx-link);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xx-flow .node{position:absolute;width:146px;height:62px;box-shadow:var(--xx-shadow);border:1px solid var(--xx-link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow .sm{overflow-wrap:anywhere}
+
+.xx-flow .node{width:min(146px,26%);text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;padding:6px;line-height:1.3}
+@media(max-width:610px){.xx-flow .node{font-size:12px;padding:3px}.xx-flow .wire{stroke-width:1.5px}}

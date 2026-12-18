@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>@@TITLE@@</title><style>:root{@@VARS@@}@@SHEET@@
+@@CUSTOM@@</style></head><body>
+<main id="workspace">
+<header class="line headline"><div class="line identity"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>@@TITLE@@</h1><div class="quiet" id="hint"></div></div></div>
+<label class="theme">风格 <select id="looks" aria-label="切换设计风格"></select></label></header>
+<nav id="views" class="bar" hidden aria-label="选择组件"></nav>
+<div id="stage"></div>
+<footer class="line"><div id="message" role="status" aria-live="polite"></div><span>离线示例 · 数据仅在本页</span></footer>
+</main>
+<script>
+'use strict';
+const settings=@@CONFIG@@, renderers=[@@RENDER@@];
+const ui=document.getElementById('workspace'),shown=[],looks=document.getElementById('looks');
+function el(tag,cls,text,parent){const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;if(parent)parent.append(node);return node}
+function button(host,text,fn,cls='',label=''){const b=el('button',cls,text,host);b.type='button';if(label)b.setAttribute('aria-label',label);b.onclick=fn;return b}
+function field(host,s,type='text',value=''){const i=el('input','',null,host);i.type=type;i.setAttribute('aria-label',s);if(type!=='file')i.value=value;if(['text','search'].includes(type))i.placeholder=s;return i}
+function sel(host,name,values,value){const input=el('select','',null,host);input.setAttribute('aria-label',name);for(const x of values){const [k,v]=Array.isArray(x)?x:[x,x];input.add(new Option(v,k))}if(value!=null)input.value=value;return input}
+function row(host,cls='bar'){return el('div',cls,null,host)}
+function announce(text,bad=false){const area=document.getElementById('message');area.setAttribute('data-kind',bad?'error':'ok');area.textContent=text}
+function empty(host,s='暂无数据'){return el('div','empty',s,host)}
+function download(data,name){if(!data)return announce('导出没有完成，请重试。',true);const u=URL.createObjectURL(data);const a=el('a','',null,document.body);a.href=u;a.download=name;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function undoable(current,replace){const states=[];return {push(){if(states.length>39)states.shift();states.push(JSON.stringify(current()))},undo(){if(!states.length)return announce('已回到最初的状态。');replace(JSON.parse(states.pop()));announce('已撤销上一步。')}}}
+function drawDrag(target,action,track=null){
+ let start=null,moved=false;
+ target.addEventListener('pointerdown',e=>{if(e.button!==0||start)return;start=[e.clientX,e.clientY,e.pointerId];moved=false;target.setPointerCapture(e.pointerId)});
+ target.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start[2])return;const x=e.clientX-start[0],y=e.clientY-start[1];if(Math.abs(x)+Math.abs(y)<6&&!moved)return;
+ moved=true;target.classList.add('moving');if(track)track(x,y,e);else target.style.transform='translate('+x+'px,'+y+'px)'});
+ const finish=e=>{if(!start||e.pointerId!==start[2])return;const old=start;start=null;target.classList.remove('moving');target.style.transform='';if(!moved)return;
+ if(e.type!=='pointerup'){if(track)track(0,0,e);moved=false;return}
+ const was=target.style.pointerEvents;target.style.pointerEvents='none';const over=document.elementFromPoint(e.clientX,e.clientY);target.style.pointerEvents=was;
+ action(e.clientX-old[0],e.clientY-old[1],over,e);setTimeout(()=>{moved=false},0)};
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])target.addEventListener(type,finish);
+ target.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation()}},true)
+}
+const api={options:settings.options,el,button,field,sel,announce,download,row,empty,undoable,drawDrag};
+function change(id){const m=settings.themes[id];for(const [k,v] of Object.entries(m.tokens))document.documentElement.style.setProperty('--xx-'+k,v);document.documentElement.dataset.material=m.material;document.documentElement.dataset.theme=id;looks.value=id}
+for(const [k,v] of Object.entries(settings.themes))looks.add(new Option(v.name,k));
+looks.onchange=()=>change(looks.value);change(settings.style);
+const nav=document.getElementById('views'),stage=document.getElementById('stage');
+function openView(i){const item=settings.parts[i];Array.from(nav.children).forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));
+ shown.forEach(p=>{if(p)p.hidden=true});document.getElementById('hint').textContent=item.tip;announce('');
+ if(!shown[i]){const s=el('section','piece '+item.key,null,stage);s.dataset.feature=item.key;shown[i]=s;renderers[i](s,api)}else shown[i].hidden=false}
+if(settings.parts.length>1){nav.hidden=false;settings.parts.forEach((p,i)=>button(nav,p.name,()=>openView(i)))}
+openView(0);
+</script></body></html>
+<!--
+@@LICENSE@@
+-->

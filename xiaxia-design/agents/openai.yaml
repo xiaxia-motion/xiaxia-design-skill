@@ -1,4 +1,4 @@
 interface:
   display_name: "夏夏设计工坊"
-  short_description: "一句话做可编辑网站、交互动效、幻灯片、海报和动态背景，离线导出"
+  short_description: "改造已有产品的整套 UI，按需补齐交互组件，也能做网站、动效、演示文稿和海报"
   default_prompt: "用 $xiaxia-design 做一个叫「落日邮局」的苹果透明玻璃音乐播放器，拖动进度时天空从白天变到夜晚。"

@@ -192,6 +192,8 @@ def main():
     p.add_argument('query',nargs='?',default='')
     for k in ('style','role','special','title','items','app','out'):p.add_argument('--'+k,default='')
     p.add_argument('--list',action='store_true')
+    p.add_argument('--project',default='',help='现有项目源码目录，只做盘点和选款，另附本机清单')
+    p.add_argument('--compact',action='store_true',help='项目或补充组件使用紧凑排版')
     a=p.parse_args()
     if a.list:
         for table in (styles,roles,fx):
@@ -202,7 +204,33 @@ def main():
     if len(title)>32:p.error('标题请控制在 32 字以内')
     items=re.split('[,，]',a.items) if a.items else None
     if items and (len(items)!=6 or any(not t or len(t)>12 for t in items)):p.error('请提供 6 个用逗号分隔的短标签，每项 1 到 12 字')
-    # 显式应用、控件和特写始终保留原入口。只有整站需求才交给建站脚本。
+    # 已有项目、功能缺口、原有模板分流。先识别任务，避免只匹配到风格就交付无关控件。
+    if a.project or (a.query and not (a.app or a.special or a.role or items)):
+        location=str(Path(__file__).resolve().parent)
+        if location not in sys.path:sys.path.insert(0,location)
+        import intent
+        mode,extras=intent.classify(a.query,a.style,bool(a.project))
+        if mode=='project':
+            if a.project:
+                from project import inspect
+                return inspect(a.project,a.query,a.out,a.style,a.compact)
+            print(json.dumps({'status':'needs_source','styles':intent.recommend(a.query),
+                  'next':'已有产品改造。先查看工作区是否有对应的源码，有则直接用 --project 指向产品目录。只有截图或网址时仅做改版预览，未拿到源码时再索取目录或关键页面。没有生成示例。'},ensure_ascii=False))
+            return
+        if mode=='classic':
+            # 否定项不能再参加旧版播放器、网站及控件匹配。
+            a.query=intent.positive(a.query)
+        if mode in ('custom','extras'):
+            import craft
+            choices=a.style.split(',') if a.style else intent.requested_styles(a.query)
+            chosen=choices[0] if choices else intent.recommend(a.query,extras)[0]
+            if chosen not in styles:p.error('未识别风格编号，请查看 --list')
+            extra_work=craft.support(a.query,extras) if extras else []
+            if len(choices)>1:extra_work.append('需要多风格组合')
+            if mode=='custom' or extra_work:
+                return craft.handoff(a.query,chosen,extras,extra_work)
+            return craft.make(a.out,extras,chosen,title,compact=a.compact,query=a.query)
+    # 显式应用、控件和特写保留原入口。只有整站需求才交给建站脚本。
     if not (a.app or a.role or a.special or items) and a.query:
         location = str(Path(__file__).resolve().parent)
         if location not in sys.path:sys.path.insert(0, location)

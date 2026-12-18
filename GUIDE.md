@@ -6,6 +6,8 @@
 
 | 我现在想做的事 | 怎么开始 |
 | --- | --- |
+| 已有产品想换 UI | [试改一页再决定](#改造已有产品)，保留原业务和数据。 |
+| 要做的组件没搜到 | [描述操作和限制](#补齐缺少的组件)，由 AI 补齐交互并测试。 |
 | 只想拿到成品 | [打开图鉴](https://xiaxia-motion.github.io/xiaxia-design-skill/)，挑款、试玩、下载。用浏览器打开 HTML，或用演示软件打开 PPTX。 |
 | 想请 AI 帮我改 | 选择「改需求」，写清要改的内容。复制整段提示词，发给能读文件、运行 Python 3 的 AI 工具。 |
 | 只有一个模糊想法 | [跟着选](https://xiaxia-motion.github.io/xiaxia-design-skill/#start)，或复制下面的「先问再做」提示词。 |
@@ -31,6 +33,42 @@ https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xi
 | 内容和交付？ | 站名叫「蓝调时刻」。照片先用示例，我自己换。确认，开始制作，给我可编辑的 HTML。 |
 
 收到网页后，在浏览器点「改内容」换图，再点「应用修改」和「保存网页」。自己留可编辑版，给别人看用展示版。关闭前重新打开下载的文件，检查图片、分类、文案和联系方式。示例不会替你部署网站。
+
+## 改造已有产品
+
+先在[门店订单示例](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/renew.html)点「改造前」和几种风格，改一次订单数量，再切换风格。示例使用虚构数据，刷新后重置。页面不会读取、上传或改动你的项目。
+
+1. **准备项目。** 在能访问源码的 AI 编程工具里打开项目，先保存手头的工作。使用私有项目时按团队的数据规则处理，勿把账号、密钥、用户数据发给公共服务。只有截图时说「只做效果预览，不改源码」。
+2. **说一句需求。** 在示例中选中喜欢的风格，点「复制完整指令」，发到刚才的项目里。已经导入技能的用户可以直接说「把这个产品的全套 UI 换成液态玻璃，先让我看一页，保留业务」。未决定风格就说「先给我三个方向，说清区别」。
+3. **先看真页面。** AI 会对照页面、路由和已有组件盘点，区分能复用、需要适配、待补齐和必须保留的部分。选款页使用示例数据。选好方向后，让 AI 在你产品最常用的一页展示前后对比。只想改一页就点名这一页。也可以说「只给方案」或「整套直接做完」。
+4. **确认再铺开。** 满意后回复「按这版改其余页面。保留操作路径、权限和数据，缺少的组件用同一套风格补齐」。不满意可以直接说「保留蓝色，表格紧凑一点，删除按钮留红色」。全站共享的样式可能同时影响多个页面。
+5. **验收和撤回。** 让 AI 列出改过的页面、没覆盖的部分、实际测过的操作和撤销方式。试一次正常操作、一次被拒绝的操作和一次窄屏使用。样式撤销只移除这次添加的样式层，另外编写的组件和布局需按各自的改动单独撤回。
+
+**适用范围**　Web 项目可在合适的 HTML 入口或全局 CSS 上试用样式。React、Vue 等项目要确认实际导入和运行结果。原生应用、小程序、自绘控件需要由 AI 按项目框架和组件接口适配。仅有截图、网址或不支持改代码的工具时，能做的是设计和预览。
+
+## 补齐缺少的组件
+
+找不到准确的名字，直接说「谁要做什么、操作后会怎样、什么情况要拦住」。可以先[试操作](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html)，再复制完整指令，把第一行改成你的场景。
+
+| 想做的事 | 可以试玩 | 验收时试一试 |
+| --- | --- | --- |
+| 安排时间 | [排班](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#roster) · [日期范围](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#range) | 同一人的夜班跨到次日，早班冲突能否被拦住？ |
+| 管理项目 | [甘特图](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#gantt) · [任务看板](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#board) · [流程编排](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#flow) | 让任务相互依赖，能否发现循环并保留原计划？ |
+| 批量操作 | [订单工作台](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#orders) · [库存树表](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#tree) | 批量修改时，能否保留只读行？ |
+| 处理图片与手写内容 | [签名板](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#signature) · [文件预览](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#files) · [头像裁剪](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#crop) | 撤销一笔、移除图片、下载裁剪后的 PNG。 |
+| 让几个控件一起工作 | [开关与音量](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#control) · [甘特图与看板](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/plus.html#sync) | 关掉开关再打开，音量还在吗？移动卡片时，时间轴会同步吗？ |
+
+**库里完全没有也能提要求。** 例如把下面三行一起发给能编写和运行代码的 AI。
+
+```text
+做个能交互的影院选座图。已售的座位不能选，每次最多选两个，提交前能撤回一步。
+请下载解压，读 SKILL.md。库里没有就按同一风格补做。用虚构数据，测试超额选择和撤回，给我可离线打开的 HTML。不发布，不付费。
+https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xiaxia-design.zip
+```
+
+已有产品时，改成「在我现有预约页接入选座，沿用原来的场次和预约记录」。AI 会先检查项目里已有的实现。模板只覆盖部分需求时，AI 还需写完剩余逻辑并验证。示例的退款、订单、排班仅在本页演示。真实交易、权限、保存和同步需要原项目支持。
+
+只看到 `needs_source` 时，先在 AI 工具里打开目标项目。看到 `needs_implementation` 表示具体要求超出了预置模板，可继续说「请按补齐流程把缺的交互写完，逐条测试，交付能用的文件」。只运行单个脚本无法替 AI 编写任意新功能。
 
 ## 跟着选怎么走
 
@@ -88,12 +126,12 @@ https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/xi
 
 ## 下载或生成有问题
 
-- **图鉴暂时打不开**　可以[单独打开播放器](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/player.html)或[直接下载可编辑网站](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-sites.html)。如果只能打开 GitHub，进[播放器文件页](https://github.com/xiaxia-motion/xiaxia-design-skill/blob/main/docs/examples/player.html)，点文件右上方的下载图标（Download raw file），再用浏览器打开。
+- **图鉴暂时打不开**　可以[单独打开播放器](https://xiaxia-motion.github.io/xiaxia-design-skill/examples/player.html)或[直接下载可编辑网站](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v4.0.0/xiaxia-sites.html)。如果只能打开 GitHub，进[播放器文件页](https://github.com/xiaxia-motion/xiaxia-design-skill/blob/main/docs/examples/player.html)，点文件右上方的下载图标（Download raw file），再用浏览器打开。
 - **AI 无法访问 GitHub**　把最后一行换成[备用下载地址](https://raw.githubusercontent.com/xiaxia-motion/xiaxia-design-skill/main/xiaxia-design.zip)。仍然失败时下载 ZIP 作为附件，在图鉴点「改需求」→「附上 ZIP」，复制后连同附件发送。
 - **只拿到了代码**　请告诉 AI「请实际运行模板脚本，检查输出，只交付可以下载的文件。如果不能执行，请直接说明」。遇到不支持执行的工具，可以使用图鉴或本地运行。
 - **返回的效果和选款不一样**　核对样例与风格，再复制完整提示词。选「含下载链接」就保留末行网址，选「附上 ZIP」要同时上传文件，选「已导入 Skill」要在当前任务启用技能。可以补一句「请按指令里的编号调用原版模板」。
 - **跟原视频操作**　[视频同款 · 落日邮局](README.md#视频同款--落日邮局)沿用视频中的完整提示词。原片使用豆包电脑版的「工作」→ 新建任务 →「云电脑」，把完整提示词和下载链接一起发送，下载返回的 HTML。这个入口无需手动导入技能。账号、工具权限与网络可能影响结果。
-- **原地址里的版本号**　链接里的 v2.0.1 是视频入口，现提供 v3.0.0 完整包。之前保存在电脑上的文件不会自动更新。[原入口说明](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/tag/v2.0.1) · [固定 v3.0.0](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip) · [历史 v2.0.1 原包](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design-v2.0.1.zip) · [校验文件](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/SHA256SUMS)
+- **原地址里的版本号**　链接里的 v2.0.1 是视频入口，现提供 [v4.0.0 完整包](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v4.0.0/xiaxia-design.zip)。之前保存在电脑上的文件不会自动更新。[原入口说明](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/tag/v2.0.1) · [固定 v3.0.0](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v3.0.0/xiaxia-design.zip) · [历史 v2.0.1 原包](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v2.0.1/xiaxia-design-v2.0.1.zip) · [校验文件](https://github.com/xiaxia-motion/xiaxia-design-skill/releases/latest/download/SHA256SUMS)
 
 ## 本地运行
 
@@ -109,7 +147,33 @@ python3 scripts/poster.py --theme bauhaus --template album --title 沿海公路 
 python3 scripts/backdrop.py --scene lotus --layout left --out lotus.html
 ```
 
-每个脚本均支持 `--list`。使用示例与具体参数见[技能说明](xiaxia-design/SKILL.md)。
+生成脚本可用 `--list` 查目录，项目盘点与改造脚本用 `--help`。使用示例与具体参数见[技能说明](xiaxia-design/SKILL.md)。
+
+### 在本机试改和撤销
+
+不写代码也可以直接把[首页完整指令](README.md#已有产品怎么改)发给 AI。以下为手动操作示例。把 `../my-app` 换成产品目录，用独立工作目录存放选款页和清单。应用前确认备份和真实页面范围。
+
+```sh
+python3 scripts/ui.py "把我现有产品改成液态玻璃" --project ../my-app --out choices.html
+python3 scripts/project.py apply ../my-app --plan choices.json --style glass --page index.html
+```
+
+打开 `choices.html` 看方向。第二条只预演。核实入口和范围后在末尾加 `--confirm` 写入。用同一份清单和风格核对或撤销。
+
+```sh
+python3 scripts/project.py verify ../my-app --plan choices.json --style glass --page index.html
+python3 scripts/project.py undo ../my-app --plan choices.json --style glass --page index.html --confirm
+```
+
+多页站试改成功后可改用 `--all-pages`，覆盖可核实的 HTML 入口。全局样式入口可用 `--css src/styles.css`，先确认项目确实加载该文件。单页应用的入口可能影响所有路由。新增页面或业务脚本变动会中止核对，目标入口有后续编辑时撤销也会停止。保留原清单并先核实差异。
+
+```sh
+python3 scripts/craft.py --list
+python3 scripts/ui.py "做个甘特图和任务看板，拖动卡片改时间后两边一起更新" --out plan.html
+python3 scripts/ui.py "双月日期范围，今天之前灰掉，最长 3 天" --out dates.html
+```
+
+[完整改造流程](xiaxia-design/references/renew.md) · [补齐与自定义组件](xiaxia-design/references/complete.md)
 
 ## 来源与许可
 
